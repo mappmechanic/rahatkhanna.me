@@ -42,11 +42,12 @@ The public label is Agentic UX Builder: Staff Software Engineer at Apple, founde
 - `/design-system` and `/landing-prototype` are intentionally noindexed review/prototype routes.
 - `Writing` and `OS` are no longer top-level public nav tabs. Writing belongs inside `/vision#writing`; Rahat OS belongs inside `/vision#rahat-os` as a future direction, not a standalone public product claim.
 - Real public profile highlights should stay visible: YEH Technologies, instantPay, Genpact, Flipkart, Apple platforms, AI agent infrastructure, and mentorship.
-- Keep sensitive work sanitized. Public Apple wording is limited to "Staff Software Engineer at Apple" and work "with a team". No Podcasts Connect, Ads, "Led", "Apple-scale", team names, or internal dates that sources do not agree on.
-- Do not publish job-search goals, unsourced numbers, Topmate, paid Maven links, a newsletter, a contact form, or family imagery.
+- Keep sensitive work sanitized. Public Apple wording is limited to "Staff Software Engineer at Apple" and work "with a team". No uncleared product names, team names, scale slogans, or internal dates that sources do not agree on.
+- Do not publish job-search goals, unsourced numbers, paid booking links, a newsletter, a contact form, or family imagery.
 - The live contact address is `yehtechnologies@gmail.com` until mail to `hello@rahatkhanna.me` is shown to arrive. `hello@` has no MX records.
 - LinkedIn is `https://www.linkedin.com/in/rahatkh`.
 - `/contact` is the header and footer contact path. `/design-system` and `/landing-prototype` stay noindexed and out of the nav.
+- The root title is "Agent reliability, evals, and the UX of trust | Agentic UX Builder". Preview and local builds send noindex. Production indexing uses the apex host.
 - The old AI Multiverse API/data surface and old Firebase contact API were removed from the release branch.
 
 ## Current Implementation Map

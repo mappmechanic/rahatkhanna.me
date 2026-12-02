@@ -123,7 +123,7 @@ export function ExecutiveLandingPage() {
       </SectionShell>
 
       <CommandCTA
-        label="OPEN TO / SPEAKING, PEER REVIEW, COLLABORATION, MENTORING"
+        label="SPEAKING, PEER REVIEW, COLLABORATION, MENTORING"
         title="Bring me into the room where reliable autonomy is being shaped."
         body="Invite me to speak, to review, or to work on something in the open. I also do free mentoring chats."
         href="/contact"

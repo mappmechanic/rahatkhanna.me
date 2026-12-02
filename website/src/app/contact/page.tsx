@@ -5,7 +5,8 @@ import { contactChannels } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Email Rahat Khanna about speaking invitations, collaboration ideas, and mentoring questions.",
+  description: "Email me about speaking, collaboration, or mentoring. I read every note and reply.",
+  alternates: { canonical: "/contact" },
 };
 
 const contactLinks = [

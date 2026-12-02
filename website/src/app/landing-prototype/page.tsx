@@ -6,7 +6,8 @@ import { SpaceMotionScene } from "@/components/brand/space-motion-scene";
 
 export const metadata: Metadata = {
   title: "Animated Landing Prototype",
-  description: "Scroll-scrubbed animated landing-page prototype for Rahat Khanna's AI executive portfolio.",
+  description: "I keep this motion prototype private. It is not part of the public site.",
+  alternates: { canonical: "/landing-prototype" },
   robots: {
     index: false,
     follow: false,

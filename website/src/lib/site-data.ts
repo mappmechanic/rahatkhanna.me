@@ -87,7 +87,7 @@ export const profileHighlights = [
     years: "2011 - 2012",
     label: "FINTECH SCALE / INSTANTPAY",
     title: "Was CTO of a fintech payments startup.",
-    body: "Led the technology foundation for a multi-service fintech platform where reliability, throughput, and operator trust mattered every day.",
+    body: "Set the technology foundation for a multi-service fintech platform where reliability, throughput, and operator trust mattered every day.",
     meta: "CTO experience",
   },
   {

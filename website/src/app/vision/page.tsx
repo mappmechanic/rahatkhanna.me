@@ -9,7 +9,8 @@ import { thesisCards, visionSignals, writingPosts } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Vision",
-  description: "Rahat Khanna's long-term vision for agentic UX, agent reliability, and the interfaces people use to trust agents.",
+  description: "I write about agentic UX, agent reliability, and the interfaces people use to trust agents.",
+  alternates: { canonical: "/vision" },
 };
 
 const theses = [

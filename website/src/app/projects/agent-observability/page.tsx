@@ -7,7 +7,8 @@ import { SignalRibbon } from "@/components/brand/unique-elements";
 
 export const metadata: Metadata = {
   title: "Agent Observability & Evaluation",
-  description: "An AI agent infrastructure case study covering observability, evaluation, supervision, and guardrails.",
+  description: "I explain how I make agents inspectable, with traces, evaluation, supervision, and guardrails.",
+  alternates: { canonical: "/projects/agent-observability" },
 };
 
 const decisionLog = [

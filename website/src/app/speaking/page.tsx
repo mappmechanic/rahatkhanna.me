@@ -8,7 +8,8 @@ import { contactChannels, internalTalkNote, publicAppearances, speakingTopics } 
 
 export const metadata: Metadata = {
   title: "Speaking",
-  description: "Invite Rahat Khanna to speak about agentic UX, agent reliability, evaluation, and career reinvention.",
+  description: "I speak about agentic UX and agent reliability, and how to prove an agent did the job.",
+  alternates: { canonical: "/speaking" },
 };
 
 const invitationSignals = [

@@ -8,7 +8,8 @@ import { profileHighlights, sitePrinciples, systems } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Selected public work from Rahat Khanna across agent reliability, large-scale web platforms, ecommerce, and fintech.",
+  description: "I show selected public work: agent reliability, large-scale web platforms, commerce, and fintech.",
+  alternates: { canonical: "/projects" },
 };
 
 const shippedProducts = [

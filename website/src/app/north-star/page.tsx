@@ -3,7 +3,8 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Where the stack goes",
-  description: "A short note on where inspectable autonomy goes after agents.",
+  description: "I keep a short note on where inspectable autonomy could go after agents.",
+  alternates: { canonical: "/north-star" },
 };
 
 export default function NorthStarPage() {

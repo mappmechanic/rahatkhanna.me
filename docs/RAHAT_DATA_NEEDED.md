@@ -14,7 +14,7 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 
 - Public-safe outcomes for Agent Observability & Evaluation.
 - Which details can be said about Apple/internal AI work without exposing confidential information.
-- Public links or screenshots that can be shown for Apple Music, Apple Music Classical, the 100 Best Albums site, apps.apple.com, Flipkart, YEH Technologies, or instantPay. Podcasts Connect is not cleared.
+- Public links or screenshots that can be shown for Apple Music, Apple Music Classical, the 100 Best Albums site, apps.apple.com, Flipkart, YEH Technologies, or instantPay. The uncleared podcasts product stays off.
 - Exact metrics Rahat is comfortable publishing beyond the resume claims.
 - Any case-study boundaries: what must never be said.
 
@@ -41,7 +41,7 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 ## Contact And Conversion
 
 - `hello@rahatkhanna.me` has no MX records. The live mailto stays `yehtechnologies@gmail.com` until mail to hello@ is shown to arrive.
-- Topmate stays hidden. Do not add a paid Maven link.
+- The external booking link stays hidden. Do not add a paid course link.
 - Newsletter stays off. Contact is mailto only, on `/contact`.
 - Confirm the FreeCodeCamp (Feb 10, 2018) and Packt (Jun 12, 2016) article URLs. The site shows `[URL PLACEHOLDER]` until then.
 - Confirm the Apple start year. The site shows `[PLACEHOLDER: start year]` because 2017 and May 2020 conflict.

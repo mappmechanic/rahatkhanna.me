@@ -12,7 +12,8 @@ import { designTokens, motionStates, thesisCards } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Design System",
-  description: "Interactive design system for Rahat Khanna's AI executive portfolio redesign.",
+  description: "I keep this design-system review private. It is not part of the public site.",
+  alternates: { canonical: "/design-system" },
   robots: {
     index: false,
     follow: false,

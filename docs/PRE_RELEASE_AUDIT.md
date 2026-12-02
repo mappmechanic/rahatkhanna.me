@@ -6,7 +6,7 @@ This audit is the release gate for the AI executive redesign before merging to `
 
 Do not merge this as the public release yet.
 
-The December 2026 safety pass, on branch `relaunch-2026-12`, removes unsourced numbers, job-search signals, Topmate, and uncleared Apple wording. Treat older claims below (300+, 100M+, Apple-scale, senior executive roles) as retired, not as copy to restore.
+The December 2026 safety pass, on branch `relaunch-2026-12`, removes unsourced numbers, job-search signals, the booking link, and uncleared Apple wording. Treat the old scale claims listed below as retired, not as copy to restore.
 
 The direction is strong: the site now has a differentiated mission-control identity, a clear AI agent infrastructure thesis, and a public navigation model that is much cleaner than the earlier design-system-heavy version. It is close, but the release version still needs more proof density, tighter public boundaries, and a few technical cleanup items before it should represent Rahat publicly.
 
@@ -52,7 +52,7 @@ The release site should make this line unmistakable within five seconds:
 - Public navigation is focused: `Projects`, `Speaking`, and `Vision`.
 - `Writing` now lives inside Vision, which is correct until there are enough published essays for a standalone writing hub.
 - `Rahat OS` is framed as future direction inside Vision, not as a public product claim.
-- The homepage finally connects founder roots, Apple-scale systems, agent infrastructure, and mentorship.
+- The homepage finally connects founder roots, large-scale web platforms, agent infrastructure, and mentorship.
 - The visual language is no longer generic AI cards. The mission rails, HUD surfaces, telemetry strips, constellation patterns, and signal ribbons are much more distinctive.
 - Speaking CTAs correctly use `yehtechnologies@gmail.com`.
 - The build currently passes typecheck, lint, and production build.
@@ -126,9 +126,9 @@ Claims that need careful framing:
 
 - `Staff`
 - `AI infrastructure engineer at Apple`
-- `300+ products built`
-- `100M+ annual transactions`
-- `40+ technologists mentored`
+- an unsourced product-count claim
+- an unsourced transaction-volume claim
+- an unsourced mentorship-count claim
 - Apple public product work
 
 Implemented:
@@ -152,8 +152,8 @@ Implemented:
 - Add one compact proof strip in or immediately after the hero:
   - Staff Software Engineer
   - Agent infrastructure, evals, observability
-  - Apple-scale web platforms
-  - Founder/CTO: 300+ builds, 100M+ transaction infrastructure
+  - large-scale web platforms
+  - Founder and CTO of a fintech payments startup
 - Keep the hero line focused on the reliability stack.
 
 ### 7. Browser QA Still Needs Screenshots
@@ -199,7 +199,7 @@ Add:
   - Outcome
   - What this proves
 - Two smaller public case snapshots:
-  - Apple-scale web platforms.
+  - large-scale web platforms.
   - Founder/fintech infrastructure.
 
 Do not expose confidential implementation details. The goal is to prove judgment, not disclose internals.

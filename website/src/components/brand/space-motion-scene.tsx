@@ -144,6 +144,7 @@ export function SpaceMotionScene({ mode = "hero", className, showCopy = true }: 
             playsInline
             preload="metadata"
             poster="/motion/rahat-ai-systems-start.svg"
+            aria-label="Still of an agent reliability command surface"
             onLoadedMetadata={() => setVideoReady(true)}
             onError={() => setVideoFailed(true)}
           >
