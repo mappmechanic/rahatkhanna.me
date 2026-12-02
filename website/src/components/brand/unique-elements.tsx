@@ -24,7 +24,7 @@ export function AutonomyConstellation({ items }: { items: ThesisItem[] }) {
           <p className="font-mission text-sm text-space-signal">RK-01 / RELIABILITY CORE</p>
           <h3 className="mt-4 text-3xl font-semibold text-white">Autonomy becomes useful when it can be inspected.</h3>
           <p className="mt-4 text-sm leading-7 text-slate-300">
-            Agents, humanoids and space share one requirement: you can only trust autonomy you can inspect.
+            Agents, the interfaces people trust them through, and the evals that prove they did the job.
           </p>
         </div>
 
