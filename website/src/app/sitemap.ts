@@ -8,6 +8,8 @@ const publicRoutes = [
   "/projects/agent-observability",
   "/speaking",
   "/vision",
+  "/north-star",
+  "/contact",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

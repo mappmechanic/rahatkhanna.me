@@ -130,7 +130,7 @@ export default function AgentObservabilityPage() {
         />
       </SectionShell>
 
-      <SectionShell title="Operating Principles" intro="The same reliability questions show up in enterprise agents, humanoid operations, and mission-grade autonomy." className="bg-black/20">
+      <SectionShell title="Operating Principles" intro="The same reliability questions show up whenever an agent acts on someone's behalf." className="bg-black/20">
         <div className="grid gap-5 md:grid-cols-2">
           <SurfaceCard>
             <ShieldAlert className="mb-5 h-7 w-7 text-space-ember" />
@@ -143,7 +143,7 @@ export default function AgentObservabilityPage() {
             <Telescope className="mb-5 h-7 w-7 text-space-signal" />
             <h2 className="text-xl font-semibold text-white">Long-term relevance</h2>
             <p className="mt-4 text-sm leading-7 text-slate-300">
-              The same reliability questions will appear in agent fleets, humanoid operations, and space autonomy: what happened, why it happened, whether it was safe, and who should intervene.
+              The same reliability questions apply whenever an agent acts: what happened, why it happened, whether it was safe, and who should intervene.
             </p>
           </SurfaceCard>
         </div>

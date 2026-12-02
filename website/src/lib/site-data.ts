@@ -1,35 +1,33 @@
 import {
   BrainCircuit,
   LineChart,
-  Cpu,
-  Orbit,
   Rocket,
   ShieldCheck,
   Sparkles,
-  Telescope,
   Users,
 } from "lucide-react";
 
 export const sitePrinciples = [
   "AI agents must be observable before they can be trusted.",
   "Evaluation is the executive dashboard for autonomous work.",
-  "Humanoids and space will need the same reliability stack as enterprise agents.",
+  "People can only trust agents they can supervise, verify, and direct.",
   "Young technologists need proof that reinvention is possible.",
 ];
 
 export const metrics = [
-  { value: "14+", label: "years building software at scale" },
-  { value: "Staff", label: "software engineer focused on AI agent infrastructure" },
-  { value: "300+", label: "products built as founder and CTO" },
-  { value: "100M+", label: "annual transactions in early fintech infrastructure" },
-  { value: "40+", label: "technologists mentored through the AI shift" },
+  { value: "Founder + CTO", label: "fintech payments startup" },
+  { value: "Author", label: "Getting Started with Ionic, Packt, 2016" },
+  { value: "Speaker", label: "JS Remote Conf 2015, GDG DevFest Bangalore 2016, Vancouver.dev DevTalks 2024 [Rahat to confirm each]" },
+  { value: "Staff", label: "Software Engineer at Apple" },
+  { value: "Mentor", label: "ADPList [Rahat to confirm profile is active]" },
 ];
 
+// hello@rahatkhanna.me has no MX records. Keep yehtechnologies@gmail.com as the address that is actually used until mail to hello@ is shown to arrive.
 export const contactChannels = {
-  generalEmail: "hello@rahatkhanna.me",
-  generalHref: "mailto:hello@rahatkhanna.me",
+  generalEmail: "yehtechnologies@gmail.com",
+  generalHref: "mailto:yehtechnologies@gmail.com",
   speakingEmail: "yehtechnologies@gmail.com",
-  speakingHref: "mailto:yehtechnologies@gmail.com?subject=Speaking%20Invitation",
+  speakingHref: "mailto:yehtechnologies@gmail.com?subject=Speaking%20invitation",
 };
 
 export const thesisCards = [
@@ -39,14 +37,14 @@ export const thesisCards = [
     body: "Designing harnesses, memory, context engineering, orchestration, and runtime supervision for long-horizon autonomous work.",
   },
   {
-    title: "Humanoids",
-    icon: Cpu,
-    body: "Thinking about the reliability layer for embodied systems: tool policy, world-state memory, fleet telemetry, and human override.",
+    title: "Agentic UX",
+    icon: Sparkles,
+    body: "Interfaces for directing, supervising, and correcting agents so people can see what the system did and why.",
   },
   {
-    title: "Space",
-    icon: Orbit,
-    body: "Studying mission-grade autonomy patterns where delayed feedback, resilience, and auditability become existential system requirements.",
+    title: "Evals",
+    icon: LineChart,
+    body: "Task success, tool precision, and review loops that turn autonomous work into something a person can trust.",
   },
 ];
 
@@ -55,19 +53,19 @@ export const careerArc = [
     era: "Founder roots",
     years: "2008 - 2012",
     title: "YEH Technologies, instantPay",
-    body: "Built 300+ websites and enterprise apps, then architected fintech infrastructure processing 100M+ transactions per year.",
+    body: "Built websites and enterprise apps for clients, then became CTO of a fintech payments startup.",
   },
   {
     era: "Platform builder",
     years: "2012 - 2017",
     title: "Genpact, Flipkart",
-    body: "Moved from mobile and digital transformation into high-scale commerce systems used by thousands of operators and millions of customers.",
+    body: "Moved from mobile and digital transformation into high-scale commerce systems.",
   },
   {
-    era: "Apple scale",
-    years: "2017 - 2023",
-    title: "Apple Ads, Media Products",
-    body: "Led web systems across Search Ads, News Ads, Apple Music, Apple TV, Podcasts, and Books.",
+    era: "Apple",
+    years: "[PLACEHOLDER: start year]",
+    title: "Apple",
+    body: "Staff Software Engineer. Web experiences for Apple Music and the App Store, built with a team.",
   },
   {
     era: "Post-AI world",
@@ -81,30 +79,30 @@ export const profileHighlights = [
   {
     years: "2008 - 2012",
     label: "FOUNDER ROOTS / YEH TECHNOLOGIES",
-    title: "Built 300+ websites and enterprise apps for global clients.",
+    title: "Built websites and enterprise apps for clients.",
     body: "The early chapter was hands-on founder work: selling, designing, shipping, and learning how real customers judge software.",
     meta: "entrepreneurship",
   },
   {
     years: "2011 - 2012",
     label: "FINTECH SCALE / INSTANTPAY",
-    title: "Architected infrastructure processing 100M+ annual transactions.",
+    title: "Was CTO of a fintech payments startup.",
     body: "Led the technology foundation for a multi-service fintech platform where reliability, throughput, and operator trust mattered every day.",
     meta: "CTO experience",
   },
   {
     years: "2012 - 2017",
     label: "ENTERPRISE + COMMERCE / GENPACT, FLIPKART",
-    title: "Built mobile, healthcare, and ecommerce systems used by thousands.",
-    body: "Moved from enterprise transformation into Flipkart-scale commerce, including operator workflows and customer-facing post-order experiences.",
+    title: "Built mobile, healthcare, and ecommerce systems.",
+    body: "Moved from enterprise transformation into Flipkart commerce, including operator workflows and customer-facing post-order experiences.",
     meta: "platform builder",
   },
   {
-    years: "2017 - 2023",
-    label: "APPLE SCALE / ADS AND MEDIA PRODUCTS",
-    title: "Led web systems across Apple Ads, Music, TV, Podcasts, Books, and editorial launches.",
-    body: "This chapter proves product judgment at global scale: high-visibility consumer experiences, business tools, and cross-functional platform delivery.",
-    meta: "Staff engineer trajectory",
+    years: "[PLACEHOLDER: start year]",
+    label: "APPLE",
+    title: "Built web experiences for Apple Music and the App Store, with a team.",
+    body: "Public web experiences for Apple Music, Apple Music Classical, the 100 Best Albums site, and the App Store, built with a team.",
+    meta: "Apple",
   },
   {
     years: "2023 - now",
@@ -116,7 +114,7 @@ export const profileHighlights = [
   {
     years: "2023 - now",
     label: "MENTORSHIP / HUMAN IMPACT",
-    title: "Mentored 40+ engineers and professionals through the AI shift.",
+    title: "Mentor on ADPList. [Rahat to confirm]",
     body: "The public mission is not only technical credibility. It is helping younger technologists see a bigger path for themselves.",
     meta: "impact",
   },
@@ -140,10 +138,10 @@ export const systems = [
     tags: ["Memory", "Policy", "Context", "Multi-agent"],
   },
   {
-    title: "Apple-Scale Web Platforms",
+    title: "Large-scale web platforms",
     href: "/projects",
-    label: "Pre-AI credibility",
-    body: "The product-scale foundation behind the AI chapter: media, ads, commerce, platform systems, and operator workflows.",
+    label: "Before agents",
+    body: "The product-scale foundation behind the agent work: consumer media, commerce and platform systems.",
     icon: Sparkles,
     tags: ["React", "TypeScript", "Platform", "Scale"],
   },
@@ -151,19 +149,14 @@ export const systems = [
 
 export const writingPosts = [
   {
-    title: "Why Agent Observability Is the Bottleneck for Enterprise AI",
-    href: "/vision#writing",
-    summary: "The move from demos to deployed agents depends on traces, evals, cost visibility, and supervision.",
+    title: "FreeCodeCamp article",
+    date: "Feb 10, 2018",
+    summary: "Published Feb 10, 2018. [URL PLACEHOLDER]",
   },
   {
-    title: "The Evaluation Problem for Long-Horizon Agents",
-    href: "/vision#writing",
-    summary: "Task success, tool precision, hallucination rate, and execution quality need to become first-class metrics.",
-  },
-  {
-    title: "Agents, Humanoids, and Space: The Coming Autonomy Stack",
-    href: "/vision",
-    summary: "A long-term view of the reliability systems that will connect digital, embodied, and mission-grade autonomy.",
+    title: "Packt article",
+    date: "Jun 12, 2016",
+    summary: "Published Jun 12, 2016. [URL PLACEHOLDER]",
   },
 ];
 
@@ -174,12 +167,12 @@ export const speakingTopics = [
     audience: "AI agent conferences, engineering leadership summits, startup operator events",
   },
   {
-    title: "The New Staff Engineer: Architect, Evaluator, Operator",
+    title: "The New Staff Software Engineer: Architect, Evaluator, Operator",
     body: "How senior technologists create leverage when AI writes more of the code.",
     audience: "Labs, engineering orgs, universities, founder communities",
   },
   {
-    title: "From India Founder to Apple Staff Engineer",
+    title: "From India Founder to Staff Software Engineer",
     body: "A practical reinvention story for young technologists building ambitious careers.",
     audience: "Universities, developer communities, early-career technologists",
   },
@@ -225,7 +218,7 @@ export const designTokens = [
   { name: "Void", value: "#05070D", usage: "Primary background" },
   { name: "Signal Blue", value: "#29B6FF", usage: "AI systems, CTAs, telemetry" },
   { name: "Warm Amber", value: "#F6B84B", usage: "Pre-AI roots and human story" },
-  { name: "Orbit Violet", value: "#9A7CFF", usage: "Bridge between agents, humanoids, and space" },
+  { name: "Orbit Violet", value: "#9A7CFF", usage: "Accent between agent surfaces and trust states" },
   { name: "Mint", value: "#55D991", usage: "Trust, safety, verified states" },
   { name: "Panel", value: "#111826", usage: "Cards and command surfaces" },
 ];
@@ -243,12 +236,13 @@ export const navItems = [
   { label: "Projects", href: "/projects" },
   { label: "Speaking", href: "/speaking" },
   { label: "Vision", href: "/vision" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const footerLinks = [
-  { label: "LinkedIn", href: "https://linkedin.com/in/rahatkhanna" },
+  { label: "Contact", href: "/contact" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/rahatkh" },
   { label: "GitHub", href: "https://github.com/mappmechanic" },
-  { label: "Topmate", href: "https://topmate.io/rahat_khanna" },
   { label: "X", href: "https://x.com/mappmechanic" },
 ];
 
@@ -257,8 +251,8 @@ export const publicSafetyNote =
 
 export const visionSignals = [
   { title: "Trustworthy agents", icon: ShieldCheck },
-  { title: "Embodied autonomy", icon: Cpu },
-  { title: "Mission systems", icon: Telescope },
+  { title: "Agentic UX", icon: Sparkles },
+  { title: "Evaluation", icon: LineChart },
   { title: "Human leverage", icon: Users },
   { title: "Frontier ambition", icon: Rocket },
 ];

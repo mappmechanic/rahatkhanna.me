@@ -6,6 +6,8 @@ This audit is the release gate for the AI executive redesign before merging to `
 
 Do not merge this as the public release yet.
 
+The December 2026 safety pass, on branch `relaunch-2026-12`, removes unsourced numbers, job-search signals, Topmate, and uncleared Apple wording. Treat older claims below (300+, 100M+, Apple-scale, senior executive roles) as retired, not as copy to restore.
+
 The direction is strong: the site now has a differentiated mission-control identity, a clear AI agent infrastructure thesis, and a public navigation model that is much cleaner than the earlier design-system-heavy version. It is close, but the release version still needs more proof density, tighter public boundaries, and a few technical cleanup items before it should represent Rahat publicly.
 
 The current version is best understood as `v0.8`: visually compelling and strategically correct, but not yet the `v1` that should be shared with AI founders, labs, conference organizers, and senior executives.
@@ -35,9 +37,8 @@ Still open:
 
 ## Strategic Goals
 
-The site must serve four outcomes:
+The site must serve these outcomes:
 
-- Senior executive role at a high-growth AI startup or premier lab.
 - Invitations to speak at serious AI agent, AI infrastructure, and applied AI conferences.
 - Long-term thought leadership around agents, humanoids, space, and trustworthy autonomy.
 - Inspiration for young technologists through a credible reinvention story.
@@ -236,7 +237,7 @@ The site has mentorship signals, but the life arc can be more emotionally legibl
 
 Add one compact section:
 
-> From India founder to Apple Staff Engineer to AI agent infrastructure.
+> From India founder to Staff Software Engineer to agentic UX.
 
 This should not become motivational fluff. It should explain the pattern: curiosity, reinvention, systems thinking, and mentoring others through the AI shift.
 
@@ -256,13 +257,6 @@ This maps well to agentic systems, applied AI, AI infrastructure, and B2B agent 
 ## Mentor Critique
 
 The design now creates attention. The next release must convert attention into trust.
-
-For senior AI leadership roles, the site needs to answer:
-
-- What scale has Rahat operated at?
-- What hard technical judgment does he bring?
-- What business risk can he reduce?
-- Why should a founder or lab leader trust him near the autonomy stack?
 
 For speaking invitations, the site needs to answer:
 

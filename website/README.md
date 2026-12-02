@@ -1,6 +1,6 @@
 # rahatkhanna.me Website
 
-This is the Next.js app for Rahat Khanna's public portfolio and future Personal OS surface. It is currently being redesigned around AI executive credibility, mission-control visual language, and a long-term vision spanning AI agents, humanoids, space, and human potential.
+This is the Next.js app for Rahat Khanna's public portfolio and future Personal OS surface. The public positioning is agentic UX, agent reliability, and evals.
 
 ## Routes
 
@@ -11,7 +11,9 @@ This is the Next.js app for Rahat Khanna's public portfolio and future Personal 
 - `/projects/agent-observability` - flagship case study for agent evaluation and observability.
 - `/writing` - redirects to `/vision#writing`; writing currently lives inside Vision.
 - `/speaking` - speaker positioning, topics, and inquiry call to action.
-- `/vision` - long-term thesis around agents, humanoids, space, and human potential.
+- `/vision` - long-term thesis around agentic UX, evals, and supervision.
+- `/north-star` - short note on where the stack goes. Not in the public nav.
+- `/contact` - mailto page. No form.
 - `/os` - redirects to `/vision#rahat-os`; Rahat OS is a future-direction section inside Vision.
 - `/ai-multiverse` - legacy route that now redirects to `/vision#rahat-os`; do not add it back to public navigation.
 

@@ -8,13 +8,12 @@ The site is becoming Rahat OS: a public executive presence today, and eventually
 
 The public website should make one idea unmistakable:
 
-> Rahat builds the infrastructure that makes AI agents reliable, observable, and enterprise-ready.
+> Rahat builds agents you can trust, and the interfaces you use to direct them.
 
-The long-term brand combines AI agents, humanoids, space, mission-grade systems, human ambition, and practical engineering leadership. The feeling should be premium and strategic, not cosplay sci-fi.
+The public label is Agentic UX Builder: Staff Software Engineer at Apple, founder and CTO before that. Humanoids and space stay off the main pages. A short "Where the stack goes" note lives on `/north-star`. The feeling should be premium and strategic, not cosplay sci-fi.
 
 ## Primary Outcomes
 
-- Help Rahat land a senior executive role at a high-growth AI startup or premier lab.
 - Make Rahat credible for leading AI agent conference invitations.
 - Publish a long-term vision that can become industry thought leadership.
 - Inspire young technologists through a story of ambition, resilience, and useful building.
@@ -43,7 +42,11 @@ The long-term brand combines AI agents, humanoids, space, mission-grade systems,
 - `/design-system` and `/landing-prototype` are intentionally noindexed review/prototype routes.
 - `Writing` and `OS` are no longer top-level public nav tabs. Writing belongs inside `/vision#writing`; Rahat OS belongs inside `/vision#rahat-os` as a future direction, not a standalone public product claim.
 - Real public profile highlights should stay visible: YEH Technologies, instantPay, Genpact, Flipkart, Apple platforms, AI agent infrastructure, and mentorship.
-- Keep sensitive work sanitized. Public Apple/internal details should stay high-level.
+- Keep sensitive work sanitized. Public Apple wording is limited to "Staff Software Engineer at Apple" and work "with a team". No Podcasts Connect, Ads, "Led", "Apple-scale", team names, or internal dates that sources do not agree on.
+- Do not publish job-search goals, unsourced numbers, Topmate, paid Maven links, a newsletter, a contact form, or family imagery.
+- The live contact address is `yehtechnologies@gmail.com` until mail to `hello@rahatkhanna.me` is shown to arrive. `hello@` has no MX records.
+- LinkedIn is `https://www.linkedin.com/in/rahatkh`.
+- `/contact` is the header and footer contact path. `/design-system` and `/landing-prototype` stay noindexed and out of the nav.
 - The old AI Multiverse API/data surface and old Firebase contact API were removed from the release branch.
 
 ## Current Implementation Map

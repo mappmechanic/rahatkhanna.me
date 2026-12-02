@@ -24,7 +24,7 @@ export function AutonomyConstellation({ items }: { items: ThesisItem[] }) {
           <p className="font-mission text-sm text-space-signal">RK-01 / RELIABILITY CORE</p>
           <h3 className="mt-4 text-3xl font-semibold text-white">Autonomy becomes useful when it can be inspected.</h3>
           <p className="mt-4 text-sm leading-7 text-slate-300">
-            This replaces generic cards with a navigational system: ideas orbit a central operating thesis instead of sitting in equal boxes.
+            Agents, humanoids and space share one requirement: you can only trust autonomy you can inspect.
           </p>
         </div>
 
@@ -84,7 +84,7 @@ export function TrajectoryBands() {
     {
       label: "01 / CONCEPT",
       title: "Constellation maps",
-      body: "Use connected nodes for strategic systems: agents, evaluation, humanoids, space, and trust.",
+      body: "Use connected nodes for strategic systems: agents, evaluation, supervision, and trust.",
     },
     {
       label: "02 / MOTION",

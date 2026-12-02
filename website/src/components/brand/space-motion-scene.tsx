@@ -25,8 +25,7 @@ const nodes = [
   { label: "Evaluation", x: "62%", y: "23%" },
   { label: "Observability", x: "72%", y: "61%" },
   { label: "Guardrails", x: "31%", y: "72%" },
-  { label: "Humanoids", x: "45%", y: "43%" },
-  { label: "Space", x: "83%", y: "39%" },
+  { label: "Agentic UX", x: "45%", y: "43%" },
 ];
 
 const reliabilityLoop = [
@@ -67,10 +66,10 @@ const currentStackLayers: StackLayer[] = [
 ];
 
 const heroProofs = [
-  { label: "Role", value: "Staff Software Engineer", detail: "AI agent infrastructure" },
+  { label: "Role", value: "Staff Software Engineer", detail: "at Apple" },
   { label: "Systems", value: "Evaluation + observability", detail: "Reliable enterprise agents" },
-  { label: "Scale", value: "Apple-scale platforms", detail: "Media, ads, commerce web systems" },
-  { label: "Founder", value: "300+ builds / 100M+ txns", detail: "Founder and CTO roots" },
+  { label: "Scale", value: "Large-scale web platforms", detail: "Consumer media and commerce" },
+  { label: "Founder", value: "Founder and CTO", detail: "Fintech payments startup" },
 ];
 
 export function SpaceMotionScene({ mode = "hero", className, showCopy = true }: SpaceMotionSceneProps) {
@@ -176,13 +175,13 @@ export function SpaceMotionScene({ mode = "hero", className, showCopy = true }: 
           {showCopy ? (
             <motion.div style={{ y: copyY }} className="max-w-3xl">
               <p className="mb-5 inline-flex rounded-full border border-space-line/40 bg-space-panel/80 px-4 py-2 text-sm text-space-signal">
-                AI Agent Infrastructure / Evaluation / Observability
+                Agentic UX / Agent Reliability / Evals
               </p>
               <h1 className="text-4xl font-semibold leading-tight text-white md:text-6xl">
-                I build the infrastructure that makes AI agents reliable, observable, and enterprise-ready.
+                I build agents you can trust, and the interfaces you use to direct them.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-                Staff Software Engineer with Apple-scale platform experience, founder roots, and a current focus on the reliability stack for agents, humanoids, and space-grade autonomy.
+                Agentic UX Builder. I moved from designing large-scale consumer interfaces to designing how people supervise, verify, and collaborate with AI agents. Founder and CTO before that. Staff Software Engineer at Apple.
               </p>
               <div className="mt-6 grid max-w-3xl gap-3 sm:grid-cols-2">
                 {heroProofs.map((proof) => (
@@ -195,10 +194,10 @@ export function SpaceMotionScene({ mode = "hero", className, showCopy = true }: 
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/projects/agent-observability"
+                  href="/projects"
                   className="inline-flex items-center justify-center gap-2 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
                 >
-                  See the flagship case study <ArrowRight className="h-4 w-4" />
+                  Explore Agentic UX <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/speaking"

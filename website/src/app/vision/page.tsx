@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { BookOpen, BrainCircuit, Cpu, LockKeyhole, Orbit, RadioTower, Rocket, ShieldCheck, Users } from "lucide-react";
+import Link from "next/link";
+import { BookOpen, BrainCircuit, LockKeyhole, RadioTower, Rocket, ShieldCheck, Users } from "lucide-react";
 
 import { CommandCTA, MissionPageHero, MissionRail, SignalMatrix } from "@/components/brand/mission-page";
 import { SectionShell, SignalBadge, SurfaceCard } from "@/components/brand/primitives";
@@ -8,61 +9,61 @@ import { thesisCards, visionSignals, writingPosts } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Vision",
-  description: "Rahat Khanna's long-term vision for AI agents, humanoids, space, and the infrastructure required for trustworthy autonomy.",
+  description: "Rahat Khanna's long-term vision for agentic UX, agent reliability, and the interfaces people use to trust agents.",
 };
 
 const theses = [
   {
-    title: "Agents are the first mass-market autonomy layer.",
-    body: "Digital agents are teaching us how autonomy fails: hidden reasoning, tool misuse, looping, cost spikes, and uncertain quality. The answer is not more demos; it is better infrastructure.",
+    title: "Agents are only useful when someone can inspect them.",
+    body: "Digital agents fail in hidden ways: tool misuse, looping, cost spikes, and uncertain quality. The answer is not more demos. It is interfaces, traces, and evals.",
   },
   {
-    title: "Humanoids will need enterprise-grade observability.",
-    body: "Embodied agents add physical-world risk. Memory, intent, escalation, fleet telemetry, and policy controls become safety systems, not dashboard extras.",
+    title: "Agentic UX is how people direct that work.",
+    body: "Supervision, correction, and review have to be product surfaces. A person should be able to see what the agent did and decide what happens next.",
   },
   {
-    title: "Space is the ultimate delayed-feedback environment.",
-    body: "Mission autonomy compresses the same lessons: resilient planning, auditability, fallback behavior, human oversight, and operations under uncertainty.",
+    title: "Evaluation is the language of trust.",
+    body: "Task success, tool precision, and escalation need to be discussable by the people accountable for the outcome.",
   },
   {
     title: "The human mission is leverage and inspiration.",
-    body: "The story matters because young technologists need to see that reinvention is possible: founder, builder, platform engineer, AI systems architect.",
+    body: "The story matters because young technologists need to see that reinvention is possible: founder, builder, platform engineer, and someone who teaches agents to be inspectable.",
   },
 ];
 
 const visionMetrics = [
-  { label: "time horizon", value: "10 years", tone: "signal" as const },
-  { label: "domains", value: "agents + robots + space", tone: "mint" as const },
+  { label: "focus", value: "agentic UX", tone: "signal" as const },
+  { label: "method", value: "evals", tone: "mint" as const },
   { label: "core constraint", value: "trust", tone: "ember" as const },
   { label: "human goal", value: "leverage", tone: "signal" as const },
 ];
 
 const visionArcs = [
   {
-    label: "ARC-01 / DIGITAL",
+    label: "ARC-01 / AGENTS",
     value: "AI agents",
-    detail: "Digital autonomy teaches the infrastructure pattern first: traces, evals, memory, tool policy, and human escalation.",
+    detail: "Digital autonomy teaches the pattern first: traces, evals, memory, tool policy, and human escalation.",
     icon: BrainCircuit,
     tone: "signal" as const,
   },
   {
-    label: "ARC-02 / EMBODIED",
-    value: "Humanoids",
-    detail: "Physical-world autonomy raises the stakes: intent, fleet learning, policy, safety, and operator override.",
-    icon: Cpu,
+    label: "ARC-02 / INTERFACES",
+    value: "Agentic UX",
+    detail: "People need a surface for directing, supervising, and correcting an agent.",
+    icon: RadioTower,
     tone: "mint" as const,
   },
   {
-    label: "ARC-03 / MISSION",
-    value: "Space systems",
-    detail: "Delayed feedback turns reliability into survival: resilient plans, audit trails, fallback paths, and mission assurance.",
-    icon: Orbit,
+    label: "ARC-03 / TRUST",
+    value: "Evals",
+    detail: "Quality, tool use, and escalation become the language for deciding where an agent may act.",
+    icon: ShieldCheck,
     tone: "ember" as const,
   },
   {
     label: "ARC-04 / HUMAN",
     value: "Potential",
-    detail: "The point is not machines for their own sake; it is human leverage, reinvention, and ambition becoming more accessible.",
+    detail: "The point is human leverage, reinvention, and ambition becoming more accessible.",
     icon: Rocket,
     tone: "signal" as const,
   },
@@ -93,7 +94,7 @@ const writingAudience = [
   {
     label: "For technologists",
     value: "How to grow",
-    detail: "Founder roots, Apple-scale engineering, AI infrastructure, and long-term reinvention can become a useful path.",
+    detail: "Founder roots, large-scale web platform experience, and long-term reinvention can become a useful path.",
     icon: Users,
     tone: "signal" as const,
   },
@@ -113,8 +114,8 @@ const fieldNoteSections = [
     body: "Task success, tool-call precision, hallucination risk, trace quality, cost, latency, and escalation rate are not only engineering metrics. They are the vocabulary executives need to decide where agents can operate, where humans must stay in control, and where the business is taking unacceptable risk.",
   },
   {
-    title: "The same stack will follow autonomy into the physical world.",
-    body: "Humanoids and space systems raise the stakes, but the operating grammar is familiar: inspect what happened, understand why, constrain unsafe action, learn from feedback, and give humans a clear intervention path. Digital agents are the first mass-market training ground for that reliability stack.",
+    title: "Inspection comes before trust.",
+    body: "An agent is useful only when someone can inspect what happened, understand why, constrain unsafe action, and intervene. That operating grammar is the public thesis. A longer note on where the same idea could go lives on its own page.",
   },
 ];
 
@@ -143,9 +144,9 @@ export default function VisionPage() {
   return (
     <div className="space-field min-h-screen">
       <MissionPageHero
-        eyebrow="Long-term vision / autonomy stack"
-        title="Agents, humanoids, space, and the reliability stack for useful autonomy."
-        intro="The same ideas that make enterprise agents trustworthy will matter for embodied systems, mission environments, and human potential."
+        eyebrow="Long-term vision"
+        title="Agentic UX, and a reliability stack people can inspect."
+        intro="The public thesis is how people supervise, verify, and trust agents. A short note on where that stack could go lives separately."
         metrics={visionMetrics}
         primaryCta={{ label: "Read field note", href: "#writing" }}
         secondaryCta={{ label: "See Rahat OS direction", href: "#rahat-os" }}
@@ -154,7 +155,7 @@ export default function VisionPage() {
       <SectionShell
         eyebrow="Constellation thesis"
         title="A worldview built from connected operating constraints."
-        intro="Agents, humanoids, and space are not three random interests. They are progressively harder versions of the same autonomy problem."
+        intro="Interfaces, evals, and supervision are one problem: autonomy is only useful when a person can inspect it."
       >
         <AutonomyConstellation items={thesisCards} />
       </SectionShell>
@@ -178,22 +179,22 @@ export default function VisionPage() {
       <SectionShell
         id="writing"
         eyebrow="Writing inside the vision"
-        title="Essays and field notes that make the thesis useful."
-        intro="Rather than a separate blog tab, writing belongs here as the public development of the worldview: practical for leaders, concrete for builders, and inspiring for technologists."
+        title="Writing."
+        intro="Two older pieces are listed here. New field notes will be added with dates as they are published."
       >
         <MissionRail
-          items={writingPosts.map((post, index) => ({
-            label: `ESSAY-${String(index + 1).padStart(2, "0")}`,
+          items={writingPosts.map((post) => ({
+            label: post.date,
             title: post.title,
             body: post.summary,
-            meta: index === 0 ? "enterprise AI" : index === 1 ? "agent evaluation" : "frontier autonomy",
+            meta: "[URL PLACEHOLDER]",
           }))}
         />
         <div className="mt-8">
           <SignalMatrix items={writingAudience} />
         </div>
         <SurfaceCard className="mt-8">
-          <SignalBadge>FIELD NOTE 01 / ENTERPRISE AI</SignalBadge>
+          <SignalBadge>Field note · [DATE PLACEHOLDER]</SignalBadge>
           <h2 className="mt-5 max-w-4xl text-3xl font-semibold text-white md:text-4xl">
             Why agent observability is the bottleneck for enterprise AI.
           </h2>
@@ -235,10 +236,13 @@ export default function VisionPage() {
         href="/speaking"
         action="Invite a talk"
       >
-        <div className="flex flex-wrap gap-2">
-          {["Agents", "Humanoids", "Space", "Human potential"].map((tag) => (
+        <div className="flex flex-wrap items-center gap-3">
+          {["Agents", "Agentic UX", "Evals", "Human potential"].map((tag) => (
             <SignalBadge key={tag}>{tag}</SignalBadge>
           ))}
+          <Link href="/north-star" className="text-sm font-semibold text-space-signal">
+            Where the stack goes
+          </Link>
         </div>
       </CommandCTA>
     </div>

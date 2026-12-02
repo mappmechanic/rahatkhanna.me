@@ -19,6 +19,7 @@ export function SectionShell({
   intro,
   children,
   className,
+  titleAs = "h2",
 }: {
   id?: string;
   eyebrow?: string;
@@ -26,13 +27,16 @@ export function SectionShell({
   intro?: string;
   children: ReactNode;
   className?: string;
+  titleAs?: "h1" | "h2";
 }) {
+  const TitleTag = titleAs;
+
   return (
     <section id={id} className={cn("relative overflow-hidden px-6 py-20 md:px-10 md:py-28", className)}>
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 max-w-3xl">
           {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
-          <h2 className="text-3xl font-semibold text-white md:text-5xl">{title}</h2>
+          <TitleTag className="text-3xl font-semibold text-white md:text-5xl">{title}</TitleTag>
           {intro ? <p className="mt-5 text-lg leading-8 text-slate-300">{intro}</p> : null}
         </div>
         {children}

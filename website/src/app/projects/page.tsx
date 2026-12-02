@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BrainCircuit, Cpu, ExternalLink, LineChart, Orbit, ShieldCheck } from "lucide-react";
+import { BrainCircuit, ExternalLink, LineChart, ShieldCheck } from "lucide-react";
 
 import { CommandCTA, SignalMatrix } from "@/components/brand/mission-page";
 import { SectionShell, SignalBadge, SurfaceCard } from "@/components/brand/primitives";
@@ -8,37 +8,37 @@ import { profileHighlights, sitePrinciples, systems } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Selected case studies and shipped systems from Rahat Khanna across AI agents, Apple-scale platforms, ecommerce, and fintech.",
+  description: "Selected public work from Rahat Khanna across agent reliability, large-scale web platforms, ecommerce, and fintech.",
 };
 
 const shippedProducts = [
   {
-    title: "Apple Music on the Web",
+    title: "music.apple.com and classical.music.apple.com",
     href: "https://music.apple.com",
     label: "PLATFORM / MEDIA",
-    body: "Global consumer media experience and platform work across Apple Music.",
-    context: "Apple Media Products",
-  },
-  {
-    title: "Apple Podcasts Connect",
-    href: "https://podcastsconnect.apple.com",
-    label: "CREATOR / BUSINESS",
-    body: "Creator and business tooling for podcasters managing shows and pricing.",
-    context: "Creator tooling",
+    body: "Web experience for Apple Music and Apple Music Classical. Built with a team.",
+    context: "Apple Music",
   },
   {
     title: "100 Best Albums",
     href: "https://100best.music.apple.com",
     label: "EDITORIAL / LAUNCH",
-    body: "High-visibility Apple Music web experience supporting a flagship editorial moment.",
+    body: "My contribution to the public launch of the Apple Music 100 Best Albums site, with a team.",
     context: "Public launch",
+  },
+  {
+    title: "apps.apple.com",
+    href: "https://apps.apple.com",
+    label: "PLATFORM / COMMERCE",
+    body: "App Store on the web: App Store traffic, Top Charts and refactors, with a team.",
+    context: "App Store",
   },
   {
     title: "Flipkart Post-Order Systems",
     href: "https://flipkart.com",
     label: "COMMERCE / OPS",
     body: "Customer and operator-facing commerce systems at India’s largest ecommerce platform.",
-    context: "Flipkart scale",
+    context: "Flipkart",
   },
 ];
 
@@ -58,17 +58,17 @@ const portfolioSignals = [
     tone: "mint" as const,
   },
   {
-    label: "Embodied future",
-    value: "Humanoid ops",
-    detail: "The same reliability stack becomes more urgent when autonomy touches the physical world.",
-    icon: Cpu,
+    label: "Agentic UX",
+    value: "Supervision",
+    detail: "Interfaces for directing agents and seeing what they did.",
+    icon: BrainCircuit,
     tone: "ember" as const,
   },
   {
-    label: "Mission horizon",
-    value: "Space systems",
-    detail: "Delayed feedback and mission assurance sharpen the philosophy behind trustworthy agents.",
-    icon: Orbit,
+    label: "Evals",
+    value: "Inspectable quality",
+    detail: "Task success, tool use, and review before anyone is asked to trust an agent.",
+    icon: LineChart,
     tone: "signal" as const,
   },
 ];
@@ -79,7 +79,8 @@ export default function ProjectsPage() {
       <SectionShell
         eyebrow="Shipped product scale"
         title="Public products and platforms that prove product judgment at scale."
-        intro="These are selected public contexts from the pre-AI chapter: media, creator tooling, editorial launches, and commerce operations. The implementation details stay private; the product surfaces show the arena."
+        intro="These are selected public contexts: Apple Music and the App Store, built with a team, plus commerce operations. The implementation details stay private."
+        titleAs="h1"
         className="pt-32 md:pt-36"
       >
         <div className="grid gap-5 md:grid-cols-2">
@@ -115,8 +116,8 @@ export default function ProjectsPage() {
 
       <SectionShell
         eyebrow="Portfolio signal map"
-        title="Four operating domains, one reliability thesis."
-        intro="Each domain shows a different proof point: building autonomous systems, shipping at scale, thinking about embodied risk, and studying mission-grade reliability."
+        title="Reliability, interfaces, and the platforms behind them."
+        intro="Each domain shows a different proof point: agent reliability, shipping at scale, and the interfaces people use to supervise that work."
       >
         <SignalMatrix items={portfolioSignals} />
         <SignalRibbon items={sitePrinciples} />
@@ -124,7 +125,7 @@ export default function ProjectsPage() {
 
       <SectionShell
         title="Dated Profile Highlights"
-        intro="The proof points make more sense as a career timeline: founder execution, fintech scale, enterprise and commerce systems, Apple-scale platforms, and the current AI infrastructure chapter."
+        intro="The proof points make more sense as a career timeline: founder execution, a fintech payments startup, enterprise and commerce systems, large-scale web platforms, and the current agent infrastructure chapter."
         className="bg-black/20"
       >
         <div className="relative">

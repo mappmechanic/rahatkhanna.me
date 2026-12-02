@@ -8,7 +8,7 @@ import { contactChannels, internalTalkNote, publicAppearances, speakingTopics } 
 
 export const metadata: Metadata = {
   title: "Speaking",
-  description: "Invite Rahat Khanna to speak about AI agent infrastructure, evaluation, observability, career reinvention, humanoids, and space autonomy.",
+  description: "Invite Rahat Khanna to speak about agentic UX, agent reliability, evaluation, and career reinvention.",
 };
 
 const invitationSignals = [
@@ -53,22 +53,22 @@ const audienceTakeaways = [
   },
   {
     title: "A human story of technical reinvention",
-    body: "How founder roots, Apple-scale systems, and the AI shift can inspire builders to take larger swings.",
+    body: "How founder roots, large-scale web platform experience, and the AI shift can inspire builders to take larger swings.",
   },
 ];
 
 const speakerBios = [
   {
     label: "Short bio",
-    body: "Rahat Khanna is a Staff Software Engineer focused on AI agent infrastructure, evaluation, observability, and enterprise-ready autonomy. His work spans founder/CTO execution, Flipkart-scale commerce systems, Apple-scale web platforms, and production AI reliability patterns. He speaks about moving from demo AI to trustworthy autonomous systems.",
+    body: "Rahat Khanna is a Staff Software Engineer at Apple and an Agentic UX Builder. His work spans founder and CTO execution, commerce systems, large-scale web platform experience, and production AI reliability patterns. He speaks about moving from demo AI to trustworthy autonomous systems.",
   },
   {
     label: "Medium bio",
-    body: "Rahat Khanna is a Staff Software Engineer focused on making AI agents reliable, observable, and enterprise-ready. His career spans founder and CTO work, fintech infrastructure, enterprise transformation, Flipkart-scale commerce systems, and Apple-scale web platforms across ads and media products. His current thesis is that production AI needs a reliability stack: traces, evals, guardrails, supervision, cost visibility, and human escalation. Rahat speaks to builders, executives, and students about the shift from impressive AI demos to inspectable autonomous systems, and about how young technologists can build durable careers in the AI era.",
+    body: "Rahat Khanna is a Staff Software Engineer at Apple focused on agentic UX, agent reliability, and evals. His career spans founder and CTO work, a fintech payments startup, enterprise transformation, and Flipkart commerce systems, then large-scale web platform experience. His current thesis is that production AI needs a reliability stack: traces, evals, guardrails, supervision, cost visibility, and human escalation. Rahat speaks to builders, executives, and students about the shift from impressive AI demos to inspectable autonomous systems, and about how young technologists can build durable careers in the AI era.",
   },
   {
     label: "Extended bio",
-    body: "Rahat Khanna is a Staff Software Engineer focused on AI agent infrastructure, evaluation, observability, guardrails, and enterprise-ready autonomy. His career began as a founder and CTO, building hundreds of websites and enterprise applications and helping architect fintech infrastructure that handled large-scale transaction volume. He later worked across enterprise transformation, Flipkart-scale commerce systems, and Apple-scale web platforms for ads and media products. Rahat's current work and public thesis center on the reliability layer for autonomous systems: traces, evals, memory, tool policy, supervision, cost and latency visibility, and human escalation. He is interested in the intersection of AI agents, humanoids, space, and human potential because each domain raises the same question: how do we trust autonomous systems when the stakes keep increasing? His talks connect technical depth, executive judgment, and an honest career story for ambitious young technologists.",
+    body: "Rahat Khanna is a Staff Software Engineer at Apple focused on agentic UX, evaluation, observability, guardrails, and enterprise-ready autonomy. His career began as a founder and CTO, building websites and enterprise applications and becoming CTO of a fintech payments startup. He later worked across enterprise transformation, Flipkart commerce systems, and large-scale web platforms. Rahat's current work and public thesis center on the reliability layer for autonomous systems: traces, evals, memory, tool policy, supervision, cost and latency visibility, and human escalation. He works on how people supervise, verify, and trust AI agents. His talks connect technical depth, executive judgment, and an honest career story for ambitious young technologists.",
   },
 ];
 
@@ -81,17 +81,17 @@ const talkAbstracts = [
     takeaways: ["Trace-first operations", "Evaluation as risk language", "Human escalation as product surface"],
   },
   {
-    title: "The New Staff Engineer: Architect, Evaluator, Operator",
+    title: "The New Staff Software Engineer: Architect, Evaluator, Operator",
     audience: "AI labs, engineering organizations, universities, founder communities",
     abstract:
       "A leadership talk on how senior engineers create leverage when AI writes more code. The role shifts from only building features to designing systems of judgment: harnesses, evals, policies, workflows, and feedback loops.",
     takeaways: ["Leverage through system design", "Evaluation-first leadership", "Mentorship during the AI shift"],
   },
   {
-    title: "From India Founder to Apple Staff Engineer",
+    title: "From India Founder to Staff Software Engineer",
     audience: "Universities, developer communities, early-career technologists",
     abstract:
-      "A human and technical story about reinvention: founder roots, high-scale systems, Apple-scale platform work, and the current AI infrastructure chapter. The talk is designed to make ambitious technical growth feel reachable and practical.",
+      "A human and technical story about reinvention: founder roots, high-scale systems, large-scale web platform work, and the current AI infrastructure chapter. The talk is designed to make ambitious technical growth feel reachable and practical.",
     takeaways: ["Career reinvention patterns", "Founder-to-platform lessons", "Building confidence through real systems"],
   },
 ];
@@ -101,8 +101,9 @@ export default function SpeakingPage() {
     <div className="space-field min-h-screen">
       <SectionShell
         eyebrow="Talk topics"
-        title="Three talks, each with a different mission profile."
-        intro="The topics are arranged like launch paths so conference organizers can immediately see which audience each one serves."
+        title="Three talks I can give."
+        intro="Each talk lists the audience it fits, so organizers can pick quickly."
+        titleAs="h1"
         className="pt-32 md:pt-36"
       >
         <MissionRail
@@ -152,7 +153,7 @@ export default function SpeakingPage() {
           <SurfaceCard>
             <SignalBadge>Short bio</SignalBadge>
             <p className="mt-5 text-base leading-8 text-slate-300">
-              Rahat Khanna is a Staff Software Engineer focused on AI agent infrastructure, evaluation, observability, and enterprise-ready autonomy. His work bridges Apple-scale platform engineering, founder experience, and a long-term thesis across agents, humanoids, and space.
+              Rahat Khanna is a Staff Software Engineer at Apple and an Agentic UX Builder. His work bridges large-scale web platform experience, founder experience, and a thesis about agents people can supervise and trust.
             </p>
           </SurfaceCard>
           <SurfaceCard>

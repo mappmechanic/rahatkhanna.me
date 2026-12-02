@@ -120,7 +120,7 @@ export default function DesignSystemPage() {
         <SignalRibbon items={["LLM-as-Judge", "Agent tracing", "Human escalation", "Tool policy", "Mission autonomy"]} />
       </SectionShell>
 
-      <SectionShell title="Mission Control HUD Kit" intro="A more cinematic, interactive system for the future site: exosuit diagnostics, command-center telemetry, agent fleet controls, and reliability matrices. Original, but with the premium armored-HUD energy you were asking for.">
+      <SectionShell title="Mission Control HUD Kit" intro="A cinematic review surface for the design system. Illustrative interface concept, not real data. This route stays noindex.">
         <MissionControlHud />
         <div className="mt-8">
           <FutureComponentMap />

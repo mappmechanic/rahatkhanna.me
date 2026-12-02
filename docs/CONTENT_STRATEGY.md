@@ -6,17 +6,17 @@ The site should speak to senior AI decision-makers while still leaving a path fo
 
 Primary line:
 
-> I build the infrastructure that makes AI agents reliable, observable, and enterprise-ready.
+> I build agents you can trust, and the interfaces you use to direct them.
 
 Support this with:
 
+- Agentic UX.
 - Agent reliability.
-- Evaluation systems.
-- Observability.
-- Guardrails.
-- Enterprise workflows.
-- Mission-grade autonomy.
-- Long-term vision across agents, humanoids, and space.
+- Evaluation.
+- Supervision and human oversight.
+- Large-scale web platform experience, stated without unsourced numbers.
+
+Do not publish job-search goals. Humanoids and space are not part of the home, vision, or metadata story. A short note lives on `/north-star`.
 
 ## Route Intent
 
@@ -57,8 +57,18 @@ Support this with:
 
 `/vision`
 
-- Long-term thesis: AI agents, humanoids, space, and human potential.
+- Long-term thesis: agentic UX, evals, and supervision.
 - Should be concrete, not vague futurism.
+- Links to `/north-star` for the short "Where the stack goes" note.
+
+`/north-star`
+
+- Short public note on humanoids and space. Not a nav item.
+
+`/contact`
+
+- Mailto page only. No form and no newsletter.
+- Uses `yehtechnologies@gmail.com` until `hello@rahatkhanna.me` can receive mail.
 
 `/os`
 
@@ -94,6 +104,8 @@ Avoid:
 - Treating the site like a generic personal brand funnel.
 
 ## Thought Leadership Pillars
+
+Humanoids and space are not launch-page copy. The public page for that note is `/north-star`.
 
 AI agents:
 

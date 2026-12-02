@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
-import { contactChannels, navItems } from "@/lib/site-data";
+import { navItems } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 export function Header() {
@@ -27,6 +27,9 @@ export function Header() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
+  const pageLinks = navItems.filter((item) => item.href !== "/contact");
+  const contactLink = navItems.find((item) => item.href === "/contact") ?? { label: "Contact", href: "/contact" };
+
   return (
     <header
       className={cn(
@@ -45,7 +48,7 @@ export function Header() {
         </Link>
 
         <div className="hidden items-center gap-1 md:flex">
-          {navItems.map((item) => (
+          {pageLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -59,12 +62,12 @@ export function Header() {
           ))}
         </div>
 
-        <a
-          href={contactChannels.generalHref}
+        <Link
+          href={contactLink.href}
           className="hidden rounded-md bg-space-signal px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 md:inline-flex"
         >
-          Contact
-        </a>
+          {contactLink.label}
+        </Link>
 
         <button
           type="button"
@@ -80,7 +83,7 @@ export function Header() {
       {isMenuOpen ? (
         <div className="border-t border-space-line/20 bg-space-void/95 px-6 py-4 backdrop-blur-xl md:hidden">
           <div className="grid gap-2">
-            {navItems.map((item) => (
+            {pageLinks.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
@@ -93,12 +96,13 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <a
-              href={contactChannels.generalHref}
+            <Link
+              href={contactLink.href}
+              onClick={() => setIsMenuOpen(false)}
               className="mt-2 rounded-md bg-space-signal px-3 py-3 text-center text-sm font-semibold text-slate-950"
             >
-              Contact
-            </a>
+              {contactLink.label}
+            </Link>
           </div>
         </div>
       ) : null}

@@ -180,14 +180,15 @@ export function MissionRail({ items, stagger = true }: { items: RailItem[]; stag
 export function SignalMatrix({ items }: { items: MatrixItem[] }) {
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-      {items.map((item, index) => {
+      {items.map((item) => {
         const Icon = item.icon;
         return (
           <div key={item.label} className="mission-node border border-space-line/25 bg-black/20 p-5">
-            <div className="mb-5 flex items-center justify-between gap-4">
-              {Icon ? <Icon className={cn("h-6 w-6", toneText[item.tone ?? "signal"])} /> : null}
-              <span className="font-mission ml-auto text-xs text-slate-500">SIG-{String(index + 1).padStart(2, "0")}</span>
-            </div>
+            {Icon ? (
+              <div className="mb-5 flex items-center justify-between gap-4">
+                <Icon className={cn("h-6 w-6", toneText[item.tone ?? "signal"])} />
+              </div>
+            ) : null}
             <p className="font-mission text-xs text-space-signal">{item.label}</p>
             <h3 className="mt-3 text-2xl font-semibold text-white">{item.value}</h3>
             {item.detail ? <p className="mt-4 text-sm leading-7 text-slate-300">{item.detail}</p> : null}

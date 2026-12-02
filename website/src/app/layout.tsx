@@ -13,25 +13,23 @@ import { Analytics } from "@vercel/analytics/react"
 export const metadata: Metadata = {
   metadataBase: new URL("https://rahatkhanna.me"),
   title: {
-    default: "Rahat Khanna | AI Agent Infrastructure",
+    default: "Rahat Khanna | Agentic UX Builder, AI Agent Reliability and Evals",
     template: "%s | Rahat Khanna",
   },
   description:
-    "Rahat Khanna is a Staff Engineer building AI agent infrastructure, evaluation, observability, and governance systems for enterprise-ready autonomy.",
+    "Rahat Khanna is a Staff Software Engineer at Apple and an Agentic UX Builder. He works on how people supervise, verify and trust AI agents.",
   manifest: '/manifest.json',
   openGraph: {
-    title: "Rahat Khanna | AI Agent Infrastructure",
-    description:
-      "Staff Engineer focused on reliable AI agents, observability, evaluation, humanoids, space, and the future of autonomous systems.",
+    title: "Rahat Khanna | Agentic UX Builder, AI Agent Reliability and Evals",
+    description: "Agentic UX, agent reliability and evals. Staff Software Engineer at Apple.",
     url: "https://rahatkhanna.me",
     siteName: "Rahat Khanna",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Rahat Khanna | AI Agent Infrastructure",
-    description:
-      "Reliable AI agents, observability, evaluation, and frontier autonomy.",
+    title: "Rahat Khanna | Agentic UX Builder, AI Agent Reliability and Evals",
+    description: "Agentic UX, agent reliability and evals.",
   },
   appleWebApp: {
     capable: true,
@@ -55,7 +53,7 @@ const personJsonLd = {
   url: "https://rahatkhanna.me",
   jobTitle: "Staff Software Engineer",
   sameAs: [
-    "https://linkedin.com/in/rahatkhanna",
+    "https://www.linkedin.com/in/rahatkh",
     "https://github.com/mappmechanic",
     "https://x.com/mappmechanic",
   ],
@@ -64,8 +62,8 @@ const personJsonLd = {
     "Agent Observability",
     "LLM Evaluation",
     "AI Infrastructure",
-    "Humanoids",
-    "Space Technology",
+    "Agentic UX",
+    "AI Agent Evaluation",
   ],
 };
 
