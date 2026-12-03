@@ -81,15 +81,9 @@ export function MissionPageHero({
           {primaryCta || secondaryCta ? (
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               {primaryCta ? (
-                primaryCta.href.startsWith("mailto:") ? (
-                  <a href={primaryCta.href} className="inline-flex">
-                    {primaryAction}
-                  </a>
-                ) : (
-                  <Link href={primaryCta.href} className="inline-flex">
-                    {primaryAction}
-                  </Link>
-                )
+                <Link href={primaryCta.href} className="inline-flex">
+                  {primaryAction}
+                </Link>
               ) : null}
               {secondaryCta ? (
                 <Link
@@ -214,7 +208,6 @@ export function CommandCTA({
   action: string;
   children?: ReactNode;
 }) {
-  const isMail = href.startsWith("mailto:");
   const actionNode = (
     <span className="inline-flex items-center justify-center gap-2 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300">
       {action} <ArrowRight className="h-4 w-4" />
@@ -233,15 +226,9 @@ export function CommandCTA({
               <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-300">{body}</p>
               {children ? <div className="mt-6">{children}</div> : null}
             </div>
-            {isMail ? (
-              <a href={href} className="inline-flex">
-                {actionNode}
-              </a>
-            ) : (
-              <Link href={href} className="inline-flex">
-                {actionNode}
-              </Link>
-            )}
+            <Link href={href} className="inline-flex">
+              {actionNode}
+            </Link>
           </div>
         </div>
       </div>

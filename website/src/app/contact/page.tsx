@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
-import { Mail } from "lucide-react";
 
-import { contactChannels } from "@/lib/site-data";
+import { VideoLetterSignup } from "@/components/video-letter-signup";
+import { linkedInProfileUrl, mentoringFallback } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Email me about speaking, collaboration, or mentoring. I read every note and reply.",
+  description: "Message me on LinkedIn about speaking, collaboration, or mentoring.",
   alternates: { canonical: "/contact" },
 };
 
 const contactLinks = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/rahatkh" },
   { label: "GitHub", href: "https://github.com/mappmechanic" },
   { label: "X", href: "https://x.com/mappmechanic" },
 ];
@@ -22,15 +21,21 @@ export default function ContactPage() {
         <div className="mx-auto max-w-3xl">
           <h1 className="text-4xl font-semibold text-white md:text-6xl">Contact</h1>
           <p className="mt-6 text-lg leading-8 text-slate-300">
-            The fastest way to reach me is email. I read everything and reply to speaking invitations, collaboration ideas and mentoring questions.
+            The best way to reach me is a message on LinkedIn.
           </p>
           <a
-            href={contactChannels.generalHref}
+            href={linkedInProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             className="mt-8 inline-flex items-center gap-3 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
           >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            {contactChannels.generalEmail}
+            Message me on LinkedIn
           </a>
+          <p className="mt-4 text-sm text-slate-400">
+            <a href={linkedInProfileUrl} target="_blank" rel="noopener noreferrer" className="text-space-signal">
+              {mentoringFallback}
+            </a>
+          </p>
           <div className="mt-8 flex flex-wrap gap-3">
             {contactLinks.map((link) => (
               <a
@@ -44,6 +49,7 @@ export default function ContactPage() {
               </a>
             ))}
           </div>
+          <VideoLetterSignup />
           <p className="mt-10 text-sm text-slate-500">Views are my own.</p>
         </div>
       </section>

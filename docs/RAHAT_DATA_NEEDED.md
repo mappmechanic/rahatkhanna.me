@@ -40,7 +40,7 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 
 ## Contact And Conversion
 
-- `hello@rahatkhanna.me` has no MX records. The live mailto stays `yehtechnologies@gmail.com` until mail to hello@ is shown to arrive.
+- Do not publish an email address. Messages go through LinkedIn. VideoLetter stays preview-only until Rahat picks a provider.
 - The external booking link stays hidden. Do not add a paid course link.
 - Newsletter stays off. Contact is mailto only, on `/contact`.
 - Confirm the FreeCodeCamp (Feb 10, 2018) and Packt (Jun 12, 2016) article URLs. The site shows `[URL PLACEHOLDER]` until then.

@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { VideoLetterSignup } from "@/components/video-letter-signup";
 import { footerLinks, publicSafetyNote } from "@/lib/site-data";
 
 const linkClassName = "rounded-md border border-space-line/30 px-3 py-2 text-sm text-slate-300 transition hover:border-space-signal hover:text-white";
@@ -12,6 +13,7 @@ export function Footer() {
           <Link href="/" className="text-sm font-semibold text-white">Rahat Khanna</Link>
           <p className="mt-2 text-sm text-slate-400">Agentic UX, agent reliability, and evals.</p>
           <p className="mt-3 max-w-2xl text-xs leading-5 text-slate-500">{publicSafetyNote}</p>
+          <VideoLetterSignup variant="compact" />
         </div>
         <div className="flex flex-wrap gap-3">
           {footerLinks.map((link) =>

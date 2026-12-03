@@ -22,13 +22,9 @@ export const metrics = [
   { value: "Mentor", label: "ADPList [Rahat to confirm profile is active]" },
 ];
 
-// hello@rahatkhanna.me has no MX records. Keep yehtechnologies@gmail.com as the address that is actually used until mail to hello@ is shown to arrive.
-export const contactChannels = {
-  generalEmail: "yehtechnologies@gmail.com",
-  generalHref: "mailto:yehtechnologies@gmail.com",
-  speakingEmail: "yehtechnologies@gmail.com",
-  speakingHref: "mailto:yehtechnologies@gmail.com?subject=Speaking%20invitation",
-};
+export const linkedInProfileUrl = "https://www.linkedin.com/in/rahatkh";
+
+export const mentoringFallback = "Or message me on LinkedIn.";
 
 export const thesisCards = [
   {
@@ -241,7 +237,7 @@ export const navItems = [
 
 export const footerLinks = [
   { label: "Contact", href: "/contact" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/rahatkh" },
+  { label: "LinkedIn", href: linkedInProfileUrl },
   { label: "GitHub", href: "https://github.com/mappmechanic" },
   { label: "X", href: "https://x.com/mappmechanic" },
 ];

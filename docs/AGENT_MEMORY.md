@@ -43,8 +43,8 @@ The public label is Agentic UX Builder: Staff Software Engineer at Apple, founde
 - `Writing` and `OS` are no longer top-level public nav tabs. Writing belongs inside `/vision#writing`; Rahat OS belongs inside `/vision#rahat-os` as a future direction, not a standalone public product claim.
 - Real public profile highlights should stay visible: YEH Technologies, instantPay, Genpact, Flipkart, Apple platforms, AI agent infrastructure, and mentorship.
 - Keep sensitive work sanitized. Public Apple wording is limited to "Staff Software Engineer at Apple" and work "with a team". No uncleared product names, team names, scale slogans, or internal dates that sources do not agree on.
-- Do not publish job-search goals, unsourced numbers, paid booking links, a newsletter, a contact form, or family imagery.
-- The live contact address is `yehtechnologies@gmail.com` until mail to `hello@rahatkhanna.me` is shown to arrive. `hello@` has no MX records.
+- Do not publish job-search goals, unsourced numbers, paid booking links, family imagery, or a public email address.
+- Reach Rahat on LinkedIn. The VideoLetter form stays preview-only until `VIDEOLETTER_PROVIDER` is set. It stores nothing and makes no provider calls while that variable is unset.
 - LinkedIn is `https://www.linkedin.com/in/rahatkh`.
 - `/contact` is the header and footer contact path. `/design-system` and `/landing-prototype` stay noindexed and out of the nav.
 - The root title is "Agent reliability, evals, and the UX of trust | Agentic UX Builder". Preview and local builds send noindex. Production indexing uses the apex host.

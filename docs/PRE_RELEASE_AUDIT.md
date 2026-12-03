@@ -21,7 +21,7 @@ Resolved after this audit:
 - Retired AI Multiverse API/data files were removed.
 - The unused Firebase contact API was removed.
 - Old coaching-first landing page, video modal, rocket/star hero, and form components were removed.
-- Contact channels are centralized: general contact uses `hello@rahatkhanna.me`; speaking invitations use `yehtechnologies@gmail.com`.
+- Contact is a page, not an email address. Speaking invitations go to that page.
 - The footer now includes public-safety language about personal views and private proprietary details.
 - The hero now includes a compact proof strip.
 - The speaking page now has public-safe speaker bio copy and talk abstracts.
@@ -54,7 +54,7 @@ The release site should make this line unmistakable within five seconds:
 - `Rahat OS` is framed as future direction inside Vision, not as a public product claim.
 - The homepage finally connects founder roots, large-scale web platforms, agent infrastructure, and mentorship.
 - The visual language is no longer generic AI cards. The mission rails, HUD surfaces, telemetry strips, constellation patterns, and signal ribbons are much more distinctive.
-- Speaking CTAs correctly use `yehtechnologies@gmail.com`.
+- Speaking invitations go to `/contact`.
 - The build currently passes typecheck, lint, and production build.
 
 ## Release Blockers
@@ -89,7 +89,7 @@ Implemented:
 
 Status: resolved in this branch.
 
-The old Firebase-backed contact API has been removed. The new site uses explicit `mailto:` CTAs.
+The old Firebase-backed contact API has been removed. The site no longer publishes an email address.
 
 Implemented:
 
@@ -180,9 +180,7 @@ Add or refine:
 - A sharper proof strip near the hero.
 - A clearer "current chapter" module: what Rahat is building now in agent infrastructure.
 - A more human sentence in the career arc that makes the journey memorable.
-- Contact CTA split:
-  - General: `hello@rahatkhanna.me`
-  - Speaking: `yehtechnologies@gmail.com`
+- Contact goes to `/contact`. There is no public email address.
 
 ### Projects
 

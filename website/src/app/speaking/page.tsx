@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { BrainCircuit, ExternalLink, LockKeyhole, Mail, Mic2, RadioTower, Rocket, Users, Youtube } from "lucide-react";
+import { BrainCircuit, ExternalLink, LockKeyhole, Mic2, RadioTower, Rocket, Users, Youtube } from "lucide-react";
 
 import { CommandCTA, MissionRail, SignalMatrix } from "@/components/brand/mission-page";
 import { SectionShell, SignalBadge, SurfaceCard } from "@/components/brand/primitives";
 import { SignalRibbon } from "@/components/brand/unique-elements";
-import { contactChannels, internalTalkNote, publicAppearances, speakingTopics } from "@/lib/site-data";
+import { internalTalkNote, publicAppearances, speakingTopics } from "@/lib/site-data";
 
 export const metadata: Metadata = {
   title: "Speaking",
@@ -216,13 +216,12 @@ export default function SpeakingPage() {
         label="BOOKING PATH / DIRECT SIGNAL"
         title="Invite Rahat to speak."
         body="Best fit: AI agent infrastructure, developer tools, engineering leadership, startup AI strategy, and student inspiration events."
-        href={contactChannels.speakingHref}
-        action="Send invitation"
+        href="/contact"
+        action="Invite me to speak"
       >
         <div className="flex items-center gap-3 text-sm text-slate-300">
           <RadioTower className="h-4 w-4 text-space-signal" />
           Include audience, event date, format, and the strongest talk fit.
-          <Mail className="h-4 w-4 text-space-mint" />
         </div>
       </CommandCTA>
     </div>

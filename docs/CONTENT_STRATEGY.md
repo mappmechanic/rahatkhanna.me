@@ -6,7 +6,7 @@ The site should speak to senior AI decision-makers while still leaving a path fo
 
 Primary line:
 
-> I build agents you can trust, and the interfaces you use to direct them.
+> Agent reliability, evals, and the UX of trust.
 
 Support this with:
 
@@ -67,8 +67,8 @@ Do not publish job-search goals. Humanoids and space are not part of the home, v
 
 `/contact`
 
-- Mailto page only. No form and no newsletter.
-- Uses `yehtechnologies@gmail.com` until `hello@rahatkhanna.me` can receive mail.
+- LinkedIn is the way to reach Rahat. No public email address.
+- VideoLetter signup is on the page and in the footer. It is preview-only until a provider is chosen.
 
 `/os`
 

@@ -2,7 +2,7 @@
 
 Rahat Khanna's personal website is being redesigned from a traditional portfolio into a public executive presence and the first shell of a future Personal OS.
 
-The public site should communicate, within a few seconds, that Rahat builds agents you can trust, and the interfaces you use to direct them. The long-term direction is broader: a public/private mission-control system for life, work, writing, AI agents, and future operating signals.
+The public site should communicate, within a few seconds, agent reliability, evals, and the UX of trust. The long-term direction is broader: a public/private mission-control system for life, work, writing, AI agents, and future operating signals.
 
 ## Current Direction
 

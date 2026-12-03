@@ -179,10 +179,10 @@ export function SpaceMotionScene({ mode = "hero", className, showCopy = true }: 
                 Agentic UX / Agent Reliability / Evals
               </p>
               <h1 className="text-4xl font-semibold leading-tight text-white md:text-6xl">
-                I build agents you can trust, and the interfaces you use to direct them.
+                Agent reliability, evals, and the UX of trust.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-                Agentic UX Builder. I moved from designing large-scale consumer interfaces to designing how people supervise, verify, and collaborate with AI agents. Founder and CTO before that. Staff Software Engineer at Apple.
+                Agentic UX Builder. I moved from designing large-scale consumer interfaces to designing how people supervise, verify, and collaborate with AI agents. Staff Software Engineer at Apple. Founder and CTO before that.
               </p>
               <div className="mt-6 grid max-w-3xl gap-3 sm:grid-cols-2">
                 {heroProofs.map((proof) => (
@@ -201,7 +201,7 @@ export function SpaceMotionScene({ mode = "hero", className, showCopy = true }: 
                   Explore Agentic UX <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
-                  href="/speaking"
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-md border border-space-line/50 bg-space-panel/70 px-5 py-3 text-sm font-semibold text-white transition hover:border-space-signal"
                 >
                   Invite me to speak
