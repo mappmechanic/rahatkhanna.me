@@ -17,9 +17,9 @@ export const sitePrinciples = [
 export const metrics = [
   { value: "Founder + CTO", label: "fintech payments startup" },
   { value: "Author", label: "Getting Started with Ionic, Packt, 2016" },
-  { value: "Speaker", label: "JS Remote Conf 2015, GDG DevFest Bangalore 2016, Vancouver.dev DevTalks 2024 [Rahat to confirm each]" },
+  { value: "Speaker", label: "JS Remote Conf 2015, GDG DevFest Bangalore 2016. [PLACEHOLDER: confirm each event and year]" },
   { value: "Staff", label: "Software Engineer at Apple" },
-  { value: "Mentor", label: "ADPList [Rahat to confirm profile is active]" },
+  { value: "Mentor", label: "ADPList. [PLACEHOLDER: confirm his profile is active]" },
 ];
 
 export const linkedInProfileUrl = "https://www.linkedin.com/in/rahatkh";
@@ -48,7 +48,7 @@ export const careerArc = [
   {
     era: "Founder roots",
     years: "2008 - 2012",
-    title: "YEH Technologies, instantPay",
+    title: "Founder and CTO",
     body: "Built websites and enterprise apps for clients, then became CTO of a fintech payments startup.",
   },
   {
@@ -74,14 +74,14 @@ export const careerArc = [
 export const profileHighlights = [
   {
     years: "2008 - 2012",
-    label: "FOUNDER ROOTS / YEH TECHNOLOGIES",
+    label: "FOUNDER ROOTS",
     title: "Built websites and enterprise apps for clients.",
     body: "The early chapter was hands-on founder work: selling, designing, shipping, and learning how real customers judge software.",
     meta: "entrepreneurship",
   },
   {
     years: "2011 - 2012",
-    label: "FINTECH SCALE / INSTANTPAY",
+    label: "FINTECH / CTO",
     title: "Was CTO of a fintech payments startup.",
     body: "Set the technology foundation for a multi-service fintech platform where reliability, throughput, and operator trust mattered every day.",
     meta: "CTO experience",
@@ -110,7 +110,7 @@ export const profileHighlights = [
   {
     years: "2023 - now",
     label: "MENTORSHIP / HUMAN IMPACT",
-    title: "Mentor on ADPList. [Rahat to confirm]",
+    title: "Mentor on ADPList. [PLACEHOLDER: confirm his profile is active]",
     body: "The public mission is not only technical credibility. It is helping younger technologists see a bigger path for themselves.",
     meta: "impact",
   },
@@ -158,21 +158,33 @@ export const writingPosts = [
 
 export const speakingTopics = [
   {
-    title: "Production AI Is Nothing Like Demo AI",
-    body: "A field guide for agent reliability, observability, escalation, and executive trust.",
-    audience: "AI agent conferences, engineering leadership summits, startup operator events",
+    title: "Proving the agent did it.",
+    body: "Check the end state, not the agent's reply.",
   },
   {
-    title: "The New Staff Software Engineer: Architect, Evaluator, Operator",
-    body: "How senior technologists create leverage when AI writes more of the code.",
-    audience: "Labs, engineering orgs, universities, founder communities",
+    title: "Understanding agent swarms and software factories.",
+    body: "What you need to see when many agents work at once.",
   },
   {
-    title: "From India Founder to Staff Software Engineer",
-    body: "A practical reinvention story for young technologists building ambitious careers.",
-    audience: "Universities, developer communities, early-career technologists",
+    title: "From large-scale UX to agentic UX.",
+    body: "Trust, approvals, undo and handoff when the user supervises instead of clicks.",
+  },
+  {
+    title: "From incident to test case.",
+    body: "Turn one agent failure into a regression suite.",
+  },
+  {
+    title: "From India Founder to Staff Software Engineer.",
+    body: "Builder and teacher story, for community and career venues only.",
   },
 ];
+
+export const northStar = {
+  heading: "Building toward one product that touches billions of people.",
+  statement: "Soon build a new, novel product that touches billions of people's lives, within my lifetime.",
+  why: "I started with a school website. Everything since has been a bigger version of the same question: what does it take for people to use something and trust it?",
+  how: "Agentic UX, then the reliability and evals that make agents trustworthy, then products people can hand real work to.",
+};
 
 export const publicAppearances = [
   {
@@ -229,8 +241,12 @@ export const motionStates = [
 ];
 
 export const navItems = [
+  { label: "About", href: "/about" },
+  { label: "Agentic UX", href: "/agentic-ux" },
   { label: "Projects", href: "/projects" },
   { label: "Speaking", href: "/speaking" },
+  { label: "Mentoring", href: "/mentoring" },
+  { label: "Recognition", href: "/recognition" },
   { label: "Vision", href: "/vision" },
   { label: "Contact", href: "/contact" },
 ];

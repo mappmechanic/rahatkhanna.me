@@ -4,9 +4,13 @@ const siteUrl = "https://rahatkhanna.me";
 
 const publicRoutes = [
   "/",
+  "/about",
+  "/agentic-ux",
   "/projects",
   "/projects/agent-observability",
   "/speaking",
+  "/mentoring",
+  "/recognition",
   "/vision",
   "/north-star",
   "/contact",

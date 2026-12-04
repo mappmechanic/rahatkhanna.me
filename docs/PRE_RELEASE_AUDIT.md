@@ -40,7 +40,7 @@ Still open:
 The site must serve these outcomes:
 
 - Invitations to speak at serious AI agent, AI infrastructure, and applied AI conferences.
-- Long-term thought leadership around agents, humanoids, space, and trustworthy autonomy.
+- Long-term thought leadership around agents and trustworthy autonomy.
 - Inspiration for young technologists through a credible reinvention story.
 
 The release site should make this line unmistakable within five seconds:
@@ -49,7 +49,7 @@ The release site should make this line unmistakable within five seconds:
 
 ## What Works Now
 
-- Public navigation is focused: `Projects`, `Speaking`, and `Vision`.
+- Public navigation includes About, Agentic UX, Projects, Speaking, Mentoring, Recognition, and Vision.
 - `Writing` now lives inside Vision, which is correct until there are enough published essays for a standalone writing hub.
 - `Rahat OS` is framed as future direction inside Vision, not as a public product claim.
 - The homepage finally connects founder roots, large-scale web platforms, agent infrastructure, and mentorship.
@@ -225,7 +225,7 @@ Before release, publish at least one real essay-length artifact directly on the 
 
 - "Why Agent Observability Is the Bottleneck for Enterprise AI"
 - "Production AI Is Nothing Like Demo AI"
-- "Agents, Humanoids, and Space: The Coming Autonomy Stack"
+- A field note on agentic UX, once Rahat writes it in his own words.
 
 The writing must be concrete: examples, operating models, evaluation metrics, and leadership implications.
 
@@ -248,7 +248,7 @@ Useful positioning:
 - Production AI is not demo AI.
 - Agent observability is the cockpit for enterprise autonomy.
 - Evaluation is the executive language for AI agent risk.
-- The same reliability stack will matter for humanoids and mission-grade autonomy.
+- The public thesis is agents a person can inspect, verify, and direct.
 
 This maps well to agentic systems, applied AI, AI infrastructure, and B2B agent events.
 

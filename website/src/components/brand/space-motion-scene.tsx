@@ -65,11 +65,16 @@ const currentStackLayers: StackLayer[] = [
   },
 ];
 
-const heroProofs = [
-  { label: "Role", value: "Staff Software Engineer", detail: "at Apple" },
-  { label: "Systems", value: "Evaluation + observability", detail: "Reliable enterprise agents" },
-  { label: "Scale", value: "Large-scale web platforms", detail: "Consumer media and commerce" },
-  { label: "Founder", value: "Founder and CTO", detail: "Fintech payments startup" },
+const heroProofs: { label: string; value: string; detail: string; href?: string }[] = [
+  { label: "Role", value: "Staff Software Engineer at Apple", detail: "Views are my own." },
+  { label: "Focus", value: "Agentic UX", detail: "Agent reliability and evals are the proof." },
+  {
+    label: "Built with a team",
+    value: "music.apple.com, classical.music.apple.com",
+    detail: "Apple Music on the web",
+    href: "https://music.apple.com",
+  },
+  { label: "Roots", value: "Founder and CTO", detail: "Fintech payments startup, then Flipkart" },
 ];
 
 export function SpaceMotionScene({ mode = "hero", className, showCopy = true }: SpaceMotionSceneProps) {
@@ -185,17 +190,38 @@ export function SpaceMotionScene({ mode = "hero", className, showCopy = true }: 
                 Agentic UX Builder. I moved from designing large-scale consumer interfaces to designing how people supervise, verify, and collaborate with AI agents. Staff Software Engineer at Apple. Founder and CTO before that.
               </p>
               <div className="mt-6 grid max-w-3xl gap-3 sm:grid-cols-2">
-                {heroProofs.map((proof) => (
-                  <div key={proof.label} className="mission-node border border-space-line/25 bg-black/25 px-4 py-3 backdrop-blur-sm">
-                    <p className="font-mission text-xs uppercase tracking-normal text-space-signal">{proof.label}</p>
-                    <p className="mt-1 text-sm font-semibold text-white">{proof.value}</p>
-                    <p className="mt-1 text-xs leading-5 text-slate-400">{proof.detail}</p>
-                  </div>
-                ))}
+                {heroProofs.map((proof) => {
+                  const card = (
+                    <>
+                      <p className="font-mission text-xs uppercase tracking-normal text-space-signal">{proof.label}</p>
+                      <p className="mt-1 text-sm font-semibold text-white">{proof.value}</p>
+                      <p className="mt-1 text-xs leading-5 text-slate-400">{proof.detail}</p>
+                    </>
+                  );
+                  const cardClass = "mission-node border border-space-line/25 bg-black/25 px-4 py-3 backdrop-blur-sm";
+                  if (proof.href) {
+                    return (
+                      <a
+                        key={proof.label}
+                        href={proof.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(cardClass, "transition hover:border-space-signal")}
+                      >
+                        {card}
+                      </a>
+                    );
+                  }
+                  return (
+                    <div key={proof.label} className={cardClass}>
+                      {card}
+                    </div>
+                  );
+                })}
               </div>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
-                  href="/projects"
+                  href="/agentic-ux"
                   className="inline-flex items-center justify-center gap-2 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
                 >
                   Explore Agentic UX <ArrowRight className="h-4 w-4" />

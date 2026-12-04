@@ -8,9 +8,9 @@ The site is becoming Rahat OS: a public executive presence today, and eventually
 
 The public website should make one idea unmistakable:
 
-> Rahat builds agents you can trust, and the interfaces you use to direct them.
+> Agent reliability, evals, and the UX of trust.
 
-The public label is Agentic UX Builder: Staff Software Engineer at Apple, founder and CTO before that. Humanoids and space stay off the main pages. A short "Where the stack goes" note lives on `/north-star`. The feeling should be premium and strategic, not cosplay sci-fi.
+The public label is Agentic UX Builder: Staff Software Engineer at Apple, founder and CTO before that. `/north-star` states the product aim in Rahat's words. The feeling should be premium and strategic, not cosplay sci-fi.
 
 ## Primary Outcomes
 
@@ -41,13 +41,17 @@ The public label is Agentic UX Builder: Staff Software Engineer at Apple, founde
 - Do not put design-system showcases, implementation notes, fake live telemetry, or component-demo language on external-facing pages. Keep those inside `/design-system` or `/landing-prototype`.
 - `/design-system` and `/landing-prototype` are intentionally noindexed review/prototype routes.
 - `Writing` and `OS` are no longer top-level public nav tabs. Writing belongs inside `/vision#writing`; Rahat OS belongs inside `/vision#rahat-os` as a future direction, not a standalone public product claim.
-- Real public profile highlights should stay visible: YEH Technologies, instantPay, Genpact, Flipkart, Apple platforms, AI agent infrastructure, and mentorship.
+- Real public profile highlights should stay visible: founder and CTO of a fintech payments startup, Genpact, Flipkart, Apple platforms, AI agent infrastructure, and mentorship. Do not name the fintech company or the early web business.
 - Keep sensitive work sanitized. Public Apple wording is limited to "Staff Software Engineer at Apple" and work "with a team". No uncleared product names, team names, scale slogans, or internal dates that sources do not agree on.
 - Do not publish job-search goals, unsourced numbers, paid booking links, family imagery, or a public email address.
 - Reach Rahat on LinkedIn. The VideoLetter form stays preview-only until `VIDEOLETTER_PROVIDER` is set. It stores nothing and makes no provider calls while that variable is unset.
 - LinkedIn is `https://www.linkedin.com/in/rahatkh`.
 - `/contact` is the header and footer contact path. `/design-system` and `/landing-prototype` stay noindexed and out of the nav.
 - The root title is "Agent reliability, evals, and the UX of trust | Agentic UX Builder". Preview and local builds send noindex. Production indexing uses the apex host.
+- Home keeps that H1 and the longer Agentic UX Builder sub. Do not shorten the sub until a session has been delivered.
+- ADPList copy stays "Mentor on ADPList, helping engineers move into ML/AI roles." The profile URL stays a placeholder. No award wording.
+- Vancouver.dev DevTalks stays off About, Speaking, and Recognition until Rahat confirms it was a public talk Apple approved.
+- The hackathon paragraph, the 8090 question, and the family line stay off until Rahat approves each one.
 - The old AI Multiverse API/data surface and old Firebase contact API were removed from the release branch.
 
 ## Current Implementation Map
@@ -62,6 +66,11 @@ Release gate:
 Core routes:
 
 - `/` - executive AI landing page.
+- `/about` - story, timeline, teaching, beliefs, and the North Star.
+- `/agentic-ux` - short teaser. The bridge story stays a placeholder.
+- `/mentoring` - free mentoring only. No paid booking link and no public email.
+- `/recognition` - delivered talks, the book, mentoring, and selected public work.
+- `/north-star` - the product aim, in Rahat's words. Not a nav item.
 - `/design-system` - design-system review artifact and component lab.
 - `/landing-prototype` - animated hero prototype.
 - `/projects` - sanitized case-study index.

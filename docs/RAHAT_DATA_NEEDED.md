@@ -14,7 +14,7 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 
 - Public-safe outcomes for Agent Observability & Evaluation.
 - Which details can be said about Apple/internal AI work without exposing confidential information.
-- Public links or screenshots that can be shown for Apple Music, Apple Music Classical, the 100 Best Albums site, apps.apple.com, Flipkart, YEH Technologies, or instantPay. The uncleared podcasts product stays off.
+- Public links or screenshots that can be shown for Apple Music, Apple Music Classical, the 100 Best Albums site, apps.apple.com, or Flipkart. The uncleared podcasts product stays off. Do not name the fintech payments startup or the early web business.
 - Exact metrics Rahat is comfortable publishing beyond the resume claims.
 - Any case-study boundaries: what must never be said.
 
@@ -42,7 +42,7 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 
 - Do not publish an email address. Messages go through LinkedIn. VideoLetter stays preview-only until Rahat picks a provider.
 - The external booking link stays hidden. Do not add a paid course link.
-- Newsletter stays off. Contact is mailto only, on `/contact`.
+- Newsletter stays off. Contact is LinkedIn, plus the VideoLetter signup. No public email address.
 - Confirm the FreeCodeCamp (Feb 10, 2018) and Packt (Jun 12, 2016) article URLs. The site shows `[URL PLACEHOLDER]` until then.
 - Confirm the Apple start year. The site shows `[PLACEHOLDER: start year]` because 2017 and May 2020 conflict.
 - Confirm the Apple Music 100 Best Albums URL. The code still links to `100best.music.apple.com`.

@@ -55,6 +55,10 @@ export function SurfaceCard({
   return <div className={cn("telemetry-panel p-6", className)}>{children}</div>;
 }
 
+export function Placeholder({ children }: { children: ReactNode }) {
+  return <span className="text-space-ember">[PLACEHOLDER: {children}]</span>;
+}
+
 export function SignalBadge({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <span className={cn("font-mission inline-flex items-center rounded-full border border-space-line/35 bg-space-signal/10 px-3 py-1 text-sm text-sky-100", className)}>

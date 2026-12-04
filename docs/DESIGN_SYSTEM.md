@@ -63,14 +63,14 @@ Primitives:
 
 Distinctive elements:
 
-- `AutonomyConstellation` - non-card constellation surface for connecting agents, humanoids, and orbital systems.
+- `AutonomyConstellation` - non-card constellation surface for agents, evaluation, and supervision.
 - `SignalRibbon` - horizontal mission signal strip for themes and tags.
 - `TrajectoryBands` - curved visual system for career and vision arcs.
 - `DesignElementPrinciples` - rationale and constraints for design decisions.
 
 Mission-control components:
 
-- `MissionControlHud` - interactive HUD with modes for agent fleet, humanoid ops, and orbital systems.
+- `MissionControlHud` - interactive HUD with modes for an agent fleet, supervision, and orbital systems.
 - Trust core, telemetry rails, diagnostics, guardrail matrix, and mission queue should be reusable patterns for future pages.
 
 Motion components:

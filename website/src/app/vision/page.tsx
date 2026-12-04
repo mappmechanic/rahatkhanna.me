@@ -242,7 +242,7 @@ export default function VisionPage() {
             <SignalBadge key={tag}>{tag}</SignalBadge>
           ))}
           <Link href="/north-star" className="text-sm font-semibold text-space-signal">
-            Where the stack goes
+            North Star
           </Link>
         </div>
       </CommandCTA>

@@ -16,7 +16,7 @@ Support this with:
 - Supervision and human oversight.
 - Large-scale web platform experience, stated without unsourced numbers.
 
-Do not publish job-search goals. Humanoids and space are not part of the home, vision, or metadata story. A short note lives on `/north-star`.
+Do not publish job-search goals. Public pages stay on agentic UX, agent reliability, and evals. `/north-star` states the product aim.
 
 ## Route Intent
 
@@ -59,11 +59,29 @@ Do not publish job-search goals. Humanoids and space are not part of the home, v
 
 - Long-term thesis: agentic UX, evals, and supervision.
 - Should be concrete, not vague futurism.
-- Links to `/north-star` for the short "Where the stack goes" note.
+- Links to `/north-star` for the product aim.
+
+`/about`
+
+- First-person story, the 2024 life-story video, timeline, teaching, beliefs, and the North Star.
+- Unknown years and scenes stay visible placeholders.
+
+`/agentic-ux`
+
+- Short teaser: definition, four one-line pillars, and a placeholder for the bridge story.
+
+`/mentoring`
+
+- Free mentoring only. The booking link stays a placeholder until the profile URL is known.
+- Reach Rahat on LinkedIn when that URL is missing. No public email.
+
+`/recognition`
+
+- Delivered items only, plus a selected-work block for the cleared public examples.
 
 `/north-star`
 
-- Short public note on humanoids and space. Not a nav item.
+- The product aim, in Rahat's words. Same copy as the About block. Not a nav item.
 
 `/contact`
 
@@ -105,7 +123,7 @@ Avoid:
 
 ## Thought Leadership Pillars
 
-Humanoids and space are not launch-page copy. The public page for that note is `/north-star`.
+Public pages stay on agentic UX, agent reliability, and evals. `/north-star` is the product aim.
 
 AI agents:
 
@@ -116,21 +134,12 @@ AI agents:
 - Human escalation.
 - Enterprise adoption.
 
-Humanoids:
+Agentic UX:
 
-- Embodied autonomy.
-- Tool policy.
-- World-state memory.
-- Safety and supervision.
-- Fleet learning.
-
-Space:
-
-- Delayed feedback.
-- Mission assurance.
-- Resilience.
-- Autonomy under constraints.
-- Auditability.
+- Show the work.
+- Ask at the right moment.
+- Verify the end state, not the reply.
+- Reliability is a UX property.
 
 Human potential:
 

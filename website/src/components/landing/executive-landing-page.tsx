@@ -6,8 +6,13 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { CommandCTA, MissionRail, SignalMatrix } from "@/components/brand/mission-page";
 import { SectionShell } from "@/components/brand/primitives";
 import { SpaceMotionScene } from "@/components/brand/space-motion-scene";
-import { AutonomyConstellation, SignalRibbon } from "@/components/brand/unique-elements";
-import { careerArc, metrics, profileHighlights, sitePrinciples, speakingTopics, systems, thesisCards, writingPosts } from "@/lib/site-data";
+import { careerArc, metrics, profileHighlights, speakingTopics, systems, writingPosts } from "@/lib/site-data";
+
+const thesisQuestions = [
+  "What does the person see while an agent works?",
+  "When should it stop and ask?",
+  "What proves it did what it said?",
+];
 
 export function ExecutiveLandingPage() {
   return (
@@ -16,12 +21,16 @@ export function ExecutiveLandingPage() {
 
       <SectionShell
         id="thesis"
-        eyebrow="AI systems thesis"
-        title="The future belongs to autonomous systems people can inspect, trust, and improve."
-        intro="The work is agentic UX: interfaces, evals, and supervision so autonomous work stays inspectable."
+        title="Agents are useful when you can see what they did and why."
+        intro="I work on three questions. What does the person see while an agent works? When should it stop and ask? What proves it did what it said?"
       >
-        <AutonomyConstellation items={thesisCards} />
-        <SignalRibbon items={sitePrinciples} />
+        <div className="grid gap-4 md:grid-cols-3">
+          {thesisQuestions.map((question) => (
+            <div key={question} className="trajectory-band border border-space-line/30 bg-black/25 px-6 py-5">
+              <p className="text-lg leading-8 text-white">{question}</p>
+            </div>
+          ))}
+        </div>
       </SectionShell>
 
       <SectionShell
@@ -78,7 +87,6 @@ export function ExecutiveLandingPage() {
             label: `TALK-0${index + 1}`,
             title: topic.title,
             body: topic.body,
-            meta: topic.audience,
           }))}
         />
         <Link href="/speaking" className="mt-8 inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-100">
