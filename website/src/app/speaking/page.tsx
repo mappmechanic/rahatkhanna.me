@@ -1,33 +1,39 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
-import { Placeholder, SectionShell } from "@/components/brand/primitives";
+import { SectionShell } from "@/components/brand/primitives";
+import {
+  book,
+  fintechLabel,
+  headshot,
+  readAloudText,
+  resolvedPastTalks,
+  showPastTalkLinks,
+  showReadAloudIntro,
+  showSpeakingFormats,
+  showTopicFiveAbstract,
+  showTrainedDevelopersLine,
+  showUpcomingTalks,
+  showVancouverDevTalks,
+  speakingFormatsText,
+  topicFiveAbstractText,
+  trainedDevelopersText,
+  upcomingTalkText,
+} from "@/content/pending";
+import { descriptions, pageMeta } from "@/lib/seo";
 import { internalTalkNote, speakingTopics } from "@/lib/site-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Speaking",
-  description:
-    "Rahat Khanna speaks on agentic UX and agent reliability. Talks come with a working demo. Invite him to speak at your event.",
-  alternates: { canonical: "/speaking" },
-};
+  description: descriptions.speaking,
+  path: "/speaking",
+});
 
 const pastTalks = [
-  {
-    year: "2015",
-    event: "JS Remote Conf",
-    title: "title",
-    link: "recording link or none",
-  },
-  {
-    year: "2016",
-    event: "GDG DevFest Bangalore",
-    title: "title",
-    link: "link or none",
-  },
+  ...resolvedPastTalks,
+  ...(showVancouverDevTalks ? [{ year: "2024", event: "Vancouver.dev DevTalks" }] : []),
 ];
-
-const speakerBio =
-  "Rahat Khanna is a Staff Software Engineer at Apple and an Agentic UX Builder. He works on how people direct, check and trust AI agents. Before that he was a founder and CTO of a fintech payments startup. He wrote Getting Started with Ionic (Packt, 2016) and has trained developers in India and Malaysia. Views are his own.";
 
 export default function SpeakingPage() {
   return (
@@ -43,39 +49,28 @@ export default function SpeakingPage() {
             <div key={topic.title} className="trajectory-band border border-space-line/30 bg-black/25 px-6 py-5">
               <h2 className="text-2xl font-semibold text-white">{topic.title}</h2>
               <p className="mt-3 max-w-3xl text-base leading-8 text-slate-300">{topic.body}</p>
-              {topic.title.startsWith("From India Founder") ? (
-                <p className="mt-3 text-sm leading-7">
-                  <Placeholder>
-                    2 to 3 sentence abstract in his words. Do not mention Apple in the abstract or title until Apple
-                    approves.
-                  </Placeholder>
-                </p>
+              {showTopicFiveAbstract && topicFiveAbstractText && topic.title.startsWith("Builder and teacher") ? (
+                <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-300">{topicFiveAbstractText}</p>
               ) : null}
             </div>
           ))}
         </div>
-        <p className="mt-6 max-w-3xl text-sm leading-7">
-          <Placeholder>talk titles for topics 1 to 4, or approve the topic names as titles</Placeholder>
-        </p>
       </SectionShell>
 
-      <SectionShell title="Formats" className="bg-black/20">
-        <p className="max-w-3xl text-base leading-8">
-          <Placeholder>
-            lengths he offers, for example talk, workshop, panel. Not stated in any source, so none are listed.
-          </Placeholder>
-        </p>
-      </SectionShell>
+      {showSpeakingFormats && speakingFormatsText ? (
+        <SectionShell title="Formats" className="bg-black/20">
+          <p className="max-w-3xl text-base leading-8 text-slate-300">{speakingFormatsText}</p>
+        </SectionShell>
+      ) : null}
 
-      <SectionShell title="Past talks">
+      <SectionShell title="Past talks" className={showSpeakingFormats ? undefined : "bg-black/20"}>
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] text-left text-sm text-slate-300">
+          <table className="w-full min-w-[320px] text-left text-sm text-slate-300">
             <thead>
               <tr className="border-b border-space-line/30 text-xs uppercase tracking-normal text-space-signal">
                 <th className="py-3 pr-4 font-medium">Year</th>
                 <th className="py-3 pr-4 font-medium">Event</th>
-                <th className="py-3 pr-4 font-medium">Talk title</th>
-                <th className="py-3 font-medium">Link</th>
+                {showPastTalkLinks ? <th className="py-3 font-medium">Link</th> : null}
               </tr>
             </thead>
             <tbody>
@@ -83,12 +78,15 @@ export default function SpeakingPage() {
                 <tr key={talk.event} className="border-b border-space-line/20 align-top">
                   <td className="py-4 pr-4 text-white">{talk.year}</td>
                   <td className="py-4 pr-4">{talk.event}</td>
-                  <td className="py-4 pr-4">
-                    <Placeholder>{talk.title}</Placeholder>
-                  </td>
-                  <td className="py-4">
-                    <Placeholder>{talk.link}</Placeholder>
-                  </td>
+                  {showPastTalkLinks ? (
+                    <td className="py-4">
+                      {"href" in talk && talk.href ? (
+                        <a href={talk.href} target="_blank" rel="noopener noreferrer" className="text-space-signal">
+                          Watch
+                        </a>
+                      ) : null}
+                    </td>
+                  ) : null}
                 </tr>
               ))}
             </tbody>
@@ -96,6 +94,12 @@ export default function SpeakingPage() {
         </div>
         <p className="mt-6 max-w-3xl text-sm leading-7 text-slate-400">{internalTalkNote}</p>
       </SectionShell>
+
+      {showUpcomingTalks && upcomingTalkText ? (
+        <SectionShell title="Upcoming">
+          <p className="max-w-3xl text-base leading-8 text-slate-300">{upcomingTalkText}</p>
+        </SectionShell>
+      ) : null}
 
       <SectionShell title="Speaker kit" className="bg-black/20">
         <div className="grid gap-5 lg:grid-cols-2">
@@ -105,23 +109,34 @@ export default function SpeakingPage() {
           </div>
           <div className="trajectory-band border border-space-line/30 bg-black/25 px-6 py-5">
             <h2 className="text-sm font-semibold uppercase tracking-normal text-space-signal">Headshot</h2>
-            <p className="mt-3 text-sm leading-7">
-              <Placeholder>photo file from Rahat</Placeholder>
-            </p>
+            <Image
+              src={headshot}
+              alt="Rahat Khanna"
+              width={180}
+              height={180}
+              className="mt-4 h-40 w-40 rounded-md border border-space-line/40"
+            />
+            <a href={headshot} download className="mt-4 inline-flex text-sm font-semibold text-space-signal">
+              Download headshot
+            </a>
           </div>
           <div className="trajectory-band border border-space-line/30 bg-black/25 px-6 py-5 lg:col-span-2">
             <h2 className="text-sm font-semibold uppercase tracking-normal text-space-signal">Short bio</h2>
-            <p className="mt-3 max-w-3xl text-base leading-8 text-slate-300">{speakerBio}</p>
-          </div>
-          <div className="trajectory-band border border-space-line/30 bg-black/25 px-6 py-5 lg:col-span-2">
-            <h2 className="text-sm font-semibold uppercase tracking-normal text-space-signal">Intro to read aloud</h2>
-            <p className="mt-3 text-sm leading-7">
-              <Placeholder>
-                optional. Rahat&apos;s own wording, or approve using the one-liner plus the first two sentences of the
-                bio.
-              </Placeholder>
+            <p className="mt-3 max-w-3xl text-base leading-8 text-slate-300">
+              Rahat Khanna is a Staff Software Engineer at Apple and an Agentic UX Builder. He works on how people
+              direct, check and trust AI agents. Before that he was a founder and CTO of {fintechLabel}. He wrote{" "}
+              <a href={book.href} target="_blank" rel="noopener noreferrer" className="text-space-signal">
+                <em>{book.title}</em>
+              </a>
+              {` (${book.publisher}, ${book.year})${showTrainedDevelopersLine && trainedDevelopersText ? ` and has ${trainedDevelopersText}` : ""}. Views are his own.`}
             </p>
           </div>
+          {showReadAloudIntro && readAloudText ? (
+            <div className="trajectory-band border border-space-line/30 bg-black/25 px-6 py-5 lg:col-span-2">
+              <h2 className="text-sm font-semibold uppercase tracking-normal text-space-signal">Intro to read aloud</h2>
+              <p className="mt-3 max-w-3xl text-base leading-8 text-slate-300">{readAloudText}</p>
+            </div>
+          ) : null}
         </div>
       </SectionShell>
 

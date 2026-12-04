@@ -1,10 +1,12 @@
 import { ExecutiveLandingPage } from "@/components/landing/executive-landing-page";
+import { adpListProfileUrl } from "@/content/pending";
+import { siteUrl } from "@/lib/seo";
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Rahat Khanna",
-  url: "https://rahatkhanna.me",
+  url: siteUrl,
   jobTitle: "Staff Software Engineer",
   worksFor: {
     "@type": "Organization",
@@ -13,6 +15,7 @@ const personJsonLd = {
   sameAs: [
     "https://www.linkedin.com/in/rahatkh",
     "https://github.com/mappmechanic",
+    adpListProfileUrl,
     "https://x.com/mappmechanic",
     "https://www.youtube.com/@rahat-khanna",
   ],

@@ -7,6 +7,16 @@ import {
   Users,
 } from "lucide-react";
 
+import {
+  adpListProfileUrl,
+  aiLine,
+  articles,
+  fintechLabel,
+  mentorText,
+  packtArticleHref,
+  resolvedTalkTitles,
+} from "@/content/pending";
+
 export const sitePrinciples = [
   "AI agents must be observable before they can be trusted.",
   "Evaluation is the executive dashboard for autonomous work.",
@@ -15,11 +25,11 @@ export const sitePrinciples = [
 ];
 
 export const metrics = [
-  { value: "Founder + CTO", label: "fintech payments startup" },
+  { value: "Founder + CTO", label: fintechLabel },
   { value: "Author", label: "Getting Started with Ionic, Packt, 2016" },
-  { value: "Speaker", label: "JS Remote Conf 2015, GDG DevFest Bangalore 2016. [PLACEHOLDER: confirm each event and year]" },
+  { value: "Speaker", label: "JS Remote Conf 2015, GDG DevFest Bangalore 2016." },
   { value: "Staff", label: "Software Engineer at Apple" },
-  { value: "Mentor", label: "ADPList. [PLACEHOLDER: confirm his profile is active]" },
+  { value: "Mentor", label: mentorText },
 ];
 
 export const linkedInProfileUrl = "https://www.linkedin.com/in/rahatkh";
@@ -49,25 +59,25 @@ export const careerArc = [
     era: "Founder roots",
     years: "2008 - 2012",
     title: "Founder and CTO",
-    body: "Built websites and enterprise apps for clients, then became CTO of a fintech payments startup.",
+    body: `Built websites and enterprise apps, then became CTO of ${fintechLabel}.`,
   },
   {
     era: "Platform builder",
-    years: "2012 - 2017",
+    years: "",
     title: "Genpact, Flipkart",
     body: "Moved from mobile and digital transformation into high-scale commerce systems.",
   },
   {
     era: "Apple",
-    years: "[PLACEHOLDER: start year]",
+    years: "",
     title: "Apple",
     body: "Staff Software Engineer. Web experiences for Apple Music and the App Store, built with a team.",
   },
   {
-    era: "Post-AI world",
-    years: "2023 - now",
+    era: "AI agents",
+    years: "",
     title: "AI Agent Infrastructure",
-    body: "Architecting evaluation, observability, guardrails, memory, and supervision patterns for production AI agents.",
+    body: `${aiLine} The work is evaluation, observability, guardrails, memory, and supervision.`,
   },
 ];
 
@@ -80,39 +90,41 @@ export const profileHighlights = [
     meta: "entrepreneurship",
   },
   {
-    years: "2011 - 2012",
+    years: "",
     label: "FINTECH / CTO",
-    title: "Was CTO of a fintech payments startup.",
+    title: `Was CTO of ${fintechLabel}.`,
     body: "Set the technology foundation for a multi-service fintech platform where reliability, throughput, and operator trust mattered every day.",
     meta: "CTO experience",
   },
   {
-    years: "2012 - 2017",
+    years: "",
     label: "ENTERPRISE + COMMERCE / GENPACT, FLIPKART",
     title: "Built mobile, healthcare, and ecommerce systems.",
     body: "Moved from enterprise transformation into Flipkart commerce, including operator workflows and customer-facing post-order experiences.",
     meta: "platform builder",
   },
   {
-    years: "[PLACEHOLDER: start year]",
+    years: "",
     label: "APPLE",
     title: "Built web experiences for Apple Music and the App Store, with a team.",
     body: "Public web experiences for Apple Music, Apple Music Classical, the 100 Best Albums site, and the App Store, built with a team.",
     meta: "Apple",
   },
   {
-    years: "2023 - now",
-    label: "AI INFRASTRUCTURE / NOW",
-    title: "Focused on agent observability, evaluation, guardrails, and enterprise-ready autonomy.",
-    body: "The current chapter connects everything before it: systems thinking, product taste, scale, and the reliability stack for AI agents.",
-    meta: "post-AI world",
+    years: "",
+    label: "AI AGENTS",
+    title: aiLine,
+    body: "The current chapter connects everything before it: systems thinking, product taste, and the reliability stack for agents.",
+    meta: "agent reliability and evals",
   },
   {
-    years: "2023 - now",
-    label: "MENTORSHIP / HUMAN IMPACT",
-    title: "Mentor on ADPList. [PLACEHOLDER: confirm his profile is active]",
+    years: "",
+    label: "MENTORSHIP",
+    title: mentorText,
     body: "The public mission is not only technical credibility. It is helping younger technologists see a bigger path for themselves.",
-    meta: "impact",
+    meta: "ADPList",
+    href: adpListProfileUrl,
+    external: true,
   },
 ];
 
@@ -144,40 +156,36 @@ export const systems = [
 ];
 
 export const writingPosts = [
-  {
-    title: "FreeCodeCamp article",
-    date: "Feb 10, 2018",
-    summary: "Published Feb 10, 2018. [URL PLACEHOLDER]",
-  },
-  {
-    title: "Packt article",
-    date: "Jun 12, 2016",
-    summary: "Published Jun 12, 2016. [URL PLACEHOLDER]",
-  },
+  ...articles.map((article) => ({
+    title: article.title,
+    date: article.date,
+    summary: `Published ${article.date} on freeCodeCamp.`,
+    href: article.href,
+  })),
+  ...(packtArticleHref
+    ? [
+        {
+          title: "Packt article",
+          date: "Jun 12, 2016",
+          summary: "Published Jun 12, 2016.",
+          href: packtArticleHref,
+        },
+      ]
+    : []),
 ];
 
-export const speakingTopics = [
-  {
-    title: "Proving the agent did it.",
-    body: "Check the end state, not the agent's reply.",
-  },
-  {
-    title: "Understanding agent swarms and software factories.",
-    body: "What you need to see when many agents work at once.",
-  },
-  {
-    title: "From large-scale UX to agentic UX.",
-    body: "Trust, approvals, undo and handoff when the user supervises instead of clicks.",
-  },
-  {
-    title: "From incident to test case.",
-    body: "Turn one agent failure into a regression suite.",
-  },
-  {
-    title: "From India Founder to Staff Software Engineer.",
-    body: "Builder and teacher story, for community and career venues only.",
-  },
+const speakingBodies = [
+  "Check the end state, not the agent's reply.",
+  "What you need to see when many agents work at once.",
+  "Trust, approvals, undo and handoff when the user supervises instead of clicks.",
+  "Turn one agent failure into a regression suite.",
+  "From India Founder to Staff Software Engineer. For community and career venues only.",
 ];
+
+export const speakingTopics = speakingBodies.map((body, index) => ({
+  title: resolvedTalkTitles[index] ?? body,
+  body,
+}));
 
 export const northStar = {
   heading: "Building toward one product that touches billions of people.",

@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
-
 import { VideoLetterSignup } from "@/components/video-letter-signup";
+import { descriptions, pageMeta } from "@/lib/seo";
 import { linkedInProfileUrl, mentoringFallback } from "@/lib/site-data";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Contact",
-  description: "Message me on LinkedIn about speaking, collaboration, or mentoring.",
-  alternates: { canonical: "/contact" },
-};
+  description: descriptions.contact,
+  path: "/contact",
+});
 
 const contactLinks = [
   { label: "GitHub", href: "https://github.com/mappmechanic" },

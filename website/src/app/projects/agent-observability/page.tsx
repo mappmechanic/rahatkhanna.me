@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import { Activity, CheckCircle2, GitBranch, Gauge, LockKeyhole, ShieldAlert, Telescope } from "lucide-react";
 
 import { CommandCTA, MissionPageHero, MissionRail, SignalMatrix } from "@/components/brand/mission-page";
 import { SectionShell, SignalBadge, SurfaceCard } from "@/components/brand/primitives";
 import { SignalRibbon } from "@/components/brand/unique-elements";
+import { descriptions, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Agent Observability & Evaluation",
-  description: "I explain how I make agents inspectable, with traces, evaluation, supervision, and guardrails.",
-  alternates: { canonical: "/projects/agent-observability" },
-};
+  description: descriptions.agentObservability,
+  path: "/projects/agent-observability",
+});
 
 const decisionLog = [
   {

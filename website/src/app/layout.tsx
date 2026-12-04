@@ -10,30 +10,37 @@ import { Footer } from "@/components/footer";
 // Analytics
 import { Analytics } from "@vercel/analytics/react"
 
+import { descriptions, homeTitle, ogImage, ogImagePath, siteUrl } from "@/lib/seo";
+
 const isProduction = process.env.VERCEL_ENV === "production";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rahatkhanna.me"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Agent reliability, evals, and the UX of trust | Agentic UX Builder",
+    default: homeTitle,
     template: "%s | Rahat Khanna",
   },
-  description:
-    "I build agents you can trust, and the interfaces you use to direct them. I am an Agentic UX Builder.",
+  description: descriptions.home,
   alternates: {
-    canonical: "/",
+    canonical: siteUrl,
   },
   robots: isProduction
     ? { index: true, follow: true }
     : { index: false, follow: false, nocache: true },
   manifest: '/manifest.json',
   openGraph: {
-    url: "https://rahatkhanna.me",
+    title: homeTitle,
+    description: descriptions.home,
+    url: siteUrl,
     siteName: "Rahat Khanna",
     type: "website",
+    images: [ogImage],
   },
   twitter: {
     card: "summary_large_image",
+    title: homeTitle,
+    description: descriptions.home,
+    images: [ogImagePath],
   },
   appleWebApp: {
     capable: true,

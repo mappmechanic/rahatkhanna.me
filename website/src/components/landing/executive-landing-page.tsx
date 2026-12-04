@@ -42,7 +42,7 @@ export function ExecutiveLandingPage() {
       >
         <MissionRail
           items={careerArc.map((item, index) => ({
-            label: `ARC-0${index + 1} / ${item.years}`,
+            label: item.years ? `ARC-0${index + 1} / ${item.years}` : `ARC-0${index + 1}`,
             title: item.title,
             body: item.body,
             meta: item.era,
@@ -98,14 +98,15 @@ export function ExecutiveLandingPage() {
         id="writing"
         eyebrow="Thought leadership"
         title="Writing."
-        intro="Two older pieces are listed here. New field notes will be added with dates as they are published."
+        intro="Older pieces are listed here. New field notes will be added as they are published."
       >
         <MissionRail
           items={writingPosts.map((post) => ({
             label: post.date,
             title: post.title,
             body: post.summary,
-            meta: "[URL PLACEHOLDER]",
+            href: post.href,
+            external: true,
           }))}
         />
         <Link href="/vision#writing" className="mt-8 inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-100">

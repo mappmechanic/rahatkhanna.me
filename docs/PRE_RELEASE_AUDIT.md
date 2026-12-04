@@ -96,7 +96,7 @@ Implemented:
 - Remove the API if the contact form is gone.
 - Or fully revalidate environment variables, abuse controls, spam protection, and error behavior.
 
-Recommended for this release: remove it and keep mailto-based contact.
+Recommended for this release: keep contact on LinkedIn. Do not publish an email address.
 
 ### 4. SEO Needs A Real Release Pass
 

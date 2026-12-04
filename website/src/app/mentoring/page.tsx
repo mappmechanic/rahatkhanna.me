@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
-
-import { Placeholder, SectionShell } from "@/components/brand/primitives";
+import { SectionShell } from "@/components/brand/primitives";
+import { adpListProfileUrl } from "@/content/pending";
+import { descriptions, pageMeta } from "@/lib/seo";
 import { linkedInProfileUrl, mentoringFallback } from "@/lib/site-data";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Mentoring",
-  description:
-    "I mentor engineers moving into agents and evals, early-career technologists, and founders thinking about reliability. We start from your question.",
-  alternates: { canonical: "/mentoring" },
-};
+  description: descriptions.mentoring,
+  path: "/mentoring",
+});
 
 const topics = [
   "Moving from web or mobile engineering into agent evals",
@@ -33,12 +32,14 @@ export default function MentoringPage() {
           ))}
         </div>
         <div className="mt-10">
-          <span className="inline-flex items-center justify-center rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950">
+          <a
+            href={adpListProfileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
+          >
             Book a free chat on ADPList
-          </span>
-          <p className="mt-3 text-sm">
-            <Placeholder>ADPList profile URL</Placeholder>
-          </p>
+          </a>
           <p className="mt-4 text-sm text-slate-400">
             <a href={linkedInProfileUrl} target="_blank" rel="noopener noreferrer" className="text-space-signal">
               {mentoringFallback}

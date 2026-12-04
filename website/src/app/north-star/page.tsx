@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { NorthStarCopy } from "@/components/brand/north-star-copy";
+import { descriptions, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "North Star",
-  description:
-    "I am building toward one product that touches billions of people. Agentic UX, then the reliability and evals that make agents trustworthy.",
-  alternates: { canonical: "/north-star" },
-};
+  description: descriptions.northStar,
+  path: "/north-star",
+});
 
 export default function NorthStarPage() {
   return (

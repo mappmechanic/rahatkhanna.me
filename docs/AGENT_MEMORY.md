@@ -49,7 +49,10 @@ The public label is Agentic UX Builder: Staff Software Engineer at Apple, founde
 - `/contact` is the header and footer contact path. `/design-system` and `/landing-prototype` stay noindexed and out of the nav.
 - The root title is "Agent reliability, evals, and the UX of trust | Agentic UX Builder". Preview and local builds send noindex. Production indexing uses the apex host.
 - Home keeps that H1 and the longer Agentic UX Builder sub. Do not shorten the sub until a session has been delivered.
-- ADPList copy stays "Mentor on ADPList, helping engineers move into ML/AI roles." The profile URL stays a placeholder. No award wording.
+- ADPList copy stays "Mentor on ADPList, helping engineers move into ML/AI roles." The profile URL is the found ADPList page, still unconfirmed. No award wording.
+- Unconfirmed facts and ship-if-silent defaults live in `website/src/content/pending.ts`. Set `confirmed` on an item to replace its default. Hidden sections are boolean flags in that file.
+- Do not print a year on the AI line. The public line is "I've been building with AI agents."
+- The default social image is `website/public/og.png`. The same draft is saved at `docs/og-draft.png`.
 - Vancouver.dev DevTalks stays off About, Speaking, and Recognition until Rahat confirms it was a public talk Apple approved.
 - The hackathon paragraph, the 8090 question, and the family line stay off until Rahat approves each one.
 - The old AI Multiverse API/data surface and old Firebase contact API were removed from the release branch.
@@ -82,7 +85,9 @@ Core routes:
 
 Shared code:
 
+- `website/src/content/pending.ts` - unconfirmed URLs and ship-if-silent defaults.
 - `website/src/lib/site-data.ts` - navigation and core content.
+- `website/src/lib/seo.ts` - titles, descriptions, canonicals, and the default share image.
 - `website/src/components/brand/primitives.tsx` - reusable surfaces and text primitives.
 - `website/src/components/brand/space-motion-scene.tsx` - poster/video/reduced-motion hero system.
 - `website/src/components/brand/unique-elements.tsx` - constellation, ribbon, and trajectory components.

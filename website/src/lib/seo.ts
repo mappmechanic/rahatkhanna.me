@@ -1,0 +1,83 @@
+import type { Metadata } from "next";
+
+export const siteUrl = "https://rahatkhanna.me";
+
+export const ogImagePath = "/og.png";
+
+export const ogImage = {
+  url: ogImagePath,
+  width: 1200,
+  height: 630,
+  alt: "Rahat Khanna. Agent reliability, evals, and the UX of trust. Agentic UX Builder.",
+} as const;
+
+export const descriptions = {
+  home: "I build agents you can trust, and the interfaces you use to direct them. I am an Agentic UX Builder.",
+  about:
+    "I have built for the web since I was a teenager. I am a Staff Software Engineer at Apple, and I work on what a person needs to see when an agent acts.",
+  agenticUx:
+    "I design the experience of delegating to, supervising, and verifying software that acts: what you see, when it asks, how you undo, and what proves it.",
+  contact: "I read messages on LinkedIn about speaking, collaboration, and mentoring.",
+  mentoring:
+    "I mentor engineers moving into agents and evals, early-career technologists, and founders thinking about reliability. We start from your question.",
+  northStar:
+    "I am building toward one product people can trust. Agentic UX, then the reliability and evals that make agents worth handing work to.",
+  projects: "I show selected public work: agent reliability, large-scale web platforms, commerce, and fintech.",
+  agentObservability:
+    "I explain how I make agents inspectable, with traces, evaluation, supervision, and guardrails.",
+  recognition: "I list the talks, the book, the articles, and the mentoring I have already delivered in public.",
+  speaking:
+    "I speak on agentic UX and agent reliability. Talks come with a working demo. Invite me to speak at your event.",
+  vision: "I write about agentic UX, agent reliability, and the interfaces people use to trust agents.",
+  designSystem: "I keep this design-system review private. It is not part of the public site.",
+  landingPrototype: "I keep this motion prototype private. It is not part of the public site.",
+} as const;
+
+export const homeTitle = "Agent reliability, evals, and the UX of trust | Agentic UX Builder";
+
+const privateRobots: Metadata["robots"] = {
+  index: false,
+  follow: false,
+  nocache: true,
+  googleBot: {
+    index: false,
+    follow: false,
+    noimageindex: true,
+  },
+};
+
+export function pageMeta({
+  title,
+  description,
+  path,
+  noindex = false,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+}): Metadata {
+  const canonical = `${siteUrl}${path === "/" ? "" : path}`;
+  const fullTitle = path === "/" ? title : `${title} | Rahat Khanna`;
+
+  return {
+    title: path === "/" ? { absolute: title } : title,
+    description,
+    alternates: { canonical },
+    openGraph: {
+      title: fullTitle,
+      description,
+      url: canonical,
+      siteName: "Rahat Khanna",
+      type: "website",
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: fullTitle,
+      description,
+      images: [ogImagePath],
+    },
+    ...(noindex ? { robots: privateRobots } : {}),
+  };
+}

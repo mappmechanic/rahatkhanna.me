@@ -64,20 +64,21 @@ Do not publish job-search goals. Public pages stay on agentic UX, agent reliabil
 `/about`
 
 - First-person story, the 2024 life-story video, timeline, teaching, beliefs, and the North Star.
-- Unknown years and scenes stay visible placeholders.
+- Unknown years and scenes use the defaults in `website/src/content/pending.ts`. Nothing on the page waits in brackets.
 
 `/agentic-ux`
 
-- Short teaser: definition, four one-line pillars, and a placeholder for the bridge story.
+- Short teaser: definition and four one-line pillars. The bridge story stays hidden until Rahat writes it.
 
 `/mentoring`
 
-- Free mentoring only. The booking link stays a placeholder until the profile URL is known.
-- Reach Rahat on LinkedIn when that URL is missing. No public email.
+- Free mentoring only. The booking link is the ADPList profile in `website/src/content/pending.ts`.
+- LinkedIn stays as the other way to reach Rahat. No public email.
 
 `/recognition`
 
-- Delivered items only, plus a selected-work block for the cleared public examples.
+- Delivered items only: the book, the freeCodeCamp articles, past talks, and ADPList mentoring, plus a selected-work block for the cleared public examples.
+- No upcoming items, no award names, and no counts. The 100 Best Albums line stays, without a link, until a URL is set in `pending.ts`.
 
 `/north-star`
 

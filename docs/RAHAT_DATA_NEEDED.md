@@ -4,7 +4,7 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 
 ## Speaker Profile
 
-- Preferred speaker headshot.
+- Preferred speaker headshot. Until then, `/speaking` uses the mark already published at `/apple-touch-icon.png`. Replace it by setting `confirmed` on `headshotSrc` in `website/src/content/pending.ts`.
 - Confirm whether the Hybrid Mobile App Talk should use the same URL as the AngularJS Talk or a separate YouTube link.
 - Preferred talk formats: keynote, panel, workshop, fireside chat, university talk.
 - Target events or communities Rahat wants to prioritize.
@@ -43,7 +43,7 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 - Do not publish an email address. Messages go through LinkedIn. VideoLetter stays preview-only until Rahat picks a provider.
 - The external booking link stays hidden. Do not add a paid course link.
 - Newsletter stays off. Contact is LinkedIn, plus the VideoLetter signup. No public email address.
-- Confirm the FreeCodeCamp (Feb 10, 2018) and Packt (Jun 12, 2016) article URLs. The site shows `[URL PLACEHOLDER]` until then.
-- Confirm the Apple start year. The site shows `[PLACEHOLDER: start year]` because 2017 and May 2020 conflict.
-- Confirm the Apple Music 100 Best Albums URL. The code still links to `100best.music.apple.com`.
-- Confirm the ADPList profile is active before treating that line as final.
+- freeCodeCamp articles are wired to the public pages dated Feb 11, 2018 and Mar 2, 2018. The Packt article (Jun 12, 2016) has no URL, so it is not linked. Change either in `website/src/content/pending.ts`.
+- Apple dates stay off the site until Rahat picks one start year. 2017 and May 2020 still conflict.
+- The Apple Music 100 Best Albums line stays, without a link. Set `bestAlbumsUrl.confirmed` when the public URL is accepted.
+- The ADPList profile URL is the found mentor page. It is linked, and still easy to replace in `pending.ts`. The visible line stays the soft mentoring sentence.

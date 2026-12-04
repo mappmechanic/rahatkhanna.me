@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
+import { SectionShell } from "@/components/brand/primitives";
+import { bridgeStoryText, showBridgeStory } from "@/content/pending";
+import { descriptions, pageMeta } from "@/lib/seo";
 
-import { Placeholder, SectionShell } from "@/components/brand/primitives";
-
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Agentic UX",
-  description:
-    "I design the experience of delegating to, supervising, and verifying software that acts: what you see, when it asks, how you undo, and what proves it.",
-  alternates: { canonical: "/agentic-ux" },
-};
+  description: descriptions.agenticUx,
+  path: "/agentic-ux",
+});
 
 const pillars = [
   "Show the work",
@@ -34,14 +33,11 @@ export default function AgenticUxPage() {
         </div>
       </SectionShell>
 
-      <SectionShell title="From large-scale UX to agentic UX" className="bg-black/20">
-        <p className="max-w-3xl text-base leading-8">
-          <Placeholder>
-            400 words in his voice. Needs a 10-minute voice note from Rahat: what stayed (taste, scale, craft) and what
-            changed (the user supervises instead of clicking). I will not write his reasons for him.
-          </Placeholder>
-        </p>
-      </SectionShell>
+      {showBridgeStory && bridgeStoryText ? (
+        <SectionShell title="From large-scale UX to agentic UX" className="bg-black/20">
+          <p className="max-w-3xl text-base leading-8 text-slate-300">{bridgeStoryText}</p>
+        </SectionShell>
+      ) : null}
     </div>
   );
 }

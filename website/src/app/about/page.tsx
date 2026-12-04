@@ -2,58 +2,46 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { NorthStarCopy } from "@/components/brand/north-star-copy";
-import { Placeholder, SectionShell } from "@/components/brand/primitives";
+import { SectionShell } from "@/components/brand/primitives";
+import {
+  adpListProfileUrl,
+  aiLine,
+  book,
+  fintechLabel,
+  fintechSceneText,
+  frameFoundryText,
+  mentorText,
+  openingLine,
+  showFintechScene,
+  showFrameFoundry,
+  showTrainedDevelopersLine,
+  showUnderClaimBelief,
+  trainedDevelopersText,
+  underClaimText,
+} from "@/content/pending";
+import { descriptions, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "About",
-  description:
-    "I have built for the web since I was a teenager. I am a Staff Software Engineer at Apple, and I work on what a person needs to see when an agent acts.",
-  alternates: { canonical: "/about" },
-};
+  description: descriptions.about,
+  path: "/about",
+});
 
-const story = [
-  {
-    id: "start",
-    before: "I built my first websites as a teenager, starting with my school's.",
-    placeholder: "age, first paid client or the name of the web design business",
-  },
-  {
-    id: "path",
-    before: "At 21 I was the CTO of a fintech payments startup.",
-    placeholder: "one scene from that year that shows what it taught you about trust and money",
-    after:
-      "Then came Flipkart, and later Apple, where I am a Staff Software Engineer. At Apple I built web experiences with a team, including music.apple.com and classical.music.apple.com, the web experience for the launch of the Apple Music 100 Best Albums site, and work on apps.apple.com: App Store traffic, Top Charts and refactors.",
-  },
-  {
-    id: "agents",
-    before:
-      "The thing using those interfaces is changing. More and more it is an agent, acting for a person. I now spend my time on what that person needs to see: the work, the question at the right moment, the undo, and the proof.",
-  },
-];
-
-const timeline: { when: string; placeholder?: boolean; item: string; note?: string }[] = [
-  { when: "year", placeholder: true, item: "Built my school's website" },
+const timeline: { when: string; item: string; href?: string }[] = [
+  { when: "", item: "Built my school's website" },
   { when: "2008 to 2012", item: "B.Tech in computer science, Amity" },
-  { when: "years", placeholder: true, item: "Founder; CTO of a fintech payments startup" },
-  { when: "2012", item: "Genpact: hybrid mobile apps", note: "confirm end year" },
-  { when: "2016", item: "Wrote Getting Started with Ionic (Packt)" },
-  { when: "years", placeholder: true, item: "Flipkart: Lead / Senior UI Engineer" },
-  {
-    when: "start year",
-    placeholder: true,
-    item: "Apple: web experiences for Apple Music and the App Store, built with a team",
-  },
-  {
-    when: "2024",
-    item: "First AI builds",
-    note: "one sentence, e.g. the LinkedIn commentator Chrome extension, May 2024; confirm he wants it public",
-  },
-  { when: "2023 to now", item: "Agent reliability and evals" },
+  { when: "", item: `Founder; CTO of ${fintechLabel}` },
+  { when: "", item: "Genpact: hybrid mobile apps" },
+  { when: book.year, item: `Wrote ${book.title} (${book.publisher})`, href: book.href },
+  { when: "", item: "Flipkart: Lead / Senior UI Engineer" },
+  { when: "", item: "Apple: web experiences for Apple Music and the App Store, built with a team" },
+  { when: "", item: aiLine },
+  { when: "", item: "Agent reliability and evals" },
 ];
 
 const beliefs = [
   "If you cannot say it simply, you do not own it yet.",
-  "I would rather under-claim and be right.",
+  ...(showUnderClaimBelief && underClaimText ? [underClaimText] : []),
   "A user should be able to see what an agent did, and stop it.",
 ];
 
@@ -71,13 +59,18 @@ export default function AboutPage() {
         className="pb-10 pt-32 md:pb-12 md:pt-36"
       >
         <div className="max-w-3xl space-y-6 text-base leading-8 text-slate-300">
-          {story.map((paragraph) => (
-            <p key={paragraph.id}>
-              {paragraph.before}{" "}
-              {paragraph.placeholder ? <Placeholder>{paragraph.placeholder}</Placeholder> : null}{" "}
-              {paragraph.after}
-            </p>
-          ))}
+          <p>{openingLine}</p>
+          <p>
+            At 21 I was the CTO of {fintechLabel}.
+            {showFintechScene && fintechSceneText ? ` ${fintechSceneText}` : ""} Then came Flipkart, and later Apple,
+            where I am a Staff Software Engineer. At Apple I built web experiences with a team, including music.apple.com
+            and classical.music.apple.com, the web experience for the launch of the Apple Music 100 Best Albums site, and
+            work on apps.apple.com: App Store traffic, Top Charts and refactors.
+          </p>
+          <p>
+            The thing using those interfaces is changing. More and more it is an agent, acting for a person. I now spend
+            my time on what that person needs to see: the work, the question at the right moment, the undo, and the proof.
+          </p>
         </div>
       </SectionShell>
 
@@ -113,15 +106,16 @@ export default function AboutPage() {
               key={entry.item}
               className="trajectory-band border border-space-line/30 bg-black/25 px-6 py-5 backdrop-blur-sm"
             >
-              <p className="font-mission text-xs text-space-signal">
-                {entry.placeholder ? <Placeholder>{entry.when}</Placeholder> : entry.when}
-              </p>
-              <h3 className="mt-2 text-xl font-semibold text-white">{entry.item}</h3>
-              {entry.note ? (
-                <p className="mt-2 text-sm leading-7">
-                  <Placeholder>{entry.note}</Placeholder>
-                </p>
-              ) : null}
+              {entry.when ? <p className="font-mission text-xs text-space-signal">{entry.when}</p> : null}
+              <h3 className="mt-2 text-xl font-semibold text-white">
+                {entry.href ? (
+                  <a href={entry.href} target="_blank" rel="noopener noreferrer" className="hover:text-space-signal">
+                    {entry.item}
+                  </a>
+                ) : (
+                  entry.item
+                )}
+              </h3>
             </div>
           ))}
         </div>
@@ -129,11 +123,22 @@ export default function AboutPage() {
 
       <SectionShell title="Teaching and speaking" className="bg-black/20">
         <p className="max-w-3xl text-base leading-8 text-slate-300">
-          I learn things by signing up to teach them. I wrote <em>Getting Started with Ionic</em> (Packt, 2016), trained
-          developers in India and Malaysia, and spoke at JS Remote Conf (2015) and GDG DevFest Bangalore (2016). I also
-          mentor on ADPList. <Placeholder>confirm his profile is active</Placeholder>
+          I learn things by signing up to teach them. I wrote{" "}
+          <a href={book.href} target="_blank" rel="noopener noreferrer" className="text-space-signal">
+            <em>{book.title}</em>
+          </a>
+          {` (${book.publisher}, ${book.year})${showTrainedDevelopersLine && trainedDevelopersText ? `, ${trainedDevelopersText},` : ""} and spoke at JS Remote Conf (2015) and GDG DevFest Bangalore (2016). `}
+          <a href={adpListProfileUrl} target="_blank" rel="noopener noreferrer" className="text-space-signal">
+            {mentorText}
+          </a>
         </p>
       </SectionShell>
+
+      {showFrameFoundry && frameFoundryText ? (
+        <SectionShell title="A build I keep coming back to">
+          <p className="max-w-3xl text-base leading-8 text-slate-300">{frameFoundryText}</p>
+        </SectionShell>
+      ) : null}
 
       <SectionShell title="What I believe">
         <ol className="max-w-3xl space-y-4">
@@ -156,12 +161,9 @@ export default function AboutPage() {
           <Link href="/contact" className={primaryCta}>
             Invite me to speak
           </Link>
-          <div>
-            <span className={secondaryCta}>Join a free mentoring chat (ADPList)</span>
-            <p className="mt-2 text-sm">
-              <Placeholder>ADPList profile URL</Placeholder>
-            </p>
-          </div>
+          <a href={adpListProfileUrl} target="_blank" rel="noopener noreferrer" className={secondaryCta}>
+            Join a free mentoring chat (ADPList)
+          </a>
           <Link href="/contact" className={secondaryCta}>
             Say hello
           </Link>

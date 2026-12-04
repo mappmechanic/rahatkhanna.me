@@ -5,13 +5,15 @@ import { BookOpen, BrainCircuit, LockKeyhole, RadioTower, Rocket, ShieldCheck, U
 import { CommandCTA, MissionPageHero, MissionRail, SignalMatrix } from "@/components/brand/mission-page";
 import { SectionShell, SignalBadge, SurfaceCard } from "@/components/brand/primitives";
 import { AutonomyConstellation, SignalRibbon } from "@/components/brand/unique-elements";
+import { fieldNoteDateText } from "@/content/pending";
+import { descriptions, pageMeta } from "@/lib/seo";
 import { thesisCards, visionSignals, writingPosts } from "@/lib/site-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Vision",
-  description: "I write about agentic UX, agent reliability, and the interfaces people use to trust agents.",
-  alternates: { canonical: "/vision" },
-};
+  description: descriptions.vision,
+  path: "/vision",
+});
 
 const theses = [
   {
@@ -181,21 +183,22 @@ export default function VisionPage() {
         id="writing"
         eyebrow="Writing inside the vision"
         title="Writing."
-        intro="Two older pieces are listed here. New field notes will be added with dates as they are published."
+        intro="Older pieces are listed here. New field notes will be added as they are published."
       >
         <MissionRail
           items={writingPosts.map((post) => ({
             label: post.date,
             title: post.title,
             body: post.summary,
-            meta: "[URL PLACEHOLDER]",
+            href: post.href,
+            external: true,
           }))}
         />
         <div className="mt-8">
           <SignalMatrix items={writingAudience} />
         </div>
         <SurfaceCard className="mt-8">
-          <SignalBadge>Field note · [DATE PLACEHOLDER]</SignalBadge>
+          <SignalBadge>{fieldNoteDateText ? `Field note · ${fieldNoteDateText}` : "Field note"}</SignalBadge>
           <h2 className="mt-5 max-w-4xl text-3xl font-semibold text-white md:text-4xl">
             Why agent observability is the bottleneck for enterprise AI.
           </h2>

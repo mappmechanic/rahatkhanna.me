@@ -1,24 +1,14 @@
-import type { Metadata } from "next";
-
 import { CommandCTA, MissionRail } from "@/components/brand/mission-page";
 import { SectionShell } from "@/components/brand/primitives";
 import { SpaceMotionScene } from "@/components/brand/space-motion-scene";
+import { descriptions, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Animated Landing Prototype",
-  description: "I keep this motion prototype private. It is not part of the public site.",
-  alternates: { canonical: "/landing-prototype" },
-  robots: {
-    index: false,
-    follow: false,
-    nocache: true,
-    googleBot: {
-      index: false,
-      follow: false,
-      noimageindex: true,
-    },
-  },
-};
+  description: descriptions.landingPrototype,
+  path: "/landing-prototype",
+  noindex: true,
+});
 
 export default function LandingPrototypePage() {
   return (

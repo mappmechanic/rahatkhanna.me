@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, MousePointer2, PlayCircle } from "lucide-react";
 
@@ -8,23 +7,15 @@ import { MotionSystemShowcase } from "@/components/brand/motion-system";
 import { PersonalOSComponentMap, PersonalOSConsole } from "@/components/brand/personal-os";
 import { SpaceMotionScene } from "@/components/brand/space-motion-scene";
 import { AutonomyConstellation, DesignElementPrinciples, SignalRibbon, TrajectoryBands } from "@/components/brand/unique-elements";
+import { descriptions, pageMeta } from "@/lib/seo";
 import { designTokens, motionStates, thesisCards } from "@/lib/site-data";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Design System",
-  description: "I keep this design-system review private. It is not part of the public site.",
-  alternates: { canonical: "/design-system" },
-  robots: {
-    index: false,
-    follow: false,
-    nocache: true,
-    googleBot: {
-      index: false,
-      follow: false,
-      noimageindex: true,
-    },
-  },
-};
+  description: descriptions.designSystem,
+  path: "/design-system",
+  noindex: true,
+});
 
 export default function DesignSystemPage() {
   return (
