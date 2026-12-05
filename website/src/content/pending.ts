@@ -198,7 +198,11 @@ export const showVancouverDevTalks = false;
  */
 export const showHomeBelowThesis = false;
 
-/** Vision copy that says dashboard or metrics, including the hero strip. Off. */
+/**
+ * Public copy that says dashboard or metrics. Off.
+ * Covers Vision (field notes and the hero strip), the Projects principle,
+ * and the agent-observability case study. The noindex design system stays as it is.
+ */
 export const showVisionDashboardWording = false;
 
 /** Rahat OS block on Vision. Off. */

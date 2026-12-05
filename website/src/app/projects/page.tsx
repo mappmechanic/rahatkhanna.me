@@ -3,7 +3,7 @@ import { BrainCircuit, ExternalLink, LineChart, ShieldCheck } from "lucide-react
 import { CommandCTA, SignalMatrix } from "@/components/brand/mission-page";
 import { SectionShell, SignalBadge, SurfaceCard } from "@/components/brand/primitives";
 import { SignalRibbon } from "@/components/brand/unique-elements";
-import { albumsHref } from "@/content/pending";
+import { albumsHref, showVisionDashboardWording } from "@/content/pending";
 import { descriptions, pageMeta } from "@/lib/seo";
 import { profileHighlights, sitePrinciples, systems } from "@/lib/site-data";
 
@@ -138,7 +138,13 @@ export default function ProjectsPage() {
         intro="Each domain shows a different proof point: agent reliability, shipping at scale, and the interfaces people use to supervise that work."
       >
         <SignalMatrix items={portfolioSignals} />
-        <SignalRibbon items={sitePrinciples} />
+        <SignalRibbon
+          items={
+            showVisionDashboardWording
+              ? sitePrinciples
+              : sitePrinciples.filter((line) => !/dashboard|metrics/i.test(line))
+          }
+        />
       </SectionShell>
 
       <SectionShell

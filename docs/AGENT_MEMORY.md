@@ -52,7 +52,7 @@ The public label is Agentic UX Builder: Staff Software Engineer at Apple, founde
 - ADPList copy stays "Mentor on ADPList, helping engineers move into ML/AI roles." The profile URL is `https://adplist.org/mentors/rahat-khanna-mappmechanic`. No award wording. Mentoring is free only.
 - The Mar 2, 2018 freeCodeCamp live-comment article is off via `showLiveCommentArticle`. The Feb 11, 2018 graph article stays.
 - Home sections under the thesis (arc, profile, speaking, writing, impact) are off via `showHomeBelowThesis`.
-- Vision dashboard and metrics wording, and the Rahat OS block, are off via `showVisionDashboardWording` and `showRahatOs`.
+- Dashboard and metrics wording on Vision, Projects, and the agent-observability case study is off via `showVisionDashboardWording`. The noindex design system still uses those words. The Rahat OS block is off via `showRahatOs`.
 - The speaker portrait is the plain RK monogram at `website/public/headshot-placeholder.png`, behind `showHeadshot`. It is not a photograph and it is not `/apple-touch-icon.png`. No portrait exists in this repo, on `main`, or on the live site.
 - Unconfirmed facts and ship-if-silent defaults live in `website/src/content/pending.ts`. Set `confirmed` on an item to replace its default. Hidden sections are boolean flags in that file.
 - Do not print a year on the AI line. The public line is "I've been building with AI agents."

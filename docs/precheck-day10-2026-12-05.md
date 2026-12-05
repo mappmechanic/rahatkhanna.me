@@ -6,7 +6,7 @@ Checked on branch `relaunch-2026-12` against a local `next start` with `VERCEL_E
 
 | Check | Result |
 |---|---|
-| Banned strings | Fail, with the notes below |
+| Banned strings | Pass on rendered public pages. Source still holds the gated sentences, and the noindex design system still uses the words |
 | Internal links and redirects | Pass |
 | Titles, meta, OG, JSON-LD, canonical, noindex | Pass |
 | Headshot is a real photo | Fail. The speaking page shows an RK monogram, not a photograph |
@@ -16,24 +16,24 @@ Checked on branch `relaunch-2026-12` against a local `next start` with `VERCEL_E
 
 ## Banned strings
 
-Searched `website/src` and text files under `website/public`.
+The first pass searched `website/src` and text files under `website/public`. This rerun searched the rendered HTML of the public pages, with scripts and styles removed: `/`, `/about`, `/agentic-ux`, `/north-star`, `/speaking`, `/recognition`, `/mentoring`, `/contact`, `/projects`, `/projects/agent-observability`, and `/vision`.
 
-| String | Result |
+| String | Rendered public pages |
 |---|---|
 | `Podcasts Connect` | No matches |
 | `Ads` | No matches |
 | `Led` | No matches |
 | `Apple-scale` | No matches |
 | `Career Coach` | No matches |
-| dashboard or metrics phrasing | Fail. The words are still in source. See below |
+| dashboard or metrics | No matches. The sentences stay in source behind `showVisionDashboardWording`, which is off |
 | A number tied to Apple work | The public product name "100 Best Albums" is still on About, Projects, Recognition, and profile copy. Content strategy keeps that line. No scale counts such as team size were found |
 
-Dashboard and metrics wording that still exists:
+Where the wording went:
 
-- Vision field notes and the Vision hero strip are behind `showVisionDashboardWording` in `website/src/content/pending.ts`. The flag is off. The rendered `/vision` HTML does not contain "dashboard" or "metrics".
-- `/projects` still prints the site principle "Evaluation is the executive dashboard for autonomous work."
-- `/projects/agent-observability` still uses dashboard and metrics sentences in the case study.
-- `/design-system` and the design-system components still use the words. That route is noindex.
+- Vision field notes and the Vision hero strip stay behind `showVisionDashboardWording`.
+- Projects drops the principle "Evaluation is the executive dashboard for autonomous work." while the flag is off. The other three principles stay.
+- The agent-observability case study keeps the same sections. Headings and sentences that used those words are replaced with neutral lines while the flag is off, and the original lines return when it is on.
+- `/design-system` still uses the words. That route is noindex, and this pass left it alone.
 
 `mailto:` and `hello@` are absent from `website/src`.
 
@@ -98,7 +98,7 @@ No Topmate or Maven links in `website/src` or `website/public` text. Mentoring l
 | Speaking topic 5 | Title stays "Builder and teacher story". The body is "For community and career venues only." |
 | Agentic UX | The definition has a visible "Draft definition" label |
 | `showHomeBelowThesis` off | Home keeps the hero, the thesis, "What I build", and the closing call to action. Arc, profile, speaking, writing, and impact are hidden |
-| `showVisionDashboardWording` off | Those Vision sentences and the hero strip are hidden |
+| `showVisionDashboardWording` off | Vision, Projects, and the agent-observability case study hide dashboard and metrics wording. Neutral lines replace the case-study sentences that the page still needs |
 | `showRahatOs` off | The Rahat OS block and its hero link are hidden |
 
 ## Life-story video
@@ -111,4 +111,4 @@ No Topmate or Maven links in `website/src` or `website/public` text. Mentoring l
 - No commit to `main`, and no pull request.
 - No real photograph, because none is in the repo or on the live site.
 - SEO was not raised by removing `noindex`.
-- Dashboard and metrics wording on Projects and the agent-observability case study was left in place. Only the Vision wording is behind the new flag.
+- The noindex design system still uses dashboard and metrics wording.
