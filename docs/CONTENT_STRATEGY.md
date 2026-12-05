@@ -63,12 +63,12 @@ Do not publish job-search goals. Public pages stay on agentic UX, agent reliabil
 
 `/about`
 
-- First-person story, the 2024 life-story video, timeline, teaching, beliefs, and the North Star.
+- First-person story, the existing 2024 life-story video (`2RwvQwjTNhs`, embedded with a caption that some details have changed since it was recorded), timeline, teaching, beliefs, and the North Star.
 - Unknown years and scenes use the defaults in `website/src/content/pending.ts`. Nothing on the page waits in brackets.
 
 `/agentic-ux`
 
-- Short teaser: definition and four one-line pillars. The bridge story stays hidden until Rahat writes it.
+- Short teaser: the definition is labeled "Draft definition", plus four one-line pillars. The bridge story stays hidden until Rahat writes it.
 
 `/mentoring`
 

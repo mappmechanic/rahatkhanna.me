@@ -19,6 +19,7 @@ export default function AgenticUxPage() {
   return (
     <div className="space-field min-h-screen">
       <SectionShell
+        eyebrow="Draft definition"
         title="Agentic UX"
         titleAs="h1"
         className="pt-32 md:pt-36"

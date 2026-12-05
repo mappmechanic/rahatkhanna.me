@@ -33,7 +33,7 @@ const timeline: { when: string; item: string; href?: string }[] = [
   { when: "", item: `Founder; CTO of ${fintechLabel}` },
   { when: "", item: "Genpact: hybrid mobile apps" },
   { when: book.year, item: `Wrote ${book.title} (${book.publisher})`, href: book.href },
-  { when: "", item: "Flipkart: Lead / Senior UI Engineer" },
+  { when: "", item: "Flipkart" },
   { when: "", item: "Apple: web experiences for Apple Music and the App Store, built with a team" },
   { when: "", item: aiLine },
   { when: "", item: "Agent reliability and evals" },
@@ -79,15 +79,17 @@ export default function AboutPage() {
           <div className="relative aspect-video">
             <iframe
               className="absolute inset-0 h-full w-full"
-              src="https://www.youtube.com/embed/2RwvQwjTNhs"
-              title="My story in two minutes"
+              src="https://www.youtube-nocookie.com/embed/2RwvQwjTNhs"
+              title="How AI Created My Life Story"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             />
           </div>
         </div>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-400">
-          An AI-animated version of my story, made in 2024. Some details have changed since.
+          An AI-animated version of my story. Some details have changed since it was recorded.
         </p>
         <a
           href="https://www.youtube.com/watch?v=2RwvQwjTNhs"

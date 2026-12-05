@@ -4,7 +4,7 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 
 ## Speaker Profile
 
-- Preferred speaker headshot. Until then, `/speaking` uses the mark already published at `/apple-touch-icon.png`. Replace it by setting `confirmed` on `headshotSrc` in `website/src/content/pending.ts`.
+- Preferred speaker headshot. The repo, `main`, and https://rahatkhanna.me do not include a photograph. `/speaking` shows the plain RK monogram at `/headshot-placeholder.png` while `showHeadshot` is true. Do not point the portrait at `/apple-touch-icon.png`. Replace it by setting `headshotSrc.confirmed` to a real photo path.
 - Confirm whether the Hybrid Mobile App Talk should use the same URL as the AngularJS Talk or a separate YouTube link.
 - Preferred talk formats: keynote, panel, workshop, fireside chat, university talk.
 - Target events or communities Rahat wants to prioritize.
@@ -27,9 +27,8 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 
 ## Journey Page
 
-- Actual personal life-story YouTube URL.
-- Whether the video should be embedded publicly.
-- Which parts of the life story are public, private, or off-limits.
+- The life-story URL already on the previous site is embedded on `/about`: `https://www.youtube.com/watch?v=2RwvQwjTNhs`. Do not add `/journey` from that embed.
+- Which parts of the life story are public, private, or off-limits. The caption already says some details have changed since it was recorded.
 
 ## Brand Assets
 

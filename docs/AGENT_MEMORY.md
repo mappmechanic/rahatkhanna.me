@@ -35,7 +35,7 @@ The public label is Agentic UX Builder: Staff Software Engineer at Apple, founde
 - Cards and grids should not dominate. Use telemetry surfaces, orbital clusters, trajectory bands, diagnostic panes, flip states, loaders, scanlines, and mission nodes.
 - The website should later support public/private modes and AI agents dashboards.
 - The YouTube tutorial shared in planning is only a production technique reference. Do not embed that tutorial on the site.
-- A separate personal life-story YouTube video may be added later. Do not create `/journey` until the actual URL is provided.
+- The life-story video already used on the previous site is embedded on `/about`: YouTube `2RwvQwjTNhs` (`https://www.youtube.com/watch?v=2RwvQwjTNhs`), privacy-enhanced and lazy-loaded. The caption says some details have changed since it was recorded. Do not create `/journey`.
 - AI Multiverse is retired from the external navigation. The legacy `/ai-multiverse` route redirects to `/vision#rahat-os`.
 - Public pages should use the mission-page system: page heroes, telemetry strips, signal matrices, mission rails, command CTAs, HUD previews, and Personal OS surfaces.
 - Do not put design-system showcases, implementation notes, fake live telemetry, or component-demo language on external-facing pages. Keep those inside `/design-system` or `/landing-prototype`.
@@ -49,10 +49,14 @@ The public label is Agentic UX Builder: Staff Software Engineer at Apple, founde
 - `/contact` is the header and footer contact path. `/design-system` and `/landing-prototype` stay noindexed and out of the nav.
 - The root title is "Agent reliability, evals, and the UX of trust | Agentic UX Builder". Preview and local builds send noindex. Production indexing uses the apex host.
 - Home keeps that H1 and the longer Agentic UX Builder sub. Do not shorten the sub until a session has been delivered.
-- ADPList copy stays "Mentor on ADPList, helping engineers move into ML/AI roles." The profile URL is the found ADPList page, still unconfirmed. No award wording.
+- ADPList copy stays "Mentor on ADPList, helping engineers move into ML/AI roles." The profile URL is `https://adplist.org/mentors/rahat-khanna-mappmechanic`. No award wording. Mentoring is free only.
+- The Mar 2, 2018 freeCodeCamp live-comment article is off via `showLiveCommentArticle`. The Feb 11, 2018 graph article stays.
+- Home sections under the thesis (arc, profile, speaking, writing, impact) are off via `showHomeBelowThesis`.
+- Vision dashboard and metrics wording, and the Rahat OS block, are off via `showVisionDashboardWording` and `showRahatOs`.
+- The speaker portrait is the plain RK monogram at `website/public/headshot-placeholder.png`, behind `showHeadshot`. It is not a photograph and it is not `/apple-touch-icon.png`. No portrait exists in this repo, on `main`, or on the live site.
 - Unconfirmed facts and ship-if-silent defaults live in `website/src/content/pending.ts`. Set `confirmed` on an item to replace its default. Hidden sections are boolean flags in that file.
 - Do not print a year on the AI line. The public line is "I've been building with AI agents."
-- The default social image is `website/public/og.png`. The same draft is saved at `docs/og-draft.png`.
+- The default social image is `website/public/og.png`. The same draft is saved at `docs/og-draft.png`. Home, about, agentic UX, north star, speaking, recognition, mentoring, and contact each use a text-only image in `website/public/og/`.
 - Vancouver.dev DevTalks stays off About, Speaking, and Recognition until Rahat confirms it was a public talk Apple approved.
 - The hackathon paragraph, the 8090 question, and the family line stay off until Rahat approves each one.
 - The old AI Multiverse API/data surface and old Firebase contact API were removed from the release branch.

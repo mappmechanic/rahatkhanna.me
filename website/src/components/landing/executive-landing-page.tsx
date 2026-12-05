@@ -6,6 +6,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { CommandCTA, MissionRail, SignalMatrix } from "@/components/brand/mission-page";
 import { SectionShell } from "@/components/brand/primitives";
 import { SpaceMotionScene } from "@/components/brand/space-motion-scene";
+import { showHomeBelowThesis } from "@/content/pending";
 import { careerArc, metrics, profileHighlights, speakingTopics, systems, writingPosts } from "@/lib/site-data";
 
 const thesisQuestions = [
@@ -33,31 +34,35 @@ export function ExecutiveLandingPage() {
         </div>
       </SectionShell>
 
-      <SectionShell
-        id="arc"
-        eyebrow="The arc"
-        title="Founder roots, large-scale web platforms, then the post-AI world."
-        intro="My journey connects founder speed, platform-scale engineering, and the technical pattern that matters now: making autonomous work reliable at scale."
-        className="bg-black/20"
-      >
-        <MissionRail
-          items={careerArc.map((item, index) => ({
-            label: item.years ? `ARC-0${index + 1} / ${item.years}` : `ARC-0${index + 1}`,
-            title: item.title,
-            body: item.body,
-            meta: item.era,
-          }))}
-        />
-      </SectionShell>
+      {showHomeBelowThesis ? (
+        <>
+          <SectionShell
+            id="arc"
+            eyebrow="The arc"
+            title="Founder roots, large-scale web platforms, then the post-AI world."
+            intro="My journey connects founder speed, platform-scale engineering, and the technical pattern that matters now: making autonomous work reliable at scale."
+            className="bg-black/20"
+          >
+            <MissionRail
+              items={careerArc.map((item, index) => ({
+                label: item.years ? `ARC-0${index + 1} / ${item.years}` : `ARC-0${index + 1}`,
+                title: item.title,
+                body: item.body,
+                meta: item.era,
+              }))}
+            />
+          </SectionShell>
 
-      <SectionShell
-        id="profile"
-        eyebrow="Profile highlights"
-        title="Real proof points behind the AI systems thesis."
-        intro="The public story should not feel abstract. It comes from founder execution, a fintech payments startup, enterprise systems, Flipkart commerce, large-scale web platforms, agent infrastructure, and mentorship."
-      >
-        <MissionRail items={profileHighlights} />
-      </SectionShell>
+          <SectionShell
+            id="profile"
+            eyebrow="Profile highlights"
+            title="Real proof points behind the AI systems thesis."
+            intro="The public story should not feel abstract. It comes from founder execution, a fintech payments startup, enterprise systems, Flipkart commerce, large-scale web platforms, agent infrastructure, and mentorship."
+          >
+            <MissionRail items={profileHighlights} />
+          </SectionShell>
+        </>
+      ) : null}
 
       <SectionShell
         id="build"
@@ -76,60 +81,64 @@ export function ExecutiveLandingPage() {
         />
       </SectionShell>
 
-      <SectionShell
-        id="speaking"
-        eyebrow="Speaking"
-        title="Conference-ready talks for the agent infrastructure era."
-        intro="These topics are designed for AI agent conferences, labs, startup summits, universities, and engineering leadership communities."
-      >
-        <MissionRail
-          items={speakingTopics.map((topic, index) => ({
-            label: `TALK-0${index + 1}`,
-            title: topic.title,
-            body: topic.body,
-          }))}
-        />
-        <Link href="/speaking" className="mt-8 inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-100">
-          View speaker profile <ArrowRight className="h-4 w-4" />
-        </Link>
-      </SectionShell>
+      {showHomeBelowThesis ? (
+        <>
+          <SectionShell
+            id="speaking"
+            eyebrow="Speaking"
+            title="Conference-ready talks for the agent infrastructure era."
+            intro="These topics are designed for AI agent conferences, labs, startup summits, universities, and engineering leadership communities."
+          >
+            <MissionRail
+              items={speakingTopics.map((topic, index) => ({
+                label: `TALK-0${index + 1}`,
+                title: topic.title,
+                body: topic.body,
+              }))}
+            />
+            <Link href="/speaking" className="mt-8 inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-100">
+              View speaker profile <ArrowRight className="h-4 w-4" />
+            </Link>
+          </SectionShell>
 
-      <SectionShell
-        id="writing"
-        eyebrow="Thought leadership"
-        title="Writing."
-        intro="Older pieces are listed here. New field notes will be added as they are published."
-      >
-        <MissionRail
-          items={writingPosts.map((post) => ({
-            label: post.date,
-            title: post.title,
-            body: post.summary,
-            href: post.href,
-            external: true,
-          }))}
-        />
-        <Link href="/vision#writing" className="mt-8 inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-100">
-          Read the writing <ArrowRight className="h-4 w-4" />
-        </Link>
-      </SectionShell>
+          <SectionShell
+            id="writing"
+            eyebrow="Thought leadership"
+            title="Writing."
+            intro="Older pieces are listed here. New field notes will be added as they are published."
+          >
+            <MissionRail
+              items={writingPosts.map((post) => ({
+                label: post.date,
+                title: post.title,
+                body: post.summary,
+                href: post.href,
+                external: true,
+              }))}
+            />
+            <Link href="/vision#writing" className="mt-8 inline-flex items-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-100">
+              Read the writing <ArrowRight className="h-4 w-4" />
+            </Link>
+          </SectionShell>
 
-      <SectionShell
-        id="impact"
-        eyebrow="Impact"
-        title="A few things I have done."
-        intro="Founder, author, speaker and engineer, in the order it happened."
-        className="bg-black/20"
-      >
-        <SignalMatrix
-          items={metrics.map((metric) => ({
-            label: metric.label,
-            value: metric.value,
-            detail: "Public credibility signal",
-            tone: metric.value === "Staff" ? "mint" : "signal",
-          }))}
-        />
-      </SectionShell>
+          <SectionShell
+            id="impact"
+            eyebrow="Impact"
+            title="A few things I have done."
+            intro="Founder, author, speaker and engineer, in the order it happened."
+            className="bg-black/20"
+          >
+            <SignalMatrix
+              items={metrics.map((metric) => ({
+                label: metric.label,
+                value: metric.value,
+                detail: "Public credibility signal",
+                tone: metric.value === "Staff" ? "mint" : "signal",
+              }))}
+            />
+          </SectionShell>
+        </>
+      ) : null}
 
       <CommandCTA
         label="SPEAKING, PEER REVIEW, COLLABORATION, MENTORING"

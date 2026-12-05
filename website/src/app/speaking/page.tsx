@@ -8,6 +8,7 @@ import {
   fintechLabel,
   headshot,
   readAloudText,
+  showHeadshot,
   resolvedPastTalks,
   showPastTalkLinks,
   showReadAloudIntro,
@@ -109,16 +110,23 @@ export default function SpeakingPage() {
           </div>
           <div className="trajectory-band border border-space-line/30 bg-black/25 px-6 py-5">
             <h2 className="text-sm font-semibold uppercase tracking-normal text-space-signal">Headshot</h2>
-            <Image
-              src={headshot}
-              alt="Rahat Khanna"
-              width={180}
-              height={180}
-              className="mt-4 h-40 w-40 rounded-md border border-space-line/40"
-            />
-            <a href={headshot} download className="mt-4 inline-flex text-sm font-semibold text-space-signal">
-              Download headshot
-            </a>
+            {showHeadshot ? (
+              <>
+                <Image
+                  src={headshot}
+                  alt="Rahat Khanna"
+                  width={180}
+                  height={180}
+                  sizes="160px"
+                  className="mt-4 h-40 w-40 rounded-md border border-space-line/40 object-cover"
+                />
+                <a href={headshot} download className="mt-4 inline-flex text-sm font-semibold text-space-signal">
+                  Download headshot
+                </a>
+              </>
+            ) : (
+              <p className="mt-3 text-sm leading-7 text-slate-400">A portrait will be added here.</p>
+            )}
           </div>
           <div className="trajectory-band border border-space-line/30 bg-black/25 px-6 py-5 lg:col-span-2">
             <h2 className="text-sm font-semibold uppercase tracking-normal text-space-signal">Short bio</h2>

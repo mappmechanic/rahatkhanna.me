@@ -12,7 +12,7 @@ export function Footer() {
         <div>
           <Link href="/" className="text-sm font-semibold text-white">Rahat Khanna</Link>
           <p className="mt-2 text-sm text-slate-400">Agentic UX, agent reliability, and evals.</p>
-          <p className="mt-3 max-w-2xl text-xs leading-5 text-slate-500">{publicSafetyNote}</p>
+          <p className="mt-3 max-w-2xl text-xs leading-5 text-slate-400">{publicSafetyNote}</p>
           <VideoLetterSignup variant="compact" />
         </div>
         <div className="flex flex-wrap gap-3">

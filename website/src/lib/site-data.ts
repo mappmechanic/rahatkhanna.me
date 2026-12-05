@@ -57,7 +57,7 @@ export const thesisCards = [
 export const careerArc = [
   {
     era: "Founder roots",
-    years: "2008 - 2012",
+    years: "",
     title: "Founder and CTO",
     body: `Built websites and enterprise apps, then became CTO of ${fintechLabel}.`,
   },
@@ -83,7 +83,7 @@ export const careerArc = [
 
 export const profileHighlights = [
   {
-    years: "2008 - 2012",
+    years: "",
     label: "FOUNDER ROOTS",
     title: "Built websites and enterprise apps for clients.",
     body: "The early chapter was hands-on founder work: selling, designing, shipping, and learning how real customers judge software.",
@@ -179,7 +179,7 @@ const speakingBodies = [
   "What you need to see when many agents work at once.",
   "Trust, approvals, undo and handoff when the user supervises instead of clicks.",
   "Turn one agent failure into a regression suite.",
-  "From India Founder to Staff Software Engineer. For community and career venues only.",
+  "For community and career venues only.",
 ];
 
 export const speakingTopics = speakingBodies.map((body, index) => ({

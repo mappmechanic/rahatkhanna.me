@@ -32,16 +32,25 @@ export const adpListUrl: Pending<string> = {
 };
 
 /**
+ * Mar 2, 2018 freeCodeCamp live-comment article. Off.
+ * The Feb 11, 2018 graph article stays on Recognition, Home, and Vision.
+ */
+export const showLiveCommentArticle = false;
+
+const liveCommentArticle: DatedLink = {
+  title: "How to Build a Live Comment Feature Using JavaScript and Pusher",
+  date: "Mar 2, 2018",
+  href: "https://www.freecodecamp.org/news/how-to-build-a-live-comment-feature-using-javascript-and-pusher-747d51e21430/",
+};
+
+/**
  * #11a freeCodeCamp articles (section A).
  * The real-time graph page is dated Feb 11, 2018, not Feb 10.
+ * The live-comment article stays in this list and is removed by showLiveCommentArticle.
  */
 export const freeCodeCampArticles: Pending<DatedLink[]> = {
   default: [
-    {
-      title: "How to Build a Live Comment Feature Using JavaScript and Pusher",
-      date: "Mar 2, 2018",
-      href: "https://www.freecodecamp.org/news/how-to-build-a-live-comment-feature-using-javascript-and-pusher-747d51e21430/",
-    },
+    liveCommentArticle,
     {
       title: "How to Build a Real-Time Graph Using JavaScript and Pusher",
       date: "Feb 11, 2018",
@@ -184,12 +193,27 @@ export const showPastTalkLinks = false;
 export const showVancouverDevTalks = false;
 
 /**
- * #12 Headshot.
- * This site has no portrait file. The default is the mark already published on the site.
- * Set confirmed to a new image path when a portrait is supplied.
+ * Home sections under the thesis: arc, profile, speaking, writing, and impact. Off.
+ * The thesis and the "what I build" section stay.
  */
+export const showHomeBelowThesis = false;
+
+/** Vision copy that says dashboard or metrics, including the hero strip. Off. */
+export const showVisionDashboardWording = false;
+
+/** Rahat OS block on Vision. Off. */
+export const showRahatOs = false;
+
+/**
+ * Speaker portrait. On, so the speaking page shows a placeholder instead of the site logo.
+ * website/public, origin/main, git history, and https://rahatkhanna.me have no photograph.
+ * The default file is a plain RK monogram drawn for this page, not /apple-touch-icon.png.
+ * Set this to false to hide the portrait. Set headshotSrc.confirmed when a real photo is supplied.
+ */
+export const showHeadshot = true;
+
 export const headshotSrc: Pending<string> = {
-  default: "/apple-touch-icon.png",
+  default: "/headshot-placeholder.png",
 };
 
 /** #13b Apple Music 100 Best Albums public URL. The line stays; the link stays off. */
@@ -219,7 +243,9 @@ export const mentorLine: Pending<string> = {
 };
 
 export const adpListProfileUrl = resolve(adpListUrl);
-export const articles = resolve(freeCodeCampArticles);
+export const articles = resolve(freeCodeCampArticles).filter(
+  (article) => showLiveCommentArticle || article.href !== liveCommentArticle.href,
+);
 export const book = resolve(packtBook);
 export const packtArticleHref = resolve(packtArticleUrl);
 export const openingLine = resolve(firstWebsitesLine);

@@ -11,6 +11,41 @@ export const ogImage = {
   alt: "Rahat Khanna. Agent reliability, evals, and the UX of trust. Agentic UX Builder.",
 } as const;
 
+const pageImages: Record<string, { url: string; alt: string }> = {
+  "/": {
+    url: "/og/home.png",
+    alt: "Rahat Khanna. Agent reliability, evals, and the UX of trust. Agentic UX Builder.",
+  },
+  "/about": {
+    url: "/og/about.png",
+    alt: "Rahat Khanna. About. Staff Software Engineer at Apple.",
+  },
+  "/agentic-ux": {
+    url: "/og/agentic-ux.png",
+    alt: "Rahat Khanna. Agentic UX. Direct, check, and trust agents.",
+  },
+  "/north-star": {
+    url: "/og/north-star.png",
+    alt: "Rahat Khanna. North Star. One product people can trust.",
+  },
+  "/speaking": {
+    url: "/og/speaking.png",
+    alt: "Rahat Khanna. Speaking. Agentic UX and agent reliability.",
+  },
+  "/recognition": {
+    url: "/og/recognition.png",
+    alt: "Rahat Khanna. Recognition. Talks, the book, and mentoring.",
+  },
+  "/mentoring": {
+    url: "/og/mentoring.png",
+    alt: "Rahat Khanna. Mentoring. Free mentoring for engineers.",
+  },
+  "/contact": {
+    url: "/og/contact.png",
+    alt: "Rahat Khanna. Contact. Reach me on LinkedIn.",
+  },
+};
+
 export const descriptions = {
   home: "I build agents you can trust, and the interfaces you use to direct them. I am an Agentic UX Builder.",
   about:
@@ -59,6 +94,8 @@ export function pageMeta({
 }): Metadata {
   const canonical = `${siteUrl}${path === "/" ? "" : path}`;
   const fullTitle = path === "/" ? title : `${title} | Rahat Khanna`;
+  const image = pageImages[path] ?? { url: ogImagePath, alt: ogImage.alt };
+  const shareImage = { url: image.url, width: 1200, height: 630, alt: image.alt };
 
   return {
     title: path === "/" ? { absolute: title } : title,
@@ -70,13 +107,13 @@ export function pageMeta({
       url: canonical,
       siteName: "Rahat Khanna",
       type: "website",
-      images: [ogImage],
+      images: [shareImage],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [ogImagePath],
+      images: [image.url],
     },
     ...(noindex ? { robots: privateRobots } : {}),
   };

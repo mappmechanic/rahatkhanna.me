@@ -1,6 +1,12 @@
 import { ExecutiveLandingPage } from "@/components/landing/executive-landing-page";
 import { adpListProfileUrl } from "@/content/pending";
-import { siteUrl } from "@/lib/seo";
+import { descriptions, homeTitle, pageMeta, siteUrl } from "@/lib/seo";
+
+export const metadata = pageMeta({
+  title: homeTitle,
+  description: descriptions.home,
+  path: "/",
+});
 
 const personJsonLd = {
   "@context": "https://schema.org",

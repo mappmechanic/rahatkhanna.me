@@ -62,6 +62,7 @@ export function MissionPageHero({
   secondaryCta?: Cta;
   children?: ReactNode;
 }) {
+  const hasAside = Boolean(children) || Boolean(metrics?.length);
   const primaryAction = primaryCta ? (
     <span className="inline-flex items-center justify-center gap-2 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300">
       {primaryCta.label} <ArrowRight className="h-4 w-4" />
@@ -71,7 +72,7 @@ export function MissionPageHero({
   return (
     <section className="relative overflow-hidden px-6 pb-16 pt-32 md:px-10 md:pb-20 md:pt-36">
       <div className="absolute inset-0 space-grid opacity-35" />
-      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.08fr_.92fr] lg:items-end">
+      <div className={cn("mx-auto grid max-w-7xl gap-8 lg:items-end", hasAside && "lg:grid-cols-[1.08fr_.92fr]")}>
         <div className="relative z-10">
           <Eyebrow>{eyebrow}</Eyebrow>
           <h1 className="max-w-5xl text-4xl font-semibold leading-tight text-white md:text-6xl">
@@ -97,9 +98,11 @@ export function MissionPageHero({
           ) : null}
         </div>
 
-        <div className="relative z-10">
-          {children ?? (metrics ? <TelemetryStrip metrics={metrics} /> : null)}
-        </div>
+        {hasAside ? (
+          <div className="relative z-10">
+            {children ?? (metrics ? <TelemetryStrip metrics={metrics} /> : null)}
+          </div>
+        ) : null}
       </div>
       {metrics && children ? (
         <div className="relative z-10 mx-auto mt-8 max-w-7xl">

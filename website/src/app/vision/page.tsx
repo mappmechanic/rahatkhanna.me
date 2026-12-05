@@ -5,7 +5,7 @@ import { BookOpen, BrainCircuit, LockKeyhole, RadioTower, Rocket, ShieldCheck, U
 import { CommandCTA, MissionPageHero, MissionRail, SignalMatrix } from "@/components/brand/mission-page";
 import { SectionShell, SignalBadge, SurfaceCard } from "@/components/brand/primitives";
 import { AutonomyConstellation, SignalRibbon } from "@/components/brand/unique-elements";
-import { fieldNoteDateText } from "@/content/pending";
+import { fieldNoteDateText, showRahatOs, showVisionDashboardWording } from "@/content/pending";
 import { descriptions, pageMeta } from "@/lib/seo";
 import { thesisCards, visionSignals, writingPosts } from "@/lib/site-data";
 
@@ -103,11 +103,7 @@ const writingAudience = [
   },
 ];
 
-const fieldNoteSections = [
-  {
-    title: "The bottleneck is not model access. It is operational trust.",
-    body: "Most organizations can now connect a model to tools, data, and workflows. The hard question is what happens after the first impressive demo: how leaders know whether the agent completed the task, used the right tools, stayed inside policy, escalated at the right moment, and produced a result the business can trust.",
-  },
+const dashboardFieldNotes = [
   {
     title: "Agents need traces before dashboards.",
     body: "Traditional software dashboards summarize systems that are mostly deterministic. Agent systems are different: the path matters. Plans, tool calls, retries, memory reads, policy checks, costs, latency, and human handoffs need to become replayable evidence before they become aggregate metrics.",
@@ -116,6 +112,14 @@ const fieldNoteSections = [
     title: "Evaluation becomes executive language.",
     body: "Task success, tool-call precision, hallucination risk, trace quality, cost, latency, and escalation rate are not only engineering metrics. They are the vocabulary executives need to decide where agents can operate, where humans must stay in control, and where the business is taking unacceptable risk.",
   },
+];
+
+const fieldNoteSections = [
+  {
+    title: "The bottleneck is not model access. It is operational trust.",
+    body: "Most organizations can now connect a model to tools, data, and workflows. The hard question is what happens after the first impressive demo: how leaders know whether the agent completed the task, used the right tools, stayed inside policy, escalated at the right moment, and produced a result the business can trust.",
+  },
+  ...(showVisionDashboardWording ? dashboardFieldNotes : []),
   {
     title: "Inspection comes before trust.",
     body: "An agent is useful only when someone can inspect what happened, understand why, constrain unsafe action, and intervene. That operating grammar is the public thesis. A longer note on where the same idea could go lives on its own page.",
@@ -150,9 +154,9 @@ export default function VisionPage() {
         eyebrow="Long-term vision"
         title="Agentic UX, and a reliability stack people can inspect."
         intro="The public thesis is how people supervise, verify, and trust agents. A short note on where that stack could go lives separately."
-        metrics={visionMetrics}
+        metrics={showVisionDashboardWording ? visionMetrics : undefined}
         primaryCta={{ label: "Read field note", href: "#writing" }}
-        secondaryCta={{ label: "See Rahat OS direction", href: "#rahat-os" }}
+        secondaryCta={showRahatOs ? { label: "See Rahat OS direction", href: "#rahat-os" } : undefined}
       />
 
       <SectionShell
@@ -216,27 +220,33 @@ export default function VisionPage() {
         </SurfaceCard>
       </SectionShell>
 
-      <SectionShell
-        id="rahat-os"
-        title="Rahat OS belongs here as a future direction, not a top-level product claim."
-        intro="The OS idea is still important: the website can eventually grow into a public/private operating layer for life, work, writing, and AI agents. For now, it should be framed as a long-term vision."
-        className="bg-black/20"
-      >
-        <MissionRail items={rahatOsPrinciples} />
-        <div className="mt-8 flex flex-wrap gap-2">
-          {["Public broadcast", "Private vault", "Agent mission control", "Publish gate"].map((tag) => (
-            <SignalBadge key={tag}>
-              {tag.includes("Private") ? <LockKeyhole className="mr-2 h-3.5 w-3.5" /> : <BookOpen className="mr-2 h-3.5 w-3.5" />}
-              {tag}
-            </SignalBadge>
-          ))}
-        </div>
-      </SectionShell>
+      {showRahatOs ? (
+        <SectionShell
+          id="rahat-os"
+          title="Rahat OS belongs here as a future direction, not a top-level product claim."
+          intro="The OS idea is still important: the website can eventually grow into a public/private operating layer for life, work, writing, and AI agents. For now, it should be framed as a long-term vision."
+          className="bg-black/20"
+        >
+          <MissionRail items={rahatOsPrinciples} />
+          <div className="mt-8 flex flex-wrap gap-2">
+            {["Public broadcast", "Private vault", "Agent mission control", "Publish gate"].map((tag) => (
+              <SignalBadge key={tag}>
+                {tag.includes("Private") ? <LockKeyhole className="mr-2 h-3.5 w-3.5" /> : <BookOpen className="mr-2 h-3.5 w-3.5" />}
+                {tag}
+              </SignalBadge>
+            ))}
+          </div>
+        </SectionShell>
+      ) : null}
 
       <CommandCTA
         label="NEXT ACTION / THOUGHT LEADERSHIP"
         title="Follow the ideas as they become essays and talks."
-        body="The vision is the thesis spine for public writing, speaking, and future Rahat OS modules. Every new artifact should either clarify the reliability stack or make the human mission more concrete."
+        body={
+          showRahatOs
+            ? "The vision is the thesis spine for public writing, speaking, and future Rahat OS modules. Every new artifact should either clarify the reliability stack or make the human mission more concrete."
+            : "The vision is the thesis spine for public writing and speaking. Every new artifact should either clarify the reliability stack or make the human mission more concrete."
+        }
         href="/speaking"
         action="Invite a talk"
       >
