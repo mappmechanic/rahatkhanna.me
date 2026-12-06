@@ -3,7 +3,7 @@ import { Activity, CheckCircle2, GitBranch, Gauge, LockKeyhole, ShieldAlert, Tel
 import { CommandCTA, MissionPageHero, MissionRail, SignalMatrix } from "@/components/brand/mission-page";
 import { SectionShell, SignalBadge, SurfaceCard } from "@/components/brand/primitives";
 import { SignalRibbon } from "@/components/brand/unique-elements";
-import { showVisionDashboardWording } from "@/content/pending";
+import { showCaseStudyMetrics, showVisionDashboardWording } from "@/content/pending";
 import { descriptions, pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -85,7 +85,7 @@ export default function AgentObservabilityPage() {
         eyebrow="Case study / AI agent infrastructure"
         title="Agent observability is the cockpit for enterprise autonomy."
         intro="A practical breakdown of how to make production agents measurable, inspectable, governable, and ready for human oversight."
-        metrics={caseMetrics}
+        metrics={showCaseStudyMetrics ? caseMetrics : undefined}
         primaryCta={{ label: "Explore speaking topics", href: "/speaking" }}
         secondaryCta={{ label: "Back to projects", href: "/projects" }}
       >

@@ -209,6 +209,16 @@ export const showVisionDashboardWording = false;
 export const showRahatOs = false;
 
 /**
+ * Unsourced Flipkart claims. Off.
+ * The projects card title "Flipkart Post-Order Systems" and the line
+ * "India's largest ecommerce platform" stay hidden until this is true.
+ */
+export const showFlipkartUnsourcedClaims = false;
+
+/** Hero metric strip on the agent-observability case study. Off. Nothing replaces it. */
+export const showCaseStudyMetrics = false;
+
+/**
  * Speaker portrait. On, so the speaking page shows a placeholder instead of the site logo.
  * website/public, origin/main, git history, and https://rahatkhanna.me have no photograph.
  * The default file is a plain RK monogram drawn for this page, not /apple-touch-icon.png.
@@ -267,6 +277,12 @@ export const readAloudText = resolve(readAloudIntro);
 export const upcomingTalkText = resolve(upcomingTalk);
 export const resolvedPastTalks = resolve(pastTalks);
 export const headshot = resolve(headshotSrc);
+
+/** A real portrait path. Unset while the speaking page shows the RK monogram. */
+export const confirmedHeadshotSrc =
+  headshotSrc.confirmed && headshotSrc.confirmed !== "/headshot-placeholder.png"
+    ? headshotSrc.confirmed
+    : null;
 export const albumsHref = resolve(bestAlbumsUrl);
 export const trainedDevelopersText = resolve(trainedDevelopersLine);
 export const underClaimText = resolve(underClaimBelief);

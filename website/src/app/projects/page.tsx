@@ -3,7 +3,7 @@ import { BrainCircuit, ExternalLink, LineChart, ShieldCheck } from "lucide-react
 import { CommandCTA, SignalMatrix } from "@/components/brand/mission-page";
 import { SectionShell, SignalBadge, SurfaceCard } from "@/components/brand/primitives";
 import { SignalRibbon } from "@/components/brand/unique-elements";
-import { albumsHref, showVisionDashboardWording } from "@/content/pending";
+import { albumsHref, showFlipkartUnsourcedClaims, showVisionDashboardWording } from "@/content/pending";
 import { descriptions, pageMeta } from "@/lib/seo";
 import { profileHighlights, sitePrinciples, systems } from "@/lib/site-data";
 
@@ -36,10 +36,12 @@ const shippedProducts = [
     context: "App Store",
   },
   {
-    title: "Flipkart Post-Order Systems",
+    title: showFlipkartUnsourcedClaims ? "Flipkart Post-Order Systems" : "Flipkart",
     href: "https://flipkart.com",
     label: "COMMERCE / OPS",
-    body: "Customer and operator-facing commerce systems at India’s largest ecommerce platform.",
+    body: showFlipkartUnsourcedClaims
+      ? "Customer and operator-facing commerce systems at India’s largest ecommerce platform."
+      : "Customer and operator-facing commerce systems.",
     context: "Flipkart",
   },
 ];

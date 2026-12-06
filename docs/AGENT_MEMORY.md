@@ -53,7 +53,9 @@ The public label is Agentic UX Builder: Staff Software Engineer at Apple, founde
 - The Mar 2, 2018 freeCodeCamp live-comment article is off via `showLiveCommentArticle`. The Feb 11, 2018 graph article stays.
 - Home sections under the thesis (arc, profile, speaking, writing, impact) are off via `showHomeBelowThesis`.
 - Dashboard and metrics wording on Vision, Projects, and the agent-observability case study is off via `showVisionDashboardWording`. The noindex design system still uses those words. The Rahat OS block is off via `showRahatOs`.
-- The speaker portrait is the plain RK monogram at `website/public/headshot-placeholder.png`, behind `showHeadshot`. It is not a photograph and it is not `/apple-touch-icon.png`. No portrait exists in this repo, on `main`, or on the live site.
+- The speaker portrait is the plain RK monogram at `website/public/headshot-placeholder.png`, behind `showHeadshot`. Its alt text is "RK monogram placeholder". The download link stays off until `headshotSrc.confirmed` is a real photo. It is not `/apple-touch-icon.png`. No portrait exists in this repo, on `main`, or on the live site.
+- `showFlipkartUnsourcedClaims` is off. The projects card then titles Flipkart without "Post-Order Systems" and without "India's largest ecommerce platform".
+- `showCaseStudyMetrics` is off. The agent-observability hero does not show a metric strip or stand-in stats.
 - Unconfirmed facts and ship-if-silent defaults live in `website/src/content/pending.ts`. Set `confirmed` on an item to replace its default. Hidden sections are boolean flags in that file.
 - Do not print a year on the AI line. The public line is "I've been building with AI agents."
 - The default social image is `website/public/og.png`. The same draft is saved at `docs/og-draft.png`. Home, about, agentic UX, north star, speaking, recognition, mentoring, and contact each use a text-only image in `website/public/og/`.

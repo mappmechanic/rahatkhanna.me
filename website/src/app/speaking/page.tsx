@@ -5,6 +5,7 @@ import Link from "next/link";
 import { SectionShell } from "@/components/brand/primitives";
 import {
   book,
+  confirmedHeadshotSrc,
   fintechLabel,
   headshot,
   readAloudText,
@@ -113,16 +114,18 @@ export default function SpeakingPage() {
             {showHeadshot ? (
               <>
                 <Image
-                  src={headshot}
-                  alt="Rahat Khanna"
+                  src={confirmedHeadshotSrc ?? headshot}
+                  alt={confirmedHeadshotSrc ? "Rahat Khanna" : "RK monogram placeholder"}
                   width={180}
                   height={180}
                   sizes="160px"
                   className="mt-4 h-40 w-40 rounded-md border border-space-line/40 object-cover"
                 />
-                <a href={headshot} download className="mt-4 inline-flex text-sm font-semibold text-space-signal">
-                  Download headshot
-                </a>
+                {confirmedHeadshotSrc ? (
+                  <a href={confirmedHeadshotSrc} download className="mt-4 inline-flex text-sm font-semibold text-space-signal">
+                    Download headshot
+                  </a>
+                ) : null}
               </>
             ) : (
               <p className="mt-3 text-sm leading-7 text-slate-400">A portrait will be added here.</p>
@@ -136,7 +139,7 @@ export default function SpeakingPage() {
               <a href={book.href} target="_blank" rel="noopener noreferrer" className="text-space-signal">
                 <em>{book.title}</em>
               </a>
-              {` (${book.publisher}, ${book.year})${showTrainedDevelopersLine && trainedDevelopersText ? ` and has ${trainedDevelopersText}` : ""}. Views are his own.`}
+              {` (${book.publisher})${showTrainedDevelopersLine && trainedDevelopersText ? ` and has ${trainedDevelopersText}` : ""}. Views are his own.`}
             </p>
           </div>
           {showReadAloudIntro && readAloudText ? (
