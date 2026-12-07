@@ -1,5 +1,5 @@
 import { ExecutiveLandingPage } from "@/components/landing/executive-landing-page";
-import { adpListProfileUrl } from "@/content/pending";
+import { adpListProfileUrl, confirmedHeadshotSrc } from "@/content/pending";
 import { descriptions, homeTitle, pageMeta, siteUrl } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -14,6 +14,7 @@ const personJsonLd = {
   name: "Rahat Khanna",
   url: siteUrl,
   jobTitle: "Staff Software Engineer",
+  ...(confirmedHeadshotSrc ? { image: `${siteUrl}${confirmedHeadshotSrc}` } : {}),
   worksFor: {
     "@type": "Organization",
     name: "Apple",

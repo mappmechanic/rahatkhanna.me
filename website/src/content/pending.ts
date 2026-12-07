@@ -228,6 +228,7 @@ export const showHeadshot = true;
 
 export const headshotSrc: Pending<string> = {
   default: "/headshot-placeholder.png",
+  confirmed: "/headshot.jpg",
 };
 
 /** #13b Apple Music 100 Best Albums public URL. The line stays; the link stays off. */

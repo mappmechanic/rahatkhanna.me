@@ -4,7 +4,7 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 
 ## Speaker Profile
 
-- Preferred speaker headshot. The repo, `main`, and https://rahatkhanna.me do not include a photograph. `/speaking` shows the plain RK monogram at `/headshot-placeholder.png` while `showHeadshot` is true. Do not point the portrait at `/apple-touch-icon.png`. Replace it by setting `headshotSrc.confirmed` to a real photo path.
+- The approved speaker headshot is `website/public/headshot.jpg`, set as `headshotSrc.confirmed`. Do not point the portrait at `/apple-touch-icon.png`. The RK monogram at `/headshot-placeholder.png` stays unused as the fallback.
 - Confirm whether the Hybrid Mobile App Talk should use the same URL as the AngularJS Talk or a separate YouTube link.
 - Preferred talk formats: keynote, panel, workshop, fireside chat, university talk.
 - Target events or communities Rahat wants to prioritize.
