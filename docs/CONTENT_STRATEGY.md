@@ -86,8 +86,8 @@ Do not publish job-search goals. Public pages stay on agentic UX, agent reliabil
 
 `/contact`
 
-- LinkedIn is the way to reach Rahat. No public email address.
-- VideoLetter signup is on the page and in the footer. It is preview-only until a provider is chosen.
+- LinkedIn is the only way to reach Rahat on this page. The line is "The best way to reach me is LinkedIn. I read every message." No public email address.
+- VideoLetter stays hidden on the page and in the footer while `showVideoLetter` is false.
 
 `/os`
 

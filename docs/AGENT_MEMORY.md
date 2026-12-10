@@ -44,7 +44,7 @@ The public label is Agentic UX Builder: Staff Software Engineer at Apple, founde
 - Real public profile highlights should stay visible: founder and CTO of a fintech payments startup, Genpact, Flipkart, Apple platforms, AI agent infrastructure, and mentorship. Do not name the fintech company or the early web business.
 - Keep sensitive work sanitized. Public Apple wording is limited to "Staff Software Engineer at Apple" and work "with a team". No uncleared product names, team names, scale slogans, or internal dates that sources do not agree on.
 - Do not publish job-search goals, unsourced numbers, paid booking links, family imagery, or a public email address.
-- Reach Rahat on LinkedIn. The VideoLetter form stays preview-only until `VIDEOLETTER_PROVIDER` is set. It stores nothing and makes no provider calls while that variable is unset.
+- Reach Rahat on LinkedIn. `showVideoLetter` is off, so the sign-up is hidden on `/contact` and in the footer. The contact line is "The best way to reach me is LinkedIn. I read every message." The form can return when `showVideoLetter` is true and `VIDEOLETTER_PROVIDER` is set.
 - LinkedIn is `https://www.linkedin.com/in/rahatkh`.
 - `/contact` is the header and footer contact path. `/design-system` and `/landing-prototype` stay noindexed and out of the nav.
 - The root title is "Agent reliability, evals, and the UX of trust | Agentic UX Builder". Preview and local builds send noindex. Production indexing uses the apex host.

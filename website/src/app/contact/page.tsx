@@ -1,17 +1,13 @@
-import { VideoLetterSignup } from "@/components/video-letter-signup";
+import { showVideoLetter } from "@/content/pending";
 import { descriptions, pageMeta } from "@/lib/seo";
-import { linkedInProfileUrl, mentoringFallback } from "@/lib/site-data";
+import { linkedInProfileUrl } from "@/lib/site-data";
+import { VideoLetterSignup } from "@/components/video-letter-signup";
 
 export const metadata = pageMeta({
   title: "Contact",
   description: descriptions.contact,
   path: "/contact",
 });
-
-const contactLinks = [
-  { label: "GitHub", href: "https://github.com/mappmechanic" },
-  { label: "X", href: "https://x.com/mappmechanic" },
-];
 
 export default function ContactPage() {
   return (
@@ -20,35 +16,16 @@ export default function ContactPage() {
         <div className="mx-auto max-w-3xl">
           <h1 className="text-4xl font-semibold text-white md:text-6xl">Contact</h1>
           <p className="mt-6 text-lg leading-8 text-slate-300">
-            The best way to reach me is a message on LinkedIn.
-          </p>
-          <a
-            href={linkedInProfileUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center gap-3 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300"
-          >
-            Message me on LinkedIn
-          </a>
-          <p className="mt-4 text-sm text-slate-400">
-            <a href={linkedInProfileUrl} target="_blank" rel="noopener noreferrer" className="text-space-signal">
-              {mentoringFallback}
+            <a
+              href={linkedInProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white underline decoration-space-signal/70 underline-offset-4 hover:text-space-signal"
+            >
+              The best way to reach me is LinkedIn. I read every message.
             </a>
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            {contactLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded-md border border-space-line/30 px-3 py-2 text-sm text-slate-300 transition hover:border-space-signal hover:text-white"
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
-          <VideoLetterSignup />
+          {showVideoLetter ? <VideoLetterSignup /> : null}
           <p className="mt-10 text-sm text-slate-500">Views are my own.</p>
         </div>
       </section>

@@ -219,6 +219,12 @@ export const showFlipkartUnsourcedClaims = false;
 export const showCaseStudyMetrics = false;
 
 /**
+ * VideoLetter sign-up. Off until a provider is chosen.
+ * Contact and the footer stay free of the form while this is false.
+ */
+export const showVideoLetter = false;
+
+/**
  * Speaker portrait. On, so the speaking page shows a placeholder instead of the site logo.
  * website/public, origin/main, git history, and https://rahatkhanna.me have no photograph.
  * The default file is a plain RK monogram drawn for this page, not /apple-touch-icon.png.
