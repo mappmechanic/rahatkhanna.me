@@ -1,36 +1,40 @@
 import {
   BrainCircuit,
   LineChart,
-  Cpu,
-  Orbit,
   Rocket,
   ShieldCheck,
   Sparkles,
-  Telescope,
   Users,
 } from "lucide-react";
+
+import {
+  adpListProfileUrl,
+  aiLine,
+  articles,
+  fintechLabel,
+  mentorText,
+  packtArticleHref,
+  resolvedTalkTitles,
+} from "@/content/pending";
 
 export const sitePrinciples = [
   "AI agents must be observable before they can be trusted.",
   "Evaluation is the executive dashboard for autonomous work.",
-  "Humanoids and space will need the same reliability stack as enterprise agents.",
+  "People can only trust agents they can supervise, verify, and direct.",
   "Young technologists need proof that reinvention is possible.",
 ];
 
 export const metrics = [
-  { value: "14+", label: "years building software at scale" },
-  { value: "Staff", label: "software engineer focused on AI agent infrastructure" },
-  { value: "300+", label: "products built as founder and CTO" },
-  { value: "100M+", label: "annual transactions in early fintech infrastructure" },
-  { value: "40+", label: "technologists mentored through the AI shift" },
+  { value: "Founder + CTO", label: fintechLabel },
+  { value: "Author", label: "Getting Started with Ionic, Packt, 2016" },
+  { value: "Speaker", label: "JS Remote Conf 2015, GDG DevFest Bangalore 2016." },
+  { value: "Staff", label: "Software Engineer at Apple" },
+  { value: "Mentor", label: mentorText },
 ];
 
-export const contactChannels = {
-  generalEmail: "hello@rahatkhanna.me",
-  generalHref: "mailto:hello@rahatkhanna.me",
-  speakingEmail: "yehtechnologies@gmail.com",
-  speakingHref: "mailto:yehtechnologies@gmail.com?subject=Speaking%20Invitation",
-};
+export const linkedInProfileUrl = "https://www.linkedin.com/in/rahatkh";
+
+export const mentoringFallback = "Or message me on LinkedIn.";
 
 export const thesisCards = [
   {
@@ -39,86 +43,88 @@ export const thesisCards = [
     body: "Designing harnesses, memory, context engineering, orchestration, and runtime supervision for long-horizon autonomous work.",
   },
   {
-    title: "Humanoids",
-    icon: Cpu,
-    body: "Thinking about the reliability layer for embodied systems: tool policy, world-state memory, fleet telemetry, and human override.",
+    title: "Agentic UX",
+    icon: Sparkles,
+    body: "Interfaces for directing, supervising, and correcting agents so people can see what the system did and why.",
   },
   {
-    title: "Space",
-    icon: Orbit,
-    body: "Studying mission-grade autonomy patterns where delayed feedback, resilience, and auditability become existential system requirements.",
+    title: "Evals",
+    icon: LineChart,
+    body: "Task success, tool precision, and review loops that turn autonomous work into something a person can trust.",
   },
 ];
 
 export const careerArc = [
   {
     era: "Founder roots",
-    years: "2008 - 2012",
-    title: "YEH Technologies, instantPay",
-    body: "Built 300+ websites and enterprise apps, then architected fintech infrastructure processing 100M+ transactions per year.",
+    years: "",
+    title: "Founder and CTO",
+    body: `Built websites and enterprise apps, then became CTO of ${fintechLabel}.`,
   },
   {
     era: "Platform builder",
-    years: "2012 - 2017",
+    years: "",
     title: "Genpact, Flipkart",
-    body: "Moved from mobile and digital transformation into high-scale commerce systems used by thousands of operators and millions of customers.",
+    body: "Moved from mobile and digital transformation into high-scale commerce systems.",
   },
   {
-    era: "Apple scale",
-    years: "2017 - 2023",
-    title: "Apple Ads, Media Products",
-    body: "Led web systems across Search Ads, News Ads, Apple Music, Apple TV, Podcasts, and Books.",
+    era: "Apple",
+    years: "",
+    title: "Apple",
+    body: "Staff Software Engineer. Web experiences for Apple Music and the App Store, built with a team.",
   },
   {
-    era: "Post-AI world",
-    years: "2023 - now",
+    era: "AI agents",
+    years: "",
     title: "AI Agent Infrastructure",
-    body: "Architecting evaluation, observability, guardrails, memory, and supervision patterns for production AI agents.",
+    body: `${aiLine} The work is evaluation, observability, guardrails, memory, and supervision.`,
   },
 ];
 
 export const profileHighlights = [
   {
-    years: "2008 - 2012",
-    label: "FOUNDER ROOTS / YEH TECHNOLOGIES",
-    title: "Built 300+ websites and enterprise apps for global clients.",
+    years: "",
+    label: "FOUNDER ROOTS",
+    title: "Built websites and enterprise apps for clients.",
     body: "The early chapter was hands-on founder work: selling, designing, shipping, and learning how real customers judge software.",
     meta: "entrepreneurship",
   },
   {
-    years: "2011 - 2012",
-    label: "FINTECH SCALE / INSTANTPAY",
-    title: "Architected infrastructure processing 100M+ annual transactions.",
-    body: "Led the technology foundation for a multi-service fintech platform where reliability, throughput, and operator trust mattered every day.",
+    years: "",
+    label: "FINTECH / CTO",
+    title: `Was CTO of ${fintechLabel}.`,
+    body: "Set the technology foundation for a multi-service fintech platform where reliability, throughput, and operator trust mattered every day.",
     meta: "CTO experience",
   },
   {
-    years: "2012 - 2017",
+    years: "",
     label: "ENTERPRISE + COMMERCE / GENPACT, FLIPKART",
-    title: "Built mobile, healthcare, and ecommerce systems used by thousands.",
-    body: "Moved from enterprise transformation into Flipkart-scale commerce, including operator workflows and customer-facing post-order experiences.",
+    title: "Built mobile, healthcare, and ecommerce systems.",
+    body: "Moved from enterprise transformation into Flipkart commerce, including operator workflows and customer-facing post-order experiences.",
     meta: "platform builder",
   },
   {
-    years: "2017 - 2023",
-    label: "APPLE SCALE / ADS AND MEDIA PRODUCTS",
-    title: "Led web systems across Apple Ads, Music, TV, Podcasts, Books, and editorial launches.",
-    body: "This chapter proves product judgment at global scale: high-visibility consumer experiences, business tools, and cross-functional platform delivery.",
-    meta: "Staff engineer trajectory",
+    years: "",
+    label: "APPLE",
+    title: "Built web experiences for Apple Music and the App Store, with a team.",
+    body: "Public web experiences for Apple Music, Apple Music Classical, the 100 Best Albums site, and the App Store, built with a team.",
+    meta: "Apple",
   },
   {
-    years: "2023 - now",
-    label: "AI INFRASTRUCTURE / NOW",
-    title: "Focused on agent observability, evaluation, guardrails, and enterprise-ready autonomy.",
-    body: "The current chapter connects everything before it: systems thinking, product taste, scale, and the reliability stack for AI agents.",
-    meta: "post-AI world",
+    years: "",
+    label: "AI AGENTS",
+    title: aiLine,
+    body: "The current chapter connects everything before it: systems thinking, product taste, and the reliability stack for agents.",
+    meta: "agent reliability and evals",
   },
   {
-    years: "2023 - now",
-    label: "MENTORSHIP / HUMAN IMPACT",
-    title: "Mentored 40+ engineers and professionals through the AI shift.",
+    years: "",
+    label: "MENTORSHIP",
+    title: mentorText,
     body: "The public mission is not only technical credibility. It is helping younger technologists see a bigger path for themselves.",
-    meta: "impact",
+    meta: "ADPList",
+    href: adpListProfileUrl,
+    external: true,
   },
 ];
 
@@ -140,50 +146,53 @@ export const systems = [
     tags: ["Memory", "Policy", "Context", "Multi-agent"],
   },
   {
-    title: "Apple-Scale Web Platforms",
+    title: "Large-scale web platforms",
     href: "/projects",
-    label: "Pre-AI credibility",
-    body: "The product-scale foundation behind the AI chapter: media, ads, commerce, platform systems, and operator workflows.",
+    label: "Before agents",
+    body: "The product-scale foundation behind the agent work: consumer media, commerce and platform systems.",
     icon: Sparkles,
     tags: ["React", "TypeScript", "Platform", "Scale"],
   },
 ];
 
 export const writingPosts = [
-  {
-    title: "Why Agent Observability Is the Bottleneck for Enterprise AI",
-    href: "/vision#writing",
-    summary: "The move from demos to deployed agents depends on traces, evals, cost visibility, and supervision.",
-  },
-  {
-    title: "The Evaluation Problem for Long-Horizon Agents",
-    href: "/vision#writing",
-    summary: "Task success, tool precision, hallucination rate, and execution quality need to become first-class metrics.",
-  },
-  {
-    title: "Agents, Humanoids, and Space: The Coming Autonomy Stack",
-    href: "/vision",
-    summary: "A long-term view of the reliability systems that will connect digital, embodied, and mission-grade autonomy.",
-  },
+  ...articles.map((article) => ({
+    title: article.title,
+    date: article.date,
+    summary: `Published ${article.date} on freeCodeCamp.`,
+    href: article.href,
+  })),
+  ...(packtArticleHref
+    ? [
+        {
+          title: "Packt article",
+          date: "Jun 12, 2016",
+          summary: "Published Jun 12, 2016.",
+          href: packtArticleHref,
+        },
+      ]
+    : []),
 ];
 
-export const speakingTopics = [
-  {
-    title: "Production AI Is Nothing Like Demo AI",
-    body: "A field guide for agent reliability, observability, escalation, and executive trust.",
-    audience: "AI agent conferences, engineering leadership summits, startup operator events",
-  },
-  {
-    title: "The New Staff Engineer: Architect, Evaluator, Operator",
-    body: "How senior technologists create leverage when AI writes more of the code.",
-    audience: "Labs, engineering orgs, universities, founder communities",
-  },
-  {
-    title: "From India Founder to Apple Staff Engineer",
-    body: "A practical reinvention story for young technologists building ambitious careers.",
-    audience: "Universities, developer communities, early-career technologists",
-  },
+const speakingBodies = [
+  "Check the end state, not the agent's reply.",
+  "What you need to see when many agents work at once.",
+  "Trust, approvals, undo and handoff when the user supervises instead of clicks.",
+  "Turn one agent failure into a regression suite.",
+  "For community and career venues only.",
 ];
+
+export const speakingTopics = speakingBodies.map((body, index) => ({
+  title: resolvedTalkTitles[index] ?? body,
+  body,
+}));
+
+export const northStar = {
+  heading: "Building toward one product that touches billions of people.",
+  statement: "Soon build a new, novel product that touches billions of people's lives, within my lifetime.",
+  why: "I started with a school website. Everything since has been a bigger version of the same question: what does it take for people to use something and trust it?",
+  how: "Agentic UX, then the reliability and evals that make agents trustworthy, then products people can hand real work to.",
+};
 
 export const publicAppearances = [
   {
@@ -225,7 +234,7 @@ export const designTokens = [
   { name: "Void", value: "#05070D", usage: "Primary background" },
   { name: "Signal Blue", value: "#29B6FF", usage: "AI systems, CTAs, telemetry" },
   { name: "Warm Amber", value: "#F6B84B", usage: "Pre-AI roots and human story" },
-  { name: "Orbit Violet", value: "#9A7CFF", usage: "Bridge between agents, humanoids, and space" },
+  { name: "Orbit Violet", value: "#9A7CFF", usage: "Accent between agent surfaces and trust states" },
   { name: "Mint", value: "#55D991", usage: "Trust, safety, verified states" },
   { name: "Panel", value: "#111826", usage: "Cards and command surfaces" },
 ];
@@ -240,15 +249,20 @@ export const motionStates = [
 ];
 
 export const navItems = [
+  { label: "About", href: "/about" },
+  { label: "Agentic UX", href: "/agentic-ux" },
   { label: "Projects", href: "/projects" },
   { label: "Speaking", href: "/speaking" },
+  { label: "Mentoring", href: "/mentoring" },
+  { label: "Recognition", href: "/recognition" },
   { label: "Vision", href: "/vision" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export const footerLinks = [
-  { label: "LinkedIn", href: "https://linkedin.com/in/rahatkhanna" },
+  { label: "Contact", href: "/contact" },
+  { label: "LinkedIn", href: linkedInProfileUrl },
   { label: "GitHub", href: "https://github.com/mappmechanic" },
-  { label: "Topmate", href: "https://topmate.io/rahat_khanna" },
   { label: "X", href: "https://x.com/mappmechanic" },
 ];
 
@@ -257,8 +271,8 @@ export const publicSafetyNote =
 
 export const visionSignals = [
   { title: "Trustworthy agents", icon: ShieldCheck },
-  { title: "Embodied autonomy", icon: Cpu },
-  { title: "Mission systems", icon: Telescope },
+  { title: "Agentic UX", icon: Sparkles },
+  { title: "Evaluation", icon: LineChart },
   { title: "Human leverage", icon: Users },
   { title: "Frontier ambition", icon: Rocket },
 ];

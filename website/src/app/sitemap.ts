@@ -2,20 +2,24 @@ import type { MetadataRoute } from "next";
 
 const siteUrl = "https://rahatkhanna.me";
 
-const publicRoutes = [
+const launchRoutes = [
   "/",
-  "/projects",
-  "/projects/agent-observability",
+  "/about",
+  "/agentic-ux",
+  "/north-star",
+  "/recognition",
   "/speaking",
-  "/vision",
+  "/mentoring",
+  "/contact",
+  "/projects",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+const launchDate = new Date("2026-12-15T00:00:00.000Z");
 
-  return publicRoutes.map((route) => ({
-    url: `${siteUrl}${route}`,
-    lastModified,
+export default function sitemap(): MetadataRoute.Sitemap {
+  return launchRoutes.map((route) => ({
+    url: `${siteUrl}${route === "/" ? "" : route}`,
+    lastModified: launchDate,
     changeFrequency: route === "/" ? "weekly" : "monthly",
     priority: route === "/" ? 1 : route === "/speaking" ? 0.9 : 0.8,
   }));

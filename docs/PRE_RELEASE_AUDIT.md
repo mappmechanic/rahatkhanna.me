@@ -6,6 +6,8 @@ This audit is the release gate for the AI executive redesign before merging to `
 
 Do not merge this as the public release yet.
 
+The December 2026 safety pass, on branch `relaunch-2026-12`, removes unsourced numbers, job-search signals, the booking link, and uncleared Apple wording. Treat the old scale claims listed below as retired, not as copy to restore.
+
 The direction is strong: the site now has a differentiated mission-control identity, a clear AI agent infrastructure thesis, and a public navigation model that is much cleaner than the earlier design-system-heavy version. It is close, but the release version still needs more proof density, tighter public boundaries, and a few technical cleanup items before it should represent Rahat publicly.
 
 The current version is best understood as `v0.8`: visually compelling and strategically correct, but not yet the `v1` that should be shared with AI founders, labs, conference organizers, and senior executives.
@@ -19,7 +21,7 @@ Resolved after this audit:
 - Retired AI Multiverse API/data files were removed.
 - The unused Firebase contact API was removed.
 - Old coaching-first landing page, video modal, rocket/star hero, and form components were removed.
-- Contact channels are centralized: general contact uses `hello@rahatkhanna.me`; speaking invitations use `yehtechnologies@gmail.com`.
+- Contact is a page, not an email address. Speaking invitations go to that page.
 - The footer now includes public-safety language about personal views and private proprietary details.
 - The hero now includes a compact proof strip.
 - The speaking page now has public-safe speaker bio copy and talk abstracts.
@@ -35,11 +37,10 @@ Still open:
 
 ## Strategic Goals
 
-The site must serve four outcomes:
+The site must serve these outcomes:
 
-- Senior executive role at a high-growth AI startup or premier lab.
 - Invitations to speak at serious AI agent, AI infrastructure, and applied AI conferences.
-- Long-term thought leadership around agents, humanoids, space, and trustworthy autonomy.
+- Long-term thought leadership around agents and trustworthy autonomy.
 - Inspiration for young technologists through a credible reinvention story.
 
 The release site should make this line unmistakable within five seconds:
@@ -48,12 +49,12 @@ The release site should make this line unmistakable within five seconds:
 
 ## What Works Now
 
-- Public navigation is focused: `Projects`, `Speaking`, and `Vision`.
+- Public navigation includes About, Agentic UX, Projects, Speaking, Mentoring, Recognition, and Vision.
 - `Writing` now lives inside Vision, which is correct until there are enough published essays for a standalone writing hub.
 - `Rahat OS` is framed as future direction inside Vision, not as a public product claim.
-- The homepage finally connects founder roots, Apple-scale systems, agent infrastructure, and mentorship.
+- The homepage finally connects founder roots, large-scale web platforms, agent infrastructure, and mentorship.
 - The visual language is no longer generic AI cards. The mission rails, HUD surfaces, telemetry strips, constellation patterns, and signal ribbons are much more distinctive.
-- Speaking CTAs correctly use `yehtechnologies@gmail.com`.
+- Speaking invitations go to `/contact`.
 - The build currently passes typecheck, lint, and production build.
 
 ## Release Blockers
@@ -88,14 +89,14 @@ Implemented:
 
 Status: resolved in this branch.
 
-The old Firebase-backed contact API has been removed. The new site uses explicit `mailto:` CTAs.
+The old Firebase-backed contact API has been removed. The site no longer publishes an email address.
 
 Implemented:
 
 - Remove the API if the contact form is gone.
 - Or fully revalidate environment variables, abuse controls, spam protection, and error behavior.
 
-Recommended for this release: remove it and keep mailto-based contact.
+Recommended for this release: keep contact on LinkedIn. Do not publish an email address.
 
 ### 4. SEO Needs A Real Release Pass
 
@@ -125,9 +126,9 @@ Claims that need careful framing:
 
 - `Staff`
 - `AI infrastructure engineer at Apple`
-- `300+ products built`
-- `100M+ annual transactions`
-- `40+ technologists mentored`
+- an unsourced product-count claim
+- an unsourced transaction-volume claim
+- an unsourced mentorship-count claim
 - Apple public product work
 
 Implemented:
@@ -151,8 +152,8 @@ Implemented:
 - Add one compact proof strip in or immediately after the hero:
   - Staff Software Engineer
   - Agent infrastructure, evals, observability
-  - Apple-scale web platforms
-  - Founder/CTO: 300+ builds, 100M+ transaction infrastructure
+  - large-scale web platforms
+  - Founder and CTO of a fintech payments startup
 - Keep the hero line focused on the reliability stack.
 
 ### 7. Browser QA Still Needs Screenshots
@@ -179,9 +180,7 @@ Add or refine:
 - A sharper proof strip near the hero.
 - A clearer "current chapter" module: what Rahat is building now in agent infrastructure.
 - A more human sentence in the career arc that makes the journey memorable.
-- Contact CTA split:
-  - General: `hello@rahatkhanna.me`
-  - Speaking: `yehtechnologies@gmail.com`
+- Contact goes to `/contact`. There is no public email address.
 
 ### Projects
 
@@ -198,7 +197,7 @@ Add:
   - Outcome
   - What this proves
 - Two smaller public case snapshots:
-  - Apple-scale web platforms.
+  - large-scale web platforms.
   - Founder/fintech infrastructure.
 
 Do not expose confidential implementation details. The goal is to prove judgment, not disclose internals.
@@ -226,7 +225,7 @@ Before release, publish at least one real essay-length artifact directly on the 
 
 - "Why Agent Observability Is the Bottleneck for Enterprise AI"
 - "Production AI Is Nothing Like Demo AI"
-- "Agents, Humanoids, and Space: The Coming Autonomy Stack"
+- A field note on agentic UX, once Rahat writes it in his own words.
 
 The writing must be concrete: examples, operating models, evaluation metrics, and leadership implications.
 
@@ -236,7 +235,7 @@ The site has mentorship signals, but the life arc can be more emotionally legibl
 
 Add one compact section:
 
-> From India founder to Apple Staff Engineer to AI agent infrastructure.
+> From India founder to Staff Software Engineer to agentic UX.
 
 This should not become motivational fluff. It should explain the pattern: curiosity, reinvention, systems thinking, and mentoring others through the AI shift.
 
@@ -249,20 +248,13 @@ Useful positioning:
 - Production AI is not demo AI.
 - Agent observability is the cockpit for enterprise autonomy.
 - Evaluation is the executive language for AI agent risk.
-- The same reliability stack will matter for humanoids and mission-grade autonomy.
+- The public thesis is agents a person can inspect, verify, and direct.
 
 This maps well to agentic systems, applied AI, AI infrastructure, and B2B agent events.
 
 ## Mentor Critique
 
 The design now creates attention. The next release must convert attention into trust.
-
-For senior AI leadership roles, the site needs to answer:
-
-- What scale has Rahat operated at?
-- What hard technical judgment does he bring?
-- What business risk can he reduce?
-- Why should a founder or lab leader trust him near the autonomy stack?
 
 For speaking invitations, the site needs to answer:
 

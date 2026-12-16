@@ -1,19 +1,23 @@
-import type { Metadata } from "next";
 import { Activity, CheckCircle2, GitBranch, Gauge, LockKeyhole, ShieldAlert, Telescope } from "lucide-react";
 
 import { CommandCTA, MissionPageHero, MissionRail, SignalMatrix } from "@/components/brand/mission-page";
 import { SectionShell, SignalBadge, SurfaceCard } from "@/components/brand/primitives";
 import { SignalRibbon } from "@/components/brand/unique-elements";
+import { showCaseStudyMetrics, showVisionDashboardWording } from "@/content/pending";
+import { descriptions, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Agent Observability & Evaluation",
-  description: "An AI agent infrastructure case study covering observability, evaluation, supervision, and guardrails.",
-};
+  description: descriptions.agentObservability,
+  path: "/projects/agent-observability",
+});
 
 const decisionLog = [
   {
-    title: "Trace first, dashboard second",
-    body: "Agent behavior cannot be judged from aggregate metrics alone. The system needs replayable execution traces before leadership can trust summary dashboards.",
+    title: showVisionDashboardWording ? "Trace first, dashboard second" : "Trace first",
+    body: showVisionDashboardWording
+      ? "Agent behavior cannot be judged from aggregate metrics alone. The system needs replayable execution traces before leadership can trust summary dashboards."
+      : "Agent behavior cannot be judged from a summary alone. The system needs replayable execution traces before anyone can trust the outcome.",
   },
   {
     title: "Blend deterministic and probabilistic evaluation",
@@ -30,7 +34,7 @@ const stackLayers = [
   "Tool-call logs",
   "Execution trace graph",
   "Evaluation pipeline",
-  "Reliability metrics",
+  showVisionDashboardWording ? "Reliability metrics" : "Reliability signals",
   "Human review queue",
   "Policy and guardrail controls",
   "Cost and latency monitoring",
@@ -81,13 +85,17 @@ export default function AgentObservabilityPage() {
         eyebrow="Case study / AI agent infrastructure"
         title="Agent observability is the cockpit for enterprise autonomy."
         intro="A practical breakdown of how to make production agents measurable, inspectable, governable, and ready for human oversight."
-        metrics={caseMetrics}
+        metrics={showCaseStudyMetrics ? caseMetrics : undefined}
         primaryCta={{ label: "Explore speaking topics", href: "/speaking" }}
         secondaryCta={{ label: "Back to projects", href: "/projects" }}
       >
         <SurfaceCard>
           <SignalBadge>Core problem</SignalBadge>
-          <h2 className="mt-5 text-3xl font-semibold text-white">Agents fail in ways traditional software dashboards cannot explain.</h2>
+          <h2 className="mt-5 text-3xl font-semibold text-white">
+            {showVisionDashboardWording
+              ? "Agents fail in ways traditional software dashboards cannot explain."
+              : "Agents fail in ways a summary of the run cannot explain."}
+          </h2>
           <p className="mt-5 text-base leading-8 text-slate-300">
             Long-horizon agents need inspection across plans, tool calls, intermediate reasoning artifacts, constraints, escalations, cost, latency, and final task quality. The challenge is turning messy autonomous behavior into reliable operational signals.
           </p>
@@ -97,7 +105,11 @@ export default function AgentObservabilityPage() {
       <SectionShell
         eyebrow="Outcome pattern"
         title="The operating goal is simple: make agent behavior inspectable."
-        intro="Executives and builders need more than aggregate dashboards. They need to see what happened, why it happened, whether the result was good, and when a human should intervene."
+        intro={
+          showVisionDashboardWording
+            ? "Executives and builders need more than aggregate dashboards. They need to see what happened, why it happened, whether the result was good, and when a human should intervene."
+            : "Executives and builders need to see what happened, why it happened, whether the result was good, and when a human should intervene."
+        }
       >
         <SignalMatrix items={outcomeSignals} />
         <SignalRibbon items={["Trace replay", "LLM-as-Judge", "Tool precision", "Human escalation", "Cost visibility"]} />
@@ -114,7 +126,9 @@ export default function AgentObservabilityPage() {
                 ? "Capture raw behavior before summarizing it. Agent systems need durable evidence for what happened."
                 : index < 5
                   ? "Transform events into interpretable traces, evaluation scores, and reliability signals."
-                  : "Close the loop with review queues, policy control, and operating metrics leaders can trust.",
+                  : showVisionDashboardWording
+                    ? "Close the loop with review queues, policy control, and operating metrics leaders can trust."
+                    : "Close the loop with review queues, policy control, and an operating record leaders can trust.",
           }))}
         />
       </SectionShell>
@@ -130,20 +144,22 @@ export default function AgentObservabilityPage() {
         />
       </SectionShell>
 
-      <SectionShell title="Operating Principles" intro="The same reliability questions show up in enterprise agents, humanoid operations, and mission-grade autonomy." className="bg-black/20">
+      <SectionShell title="Operating Principles" intro="The same reliability questions show up whenever an agent acts on someone's behalf." className="bg-black/20">
         <div className="grid gap-5 md:grid-cols-2">
           <SurfaceCard>
             <ShieldAlert className="mb-5 h-7 w-7 text-space-ember" />
             <h2 className="text-xl font-semibold text-white">Keep sensitive systems protected</h2>
             <p className="mt-4 text-sm leading-7 text-slate-300">
-              Public writing can explain patterns, architecture categories, metrics philosophy, and operating lessons without exposing employer-specific details.
+              {showVisionDashboardWording
+                ? "Public writing can explain patterns, architecture categories, metrics philosophy, and operating lessons without exposing employer-specific details."
+                : "Public writing can explain patterns, architecture categories, and operating lessons without exposing employer-specific details."}
             </p>
           </SurfaceCard>
           <SurfaceCard>
             <Telescope className="mb-5 h-7 w-7 text-space-signal" />
             <h2 className="text-xl font-semibold text-white">Long-term relevance</h2>
             <p className="mt-4 text-sm leading-7 text-slate-300">
-              The same reliability questions will appear in agent fleets, humanoid operations, and space autonomy: what happened, why it happened, whether it was safe, and who should intervene.
+              The same reliability questions apply whenever an agent acts: what happened, why it happened, whether it was safe, and who should intervene.
             </p>
           </SurfaceCard>
         </div>

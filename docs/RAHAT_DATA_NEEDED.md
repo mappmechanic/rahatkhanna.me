@@ -4,7 +4,7 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 
 ## Speaker Profile
 
-- Preferred speaker headshot.
+- The approved speaker headshot is `website/public/headshot.jpg`, set as `headshotSrc.confirmed`. Do not point the portrait at `/apple-touch-icon.png`. The RK monogram at `/headshot-placeholder.png` stays unused as the fallback.
 - Confirm whether the Hybrid Mobile App Talk should use the same URL as the AngularJS Talk or a separate YouTube link.
 - Preferred talk formats: keynote, panel, workshop, fireside chat, university talk.
 - Target events or communities Rahat wants to prioritize.
@@ -14,7 +14,7 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 
 - Public-safe outcomes for Agent Observability & Evaluation.
 - Which details can be said about Apple/internal AI work without exposing confidential information.
-- Public links or screenshots that can be shown for Apple Music, Podcasts Connect, 100 Best Albums, Flipkart, YEH Technologies, or instantPay.
+- Public links or screenshots that can be shown for Apple Music, Apple Music Classical, the 100 Best Albums site, apps.apple.com, or Flipkart. The uncleared podcasts product stays off. Do not name the fintech payments startup or the early web business.
 - Exact metrics Rahat is comfortable publishing beyond the resume claims.
 - Any case-study boundaries: what must never be said.
 
@@ -27,9 +27,8 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 
 ## Journey Page
 
-- Actual personal life-story YouTube URL.
-- Whether the video should be embedded publicly.
-- Which parts of the life story are public, private, or off-limits.
+- The life-story URL already on the previous site is embedded on `/about`: `https://www.youtube.com/watch?v=2RwvQwjTNhs`. Do not add `/journey` from that embed.
+- Which parts of the life story are public, private, or off-limits. The caption already says some details have changed since it was recorded.
 
 ## Brand Assets
 
@@ -40,7 +39,10 @@ Do not invent these details. Ask Rahat and wait for explicit answers or files be
 
 ## Contact And Conversion
 
-- Confirm general contact email: `hello@rahatkhanna.me`.
-- Confirm speaking email: `yehtechnologies@gmail.com`.
-- Confirm whether Topmate should stay visible in the footer.
-- Confirm whether a newsletter or waitlist should exist now or wait until writing cadence is real.
+- Do not publish an email address. Messages go through LinkedIn. VideoLetter stays preview-only until Rahat picks a provider.
+- The external booking link stays hidden. Do not add a paid course link.
+- Newsletter stays off. Contact is LinkedIn, plus the VideoLetter signup. No public email address.
+- freeCodeCamp articles are wired to the public pages dated Feb 11, 2018 and Mar 2, 2018. The Packt article (Jun 12, 2016) has no URL, so it is not linked. Change either in `website/src/content/pending.ts`.
+- Apple dates stay off the site until Rahat picks one start year. 2017 and May 2020 still conflict.
+- The Apple Music 100 Best Albums line stays, without a link. Set `bestAlbumsUrl.confirmed` when the public URL is accepted.
+- The ADPList profile URL is the found mentor page. It is linked, and still easy to replace in `pending.ts`. The visible line stays the soft mentoring sentence.

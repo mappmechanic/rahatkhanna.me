@@ -62,6 +62,7 @@ export function MissionPageHero({
   secondaryCta?: Cta;
   children?: ReactNode;
 }) {
+  const hasAside = Boolean(children) || Boolean(metrics?.length);
   const primaryAction = primaryCta ? (
     <span className="inline-flex items-center justify-center gap-2 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300">
       {primaryCta.label} <ArrowRight className="h-4 w-4" />
@@ -71,7 +72,7 @@ export function MissionPageHero({
   return (
     <section className="relative overflow-hidden px-6 pb-16 pt-32 md:px-10 md:pb-20 md:pt-36">
       <div className="absolute inset-0 space-grid opacity-35" />
-      <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[1.08fr_.92fr] lg:items-end">
+      <div className={cn("mx-auto grid max-w-7xl gap-8 lg:items-end", hasAside && "lg:grid-cols-[1.08fr_.92fr]")}>
         <div className="relative z-10">
           <Eyebrow>{eyebrow}</Eyebrow>
           <h1 className="max-w-5xl text-4xl font-semibold leading-tight text-white md:text-6xl">
@@ -81,15 +82,9 @@ export function MissionPageHero({
           {primaryCta || secondaryCta ? (
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               {primaryCta ? (
-                primaryCta.href.startsWith("mailto:") ? (
-                  <a href={primaryCta.href} className="inline-flex">
-                    {primaryAction}
-                  </a>
-                ) : (
-                  <Link href={primaryCta.href} className="inline-flex">
-                    {primaryAction}
-                  </Link>
-                )
+                <Link href={primaryCta.href} className="inline-flex">
+                  {primaryAction}
+                </Link>
               ) : null}
               {secondaryCta ? (
                 <Link
@@ -103,9 +98,11 @@ export function MissionPageHero({
           ) : null}
         </div>
 
-        <div className="relative z-10">
-          {children ?? (metrics ? <TelemetryStrip metrics={metrics} /> : null)}
-        </div>
+        {hasAside ? (
+          <div className="relative z-10">
+            {children ?? (metrics ? <TelemetryStrip metrics={metrics} /> : null)}
+          </div>
+        ) : null}
       </div>
       {metrics && children ? (
         <div className="relative z-10 mx-auto mt-8 max-w-7xl">
@@ -180,14 +177,15 @@ export function MissionRail({ items, stagger = true }: { items: RailItem[]; stag
 export function SignalMatrix({ items }: { items: MatrixItem[] }) {
   return (
     <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-      {items.map((item, index) => {
+      {items.map((item) => {
         const Icon = item.icon;
         return (
           <div key={item.label} className="mission-node border border-space-line/25 bg-black/20 p-5">
-            <div className="mb-5 flex items-center justify-between gap-4">
-              {Icon ? <Icon className={cn("h-6 w-6", toneText[item.tone ?? "signal"])} /> : null}
-              <span className="font-mission ml-auto text-xs text-slate-500">SIG-{String(index + 1).padStart(2, "0")}</span>
-            </div>
+            {Icon ? (
+              <div className="mb-5 flex items-center justify-between gap-4">
+                <Icon className={cn("h-6 w-6", toneText[item.tone ?? "signal"])} />
+              </div>
+            ) : null}
             <p className="font-mission text-xs text-space-signal">{item.label}</p>
             <h3 className="mt-3 text-2xl font-semibold text-white">{item.value}</h3>
             {item.detail ? <p className="mt-4 text-sm leading-7 text-slate-300">{item.detail}</p> : null}
@@ -213,7 +211,6 @@ export function CommandCTA({
   action: string;
   children?: ReactNode;
 }) {
-  const isMail = href.startsWith("mailto:");
   const actionNode = (
     <span className="inline-flex items-center justify-center gap-2 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300">
       {action} <ArrowRight className="h-4 w-4" />
@@ -232,15 +229,9 @@ export function CommandCTA({
               <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-300">{body}</p>
               {children ? <div className="mt-6">{children}</div> : null}
             </div>
-            {isMail ? (
-              <a href={href} className="inline-flex">
-                {actionNode}
-              </a>
-            ) : (
-              <Link href={href} className="inline-flex">
-                {actionNode}
-              </Link>
-            )}
+            <Link href={href} className="inline-flex">
+              {actionNode}
+            </Link>
           </div>
         </div>
       </div>

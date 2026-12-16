@@ -7,11 +7,9 @@ import {
   Activity,
   BrainCircuit,
   CheckCircle2,
-  Cpu,
   Eye,
   Gauge,
   LockKeyhole,
-  Orbit,
   Radar,
   ShieldCheck,
   Zap,
@@ -32,50 +30,50 @@ type MissionMode = {
 const missionModes: MissionMode[] = [
   {
     id: "agents",
-    label: "AGENT FLEET",
-    title: "Reliable agent swarm",
+    label: "AGENTS",
+    title: "Inspectable agent work",
     summary: "Long-horizon agents with trace replay, tool policy, evaluation loops, and escalation channels.",
     icon: BrainCircuit,
     accent: "text-space-signal",
     telemetry: [
-      { label: "trace fidelity", value: "97%" },
-      { label: "tool precision", value: "high" },
-      { label: "eval cadence", value: "live" },
+      { label: "traces", value: "replayable" },
+      { label: "tool precision", value: "checked" },
+      { label: "eval cadence", value: "defined" },
     ],
   },
   {
-    id: "humanoids",
-    label: "HUMANOID OPS",
-    title: "Embodied reliability layer",
-    summary: "Fleet diagnostics, intent checks, world-state memory, and human override as first-class controls.",
-    icon: Cpu,
+    id: "supervision",
+    label: "SUPERVISION",
+    title: "Human oversight",
+    summary: "Escalation, review, and override as first-class controls. No live scores.",
+    icon: ShieldCheck,
     accent: "text-space-mint",
     telemetry: [
-      { label: "override path", value: "ready" },
-      { label: "memory sync", value: "warm" },
-      { label: "policy lock", value: "on" },
+      { label: "override path", value: "present" },
+      { label: "review", value: "in the loop" },
+      { label: "policy", value: "explicit" },
     ],
   },
   {
-    id: "space",
-    label: "ORBITAL SYSTEMS",
-    title: "Mission-grade autonomy",
-    summary: "Delayed feedback, resilient plans, audit logs, and control surfaces for high-consequence systems.",
-    icon: Orbit,
+    id: "evals",
+    label: "EVALS",
+    title: "Evaluation loop",
+    summary: "Task quality, tool use, and failure review. Illustrative interface concept, not real data.",
+    icon: Gauge,
     accent: "text-space-ember",
     telemetry: [
-      { label: "signal delay", value: "sim" },
-      { label: "fallback plan", value: "armed" },
-      { label: "audit trail", value: "sealed" },
+      { label: "task quality", value: "reviewed" },
+      { label: "failures", value: "kept" },
+      { label: "audit trail", value: "kept" },
     ],
   },
 ];
 
-const diagnosticBars = [
-  { label: "observability", value: 92 },
-  { label: "evaluation", value: 86 },
-  { label: "guardrails", value: 88 },
-  { label: "human oversight", value: 81 },
+const diagnosticNotes = [
+  { label: "observability", value: "required" },
+  { label: "evaluation", value: "required" },
+  { label: "guardrails", value: "required" },
+  { label: "human oversight", value: "required" },
 ];
 
 const guardrailCells = [
@@ -128,6 +126,7 @@ export function MissionControlHud() {
           <div>
             <p className="font-mission text-xs text-space-signal">RK-MISSION-CONTROL / HUD KIT</p>
             <h3 className="mt-2 text-3xl font-semibold text-white">Autonomy Operations Interface</h3>
+            <p className="mt-2 text-xs text-slate-400">Illustrative interface concept, not real data.</p>
           </div>
           <div className="font-mission flex flex-wrap gap-2 text-xs">
             <span className="hud-cell border border-space-mint/35 bg-space-mint/10 px-3 py-2 text-space-mint">STATUS / GREEN</span>
@@ -229,22 +228,11 @@ export function MissionControlHud() {
                 <p className="font-mission text-xs text-space-ember">DIAGNOSTICS</p>
                 <Zap className="h-5 w-5 text-space-ember" />
               </div>
-              <div className="space-y-4">
-                {diagnosticBars.map((bar) => (
-                  <div key={bar.label}>
-                    <div className="mb-2 flex justify-between">
-                      <span className="font-mission text-xs text-slate-400">{bar.label}</span>
-                      <span className="font-mission text-xs text-slate-200">{bar.value}%</span>
-                    </div>
-                    <div className="h-2 bg-slate-900">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${bar.value}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8, ease: "easeOut" }}
-                        className="h-full bg-space-signal"
-                      />
-                    </div>
+              <div className="space-y-3">
+                {diagnosticNotes.map((note) => (
+                  <div key={note.label} className="flex items-center justify-between border-b border-space-line/10 pb-2">
+                    <span className="font-mission text-xs text-slate-400">{note.label}</span>
+                    <span className="font-mission text-xs text-slate-200">{note.value}</span>
                   </div>
                 ))}
               </div>

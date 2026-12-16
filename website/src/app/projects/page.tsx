@@ -1,44 +1,48 @@
-import type { Metadata } from "next";
-import { BrainCircuit, Cpu, ExternalLink, LineChart, Orbit, ShieldCheck } from "lucide-react";
+import { BrainCircuit, ExternalLink, LineChart, ShieldCheck } from "lucide-react";
 
 import { CommandCTA, SignalMatrix } from "@/components/brand/mission-page";
 import { SectionShell, SignalBadge, SurfaceCard } from "@/components/brand/primitives";
 import { SignalRibbon } from "@/components/brand/unique-elements";
+import { albumsHref, showFlipkartUnsourcedClaims, showVisionDashboardWording } from "@/content/pending";
+import { descriptions, pageMeta } from "@/lib/seo";
 import { profileHighlights, sitePrinciples, systems } from "@/lib/site-data";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Projects",
-  description: "Selected case studies and shipped systems from Rahat Khanna across AI agents, Apple-scale platforms, ecommerce, and fintech.",
-};
+  description: descriptions.projects,
+  path: "/projects",
+});
 
 const shippedProducts = [
   {
-    title: "Apple Music on the Web",
+    title: "music.apple.com and classical.music.apple.com",
     href: "https://music.apple.com",
     label: "PLATFORM / MEDIA",
-    body: "Global consumer media experience and platform work across Apple Music.",
-    context: "Apple Media Products",
-  },
-  {
-    title: "Apple Podcasts Connect",
-    href: "https://podcastsconnect.apple.com",
-    label: "CREATOR / BUSINESS",
-    body: "Creator and business tooling for podcasters managing shows and pricing.",
-    context: "Creator tooling",
+    body: "Web experience for Apple Music and Apple Music Classical. Built with a team.",
+    context: "Apple Music",
   },
   {
     title: "100 Best Albums",
-    href: "https://100best.music.apple.com",
+    href: albumsHref,
     label: "EDITORIAL / LAUNCH",
-    body: "High-visibility Apple Music web experience supporting a flagship editorial moment.",
+    body: "My contribution to the public launch of the Apple Music 100 Best Albums site, with a team.",
     context: "Public launch",
   },
   {
-    title: "Flipkart Post-Order Systems",
+    title: "apps.apple.com",
+    href: "https://apps.apple.com",
+    label: "PLATFORM / COMMERCE",
+    body: "App Store on the web: App Store traffic, Top Charts and refactors, with a team.",
+    context: "App Store",
+  },
+  {
+    title: showFlipkartUnsourcedClaims ? "Flipkart Post-Order Systems" : "Flipkart",
     href: "https://flipkart.com",
     label: "COMMERCE / OPS",
-    body: "Customer and operator-facing commerce systems at India’s largest ecommerce platform.",
-    context: "Flipkart scale",
+    body: showFlipkartUnsourcedClaims
+      ? "Customer and operator-facing commerce systems at India’s largest ecommerce platform."
+      : "Customer and operator-facing commerce systems.",
+    context: "Flipkart",
   },
 ];
 
@@ -58,17 +62,17 @@ const portfolioSignals = [
     tone: "mint" as const,
   },
   {
-    label: "Embodied future",
-    value: "Humanoid ops",
-    detail: "The same reliability stack becomes more urgent when autonomy touches the physical world.",
-    icon: Cpu,
+    label: "Agentic UX",
+    value: "Supervision",
+    detail: "Interfaces for directing agents and seeing what they did.",
+    icon: BrainCircuit,
     tone: "ember" as const,
   },
   {
-    label: "Mission horizon",
-    value: "Space systems",
-    detail: "Delayed feedback and mission assurance sharpen the philosophy behind trustworthy agents.",
-    icon: Orbit,
+    label: "Evals",
+    value: "Inspectable quality",
+    detail: "Task success, tool use, and review before anyone is asked to trust an agent.",
+    icon: LineChart,
     tone: "signal" as const,
   },
 ];
@@ -79,12 +83,13 @@ export default function ProjectsPage() {
       <SectionShell
         eyebrow="Shipped product scale"
         title="Public products and platforms that prove product judgment at scale."
-        intro="These are selected public contexts from the pre-AI chapter: media, creator tooling, editorial launches, and commerce operations. The implementation details stay private; the product surfaces show the arena."
+        intro="These are selected public contexts: Apple Music and the App Store, built with a team, plus commerce operations. The implementation details stay private."
+        titleAs="h1"
         className="pt-32 md:pt-36"
       >
         <div className="grid gap-5 md:grid-cols-2">
-          {shippedProducts.map((product, index) => (
-            <a key={product.title} href={product.href} target="_blank" rel="noopener noreferrer" className="group block">
+          {shippedProducts.map((product, index) => {
+            const card = (
               <SurfaceCard className="relative h-full overflow-hidden p-0 transition duration-300 hover:-translate-y-1 hover:border-space-signal/45 hover:shadow-signal">
                 <div className="absolute inset-0 space-grid opacity-25" />
                 <div className="relative z-10 flex h-full flex-col justify-between gap-8 p-6 md:min-h-[300px]">
@@ -99,13 +104,29 @@ export default function ProjectsPage() {
                     <h2 className="max-w-xl text-3xl font-semibold text-white">{product.title}</h2>
                     <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-300">{product.body}</p>
                   </div>
-                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-space-signal">
-                    Open public product <ExternalLink className="h-4 w-4 transition group-hover:translate-x-1" />
-                  </span>
+                  {product.href ? (
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-space-signal">
+                      Open public product <ExternalLink className="h-4 w-4 transition group-hover:translate-x-1" />
+                    </span>
+                  ) : null}
                 </div>
               </SurfaceCard>
-            </a>
-          ))}
+            );
+
+            if (!product.href) {
+              return (
+                <div key={product.title} className="block">
+                  {card}
+                </div>
+              );
+            }
+
+            return (
+              <a key={product.title} href={product.href} target="_blank" rel="noopener noreferrer" className="group block">
+                {card}
+              </a>
+            );
+          })}
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-3 text-sm text-slate-300">
           <SignalBadge>Selected public context</SignalBadge>
@@ -115,16 +136,22 @@ export default function ProjectsPage() {
 
       <SectionShell
         eyebrow="Portfolio signal map"
-        title="Four operating domains, one reliability thesis."
-        intro="Each domain shows a different proof point: building autonomous systems, shipping at scale, thinking about embodied risk, and studying mission-grade reliability."
+        title="Reliability, interfaces, and the platforms behind them."
+        intro="Each domain shows a different proof point: agent reliability, shipping at scale, and the interfaces people use to supervise that work."
       >
         <SignalMatrix items={portfolioSignals} />
-        <SignalRibbon items={sitePrinciples} />
+        <SignalRibbon
+          items={
+            showVisionDashboardWording
+              ? sitePrinciples
+              : sitePrinciples.filter((line) => !/dashboard|metrics/i.test(line))
+          }
+        />
       </SectionShell>
 
       <SectionShell
         title="Dated Profile Highlights"
-        intro="The proof points make more sense as a career timeline: founder execution, fintech scale, enterprise and commerce systems, Apple-scale platforms, and the current AI infrastructure chapter."
+        intro="The proof points make more sense as a career timeline: founder execution, a fintech payments startup, enterprise and commerce systems, large-scale web platforms, and the current agent infrastructure chapter."
         className="bg-black/20"
       >
         <div className="relative">
@@ -134,14 +161,14 @@ export default function ProjectsPage() {
               <div key={highlight.title} className="relative grid gap-4 md:grid-cols-[9rem_1fr] md:pl-12">
                 <div className="hidden md:block">
                   <div className="absolute left-[0.68rem] top-7 h-3 w-3 rounded-full border border-space-signal bg-space-void shadow-signal" />
-                  <p className="font-mission pt-5 text-sm text-space-signal">{highlight.years}</p>
+                  {highlight.years ? <p className="font-mission pt-5 text-sm text-space-signal">{highlight.years}</p> : null}
                 </div>
                 <SurfaceCard className="mission-node border-space-line/25 bg-black/20">
                   <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                     <div className="max-w-2xl">
                       <div className="flex flex-wrap items-center gap-3">
                         <p className="font-mission text-xs text-space-signal">{highlight.label}</p>
-                        <SignalBadge className="md:hidden">{highlight.years}</SignalBadge>
+                        {highlight.years ? <SignalBadge className="md:hidden">{highlight.years}</SignalBadge> : null}
                       </div>
                       <h3 className="mt-3 text-2xl font-semibold text-white">{highlight.title}</h3>
                       <p className="mt-2 text-sm text-space-ember">{highlight.meta}</p>

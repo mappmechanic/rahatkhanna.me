@@ -6,17 +6,17 @@ The site should speak to senior AI decision-makers while still leaving a path fo
 
 Primary line:
 
-> I build the infrastructure that makes AI agents reliable, observable, and enterprise-ready.
+> Agent reliability, evals, and the UX of trust.
 
 Support this with:
 
+- Agentic UX.
 - Agent reliability.
-- Evaluation systems.
-- Observability.
-- Guardrails.
-- Enterprise workflows.
-- Mission-grade autonomy.
-- Long-term vision across agents, humanoids, and space.
+- Evaluation.
+- Supervision and human oversight.
+- Large-scale web platform experience, stated without unsourced numbers.
+
+Do not publish job-search goals. Public pages stay on agentic UX, agent reliability, and evals. `/north-star` states the product aim.
 
 ## Route Intent
 
@@ -57,8 +57,37 @@ Support this with:
 
 `/vision`
 
-- Long-term thesis: AI agents, humanoids, space, and human potential.
+- Long-term thesis: agentic UX, evals, and supervision.
 - Should be concrete, not vague futurism.
+- Links to `/north-star` for the product aim.
+
+`/about`
+
+- First-person story, the existing 2024 life-story video (`2RwvQwjTNhs`, embedded with a caption that some details have changed since it was recorded), timeline, teaching, beliefs, and the North Star.
+- Unknown years and scenes use the defaults in `website/src/content/pending.ts`. Nothing on the page waits in brackets.
+
+`/agentic-ux`
+
+- Short teaser: the definition is labeled "Draft definition", plus four one-line pillars. The bridge story stays hidden until Rahat writes it.
+
+`/mentoring`
+
+- Free mentoring only. The booking link is the ADPList profile in `website/src/content/pending.ts`.
+- LinkedIn stays as the other way to reach Rahat. No public email.
+
+`/recognition`
+
+- Delivered items only: the book, the freeCodeCamp articles, past talks, and ADPList mentoring, plus a selected-work block for the cleared public examples.
+- No upcoming items, no award names, and no counts. The 100 Best Albums line stays, without a link, until a URL is set in `pending.ts`.
+
+`/north-star`
+
+- The product aim, in Rahat's words. Same copy as the About block. Not a nav item.
+
+`/contact`
+
+- LinkedIn is the only way to reach Rahat on this page. The line is "The best way to reach me is LinkedIn. I read every message." No public email address.
+- VideoLetter stays hidden on the page and in the footer while `showVideoLetter` is false.
 
 `/os`
 
@@ -95,6 +124,8 @@ Avoid:
 
 ## Thought Leadership Pillars
 
+Public pages stay on agentic UX, agent reliability, and evals. `/north-star` is the product aim.
+
 AI agents:
 
 - Reliability.
@@ -104,21 +135,12 @@ AI agents:
 - Human escalation.
 - Enterprise adoption.
 
-Humanoids:
+Agentic UX:
 
-- Embodied autonomy.
-- Tool policy.
-- World-state memory.
-- Safety and supervision.
-- Fleet learning.
-
-Space:
-
-- Delayed feedback.
-- Mission assurance.
-- Resilience.
-- Autonomy under constraints.
-- Auditability.
+- Show the work.
+- Ask at the right moment.
+- Verify the end state, not the reply.
+- Reliability is a UX property.
 
 Human potential:
 

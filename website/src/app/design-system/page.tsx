@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowRight, CheckCircle2, MousePointer2, PlayCircle } from "lucide-react";
 
@@ -8,22 +7,15 @@ import { MotionSystemShowcase } from "@/components/brand/motion-system";
 import { PersonalOSComponentMap, PersonalOSConsole } from "@/components/brand/personal-os";
 import { SpaceMotionScene } from "@/components/brand/space-motion-scene";
 import { AutonomyConstellation, DesignElementPrinciples, SignalRibbon, TrajectoryBands } from "@/components/brand/unique-elements";
+import { descriptions, pageMeta } from "@/lib/seo";
 import { designTokens, motionStates, thesisCards } from "@/lib/site-data";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Design System",
-  description: "Interactive design system for Rahat Khanna's AI executive portfolio redesign.",
-  robots: {
-    index: false,
-    follow: false,
-    nocache: true,
-    googleBot: {
-      index: false,
-      follow: false,
-      noimageindex: true,
-    },
-  },
-};
+  description: descriptions.designSystem,
+  path: "/design-system",
+  noindex: true,
+});
 
 export default function DesignSystemPage() {
   return (
@@ -120,7 +112,7 @@ export default function DesignSystemPage() {
         <SignalRibbon items={["LLM-as-Judge", "Agent tracing", "Human escalation", "Tool policy", "Mission autonomy"]} />
       </SectionShell>
 
-      <SectionShell title="Mission Control HUD Kit" intro="A more cinematic, interactive system for the future site: exosuit diagnostics, command-center telemetry, agent fleet controls, and reliability matrices. Original, but with the premium armored-HUD energy you were asking for.">
+      <SectionShell title="Mission Control HUD Kit" intro="A cinematic review surface for the design system. Illustrative interface concept, not real data. This route stays noindex.">
         <MissionControlHud />
         <div className="mt-8">
           <FutureComponentMap />

@@ -8,13 +8,12 @@ The site is becoming Rahat OS: a public executive presence today, and eventually
 
 The public website should make one idea unmistakable:
 
-> Rahat builds the infrastructure that makes AI agents reliable, observable, and enterprise-ready.
+> Agent reliability, evals, and the UX of trust.
 
-The long-term brand combines AI agents, humanoids, space, mission-grade systems, human ambition, and practical engineering leadership. The feeling should be premium and strategic, not cosplay sci-fi.
+The public label is Agentic UX Builder: Staff Software Engineer at Apple, founder and CTO before that. `/north-star` states the product aim in Rahat's words. The feeling should be premium and strategic, not cosplay sci-fi.
 
 ## Primary Outcomes
 
-- Help Rahat land a senior executive role at a high-growth AI startup or premier lab.
 - Make Rahat credible for leading AI agent conference invitations.
 - Publish a long-term vision that can become industry thought leadership.
 - Inspire young technologists through a story of ambition, resilience, and useful building.
@@ -36,14 +35,32 @@ The long-term brand combines AI agents, humanoids, space, mission-grade systems,
 - Cards and grids should not dominate. Use telemetry surfaces, orbital clusters, trajectory bands, diagnostic panes, flip states, loaders, scanlines, and mission nodes.
 - The website should later support public/private modes and AI agents dashboards.
 - The YouTube tutorial shared in planning is only a production technique reference. Do not embed that tutorial on the site.
-- A separate personal life-story YouTube video may be added later. Do not create `/journey` until the actual URL is provided.
+- The life-story video already used on the previous site is embedded on `/about`: YouTube `2RwvQwjTNhs` (`https://www.youtube.com/watch?v=2RwvQwjTNhs`), privacy-enhanced and lazy-loaded. The caption says some details have changed since it was recorded. Do not create `/journey`.
 - AI Multiverse is retired from the external navigation. The legacy `/ai-multiverse` route redirects to `/vision#rahat-os`.
 - Public pages should use the mission-page system: page heroes, telemetry strips, signal matrices, mission rails, command CTAs, HUD previews, and Personal OS surfaces.
 - Do not put design-system showcases, implementation notes, fake live telemetry, or component-demo language on external-facing pages. Keep those inside `/design-system` or `/landing-prototype`.
 - `/design-system` and `/landing-prototype` are intentionally noindexed review/prototype routes.
 - `Writing` and `OS` are no longer top-level public nav tabs. Writing belongs inside `/vision#writing`; Rahat OS belongs inside `/vision#rahat-os` as a future direction, not a standalone public product claim.
-- Real public profile highlights should stay visible: YEH Technologies, instantPay, Genpact, Flipkart, Apple platforms, AI agent infrastructure, and mentorship.
-- Keep sensitive work sanitized. Public Apple/internal details should stay high-level.
+- Real public profile highlights should stay visible: founder and CTO of a fintech payments startup, Genpact, Flipkart, Apple platforms, AI agent infrastructure, and mentorship. Do not name the fintech company or the early web business.
+- Keep sensitive work sanitized. Public Apple wording is limited to "Staff Software Engineer at Apple" and work "with a team". No uncleared product names, team names, scale slogans, or internal dates that sources do not agree on.
+- Do not publish job-search goals, unsourced numbers, paid booking links, family imagery, or a public email address.
+- Reach Rahat on LinkedIn. `showVideoLetter` is off, so the sign-up is hidden on `/contact` and in the footer. The contact line is "The best way to reach me is LinkedIn. I read every message." The form can return when `showVideoLetter` is true and `VIDEOLETTER_PROVIDER` is set.
+- LinkedIn is `https://www.linkedin.com/in/rahatkh`.
+- `/contact` is the header and footer contact path. `/design-system` and `/landing-prototype` stay noindexed and out of the nav.
+- The root title is "Agent reliability, evals, and the UX of trust | Agentic UX Builder". Preview and local builds send noindex. Production indexing uses the apex host.
+- Home keeps that H1 and the longer Agentic UX Builder sub. Do not shorten the sub until a session has been delivered.
+- ADPList copy stays "Mentor on ADPList, helping engineers move into ML/AI roles." The profile URL is `https://adplist.org/mentors/rahat-khanna-mappmechanic`. No award wording. Mentoring is free only.
+- The Mar 2, 2018 freeCodeCamp live-comment article is off via `showLiveCommentArticle`. The Feb 11, 2018 graph article stays.
+- Home sections under the thesis (arc, profile, speaking, writing, impact) are off via `showHomeBelowThesis`.
+- Dashboard and metrics wording on Vision, Projects, and the agent-observability case study is off via `showVisionDashboardWording`. The noindex design system still uses those words. The Rahat OS block is off via `showRahatOs`.
+- The speaker portrait is the approved photo at `website/public/headshot.jpg` (`headshotSrc.confirmed`). Alt text is "Rahat Khanna", and the download link points at that file. The unused RK monogram stays at `website/public/headshot-placeholder.png` as the fallback. About has no portrait slot. Share images in `website/public/og/` stay text-only. Person JSON-LD `image` is the headshot.
+- `showFlipkartUnsourcedClaims` is off. The projects card then titles Flipkart without "Post-Order Systems" and without "India's largest ecommerce platform".
+- `showCaseStudyMetrics` is off. The agent-observability hero does not show a metric strip or stand-in stats.
+- Unconfirmed facts and ship-if-silent defaults live in `website/src/content/pending.ts`. Set `confirmed` on an item to replace its default. Hidden sections are boolean flags in that file.
+- Do not print a year on the AI line. The public line is "I've been building with AI agents."
+- The default social image is `website/public/og.png`. The same draft is saved at `docs/og-draft.png`. Home, about, agentic UX, north star, speaking, recognition, mentoring, and contact each use a text-only image in `website/public/og/`.
+- Vancouver.dev DevTalks stays off About, Speaking, and Recognition until Rahat confirms it was a public talk Apple approved.
+- The hackathon paragraph, the 8090 question, and the family line stay off until Rahat approves each one.
 - The old AI Multiverse API/data surface and old Firebase contact API were removed from the release branch.
 
 ## Current Implementation Map
@@ -58,6 +75,11 @@ Release gate:
 Core routes:
 
 - `/` - executive AI landing page.
+- `/about` - story, timeline, teaching, beliefs, and the North Star.
+- `/agentic-ux` - short teaser. The bridge story stays a placeholder.
+- `/mentoring` - free mentoring only. No paid booking link and no public email.
+- `/recognition` - delivered talks, the book, mentoring, and selected public work.
+- `/north-star` - the product aim, in Rahat's words. Not a nav item.
 - `/design-system` - design-system review artifact and component lab.
 - `/landing-prototype` - animated hero prototype.
 - `/projects` - sanitized case-study index.
@@ -69,7 +91,9 @@ Core routes:
 
 Shared code:
 
+- `website/src/content/pending.ts` - unconfirmed URLs and ship-if-silent defaults.
 - `website/src/lib/site-data.ts` - navigation and core content.
+- `website/src/lib/seo.ts` - titles, descriptions, canonicals, and the default share image.
 - `website/src/components/brand/primitives.tsx` - reusable surfaces and text primitives.
 - `website/src/components/brand/space-motion-scene.tsx` - poster/video/reduced-motion hero system.
 - `website/src/components/brand/unique-elements.tsx` - constellation, ribbon, and trajectory components.
