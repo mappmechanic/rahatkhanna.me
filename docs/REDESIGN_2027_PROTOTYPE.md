@@ -1,6 +1,6 @@
 # 2027 Hybrid + Social Hub prototype
 
-This note records Pass 1 through Pass 10 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
+This note records Pass 1 through Pass 11 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
 
 ## What the preview homepage does
 
@@ -36,3 +36,4 @@ Planned 2027 short-video slots sit in a compact series strip. They are not publi
 - Pass 8 keeps copy locked and lands ledger jumps on the filtered results, keeps Executive View / Failure Mode card height stable, and gives Healthcare and Space filtered views a composed planned-slot layout.
 - Pass 9 keeps copy locked and adds a skip link, landmark labels, sticky-header scroll padding, and short-landscape / 200% reflow spacing.
 - Pass 10 keeps copy locked and adds forced-colors selected/focus states, plus 320px and WCAG 1.4.12 text-spacing reflow checks.
+- Pass 11 keeps copy locked and syncs inspect/provenance ARIA, keeps rapid lens and dial keyboard focus aligned, announces ledger filter counts, and moves focus to the filtered ledger after a proof jump.

@@ -22,6 +22,13 @@ export function ProofLedger({
   const [schemaOpen, setSchemaOpen] = useState(false);
   const entries = ledgerEntriesFor(filter);
   const slots = plannedSlotsFor(filter);
+  const filterLabel = HUB_FILTERS.find((item) => item.id === filter)?.label ?? "All";
+  const cardWord = entries.length === 1 ? "proof card" : "proof cards";
+  const slotWord = slots.length === 1 ? "planned 2027 slot" : "planned 2027 slots";
+  const filterStatus =
+    filter === "all"
+      ? `Showing ${entries.length} ${cardWord} and ${slots.length} ${slotWord}.`
+      : `Showing ${entries.length} ${cardWord} and ${slots.length} ${slotWord} for ${filterLabel}.`;
 
   return (
     <section id="ledger" className="relative scroll-mt-28 overflow-hidden px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-20">
@@ -51,9 +58,12 @@ export function ProofLedger({
             onChange={onFilterChange}
             options={HUB_FILTERS.map((item) => ({ value: item.id, label: item.label }))}
           />
+          <p className="sr-only" role="status" aria-live="polite">
+            {filterStatus}
+          </p>
         </div>
 
-        <div id="ledger-results" className="scroll-mt-28">
+        <div id="ledger-results" className="scroll-mt-28" tabIndex={-1}>
           <div className={cn("mt-10", entries.length === 2 || entries.length === 4 ? "grid gap-4 xl:grid-cols-2" : "space-y-4")}>
             {entries.length > 0 ? (
               entries.map((entry) => (
@@ -74,7 +84,7 @@ export function ProofLedger({
           </div>
 
           {slots.length > 0 ? (
-            <div id="ledger-planned" className={cn("scroll-mt-28", entries.length > 0 ? "mt-12" : "mt-6")}>
+            <div id="ledger-planned" className={cn("scroll-mt-28", entries.length > 0 ? "mt-12" : "mt-6")} tabIndex={-1}>
               <div className="mb-4 flex flex-wrap items-center gap-2">
                 <h3 className="text-xl font-semibold text-white">{ledger.plannedSeries.title}</h3>
                 <StatusPill tone="ember">Planned 2027</StatusPill>

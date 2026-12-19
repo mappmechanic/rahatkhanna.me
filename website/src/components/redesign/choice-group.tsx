@@ -34,9 +34,7 @@ export function ChoiceGroup<T extends string>({
     const option = options[nextIndex];
     if (!option) return;
     onChange(option.value);
-    requestAnimationFrame(() => {
-      refs.current[nextIndex]?.focus();
-    });
+    refs.current[nextIndex]?.focus();
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {

@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef } from "react";
+
 import { ChoiceGroup } from "@/components/redesign/choice-group";
 import { StatusPill } from "@/components/redesign/status-pill";
 import { Eyebrow, SurfaceCard } from "@/components/brand/primitives";
@@ -44,8 +46,16 @@ export function SupervisionHero({
   onLedgerJump: (domain: HubDomain) => void;
 }) {
   const hero = HUB_HERO[domain];
-  const showProvenance = inspect || gate === "held" || gate === "approved";
+  const holdRef = useRef<HTMLButtonElement | null>(null);
+  const showProvenance = inspect;
   const statusBadge = gate === "approved" ? hero.approvedBadge : gateLabel[gate];
+
+  const setGate = (next: HubGate) => {
+    onGateChange(next);
+    if (next === "held" || next === "approved") {
+      onInspectChange(true);
+    }
+  };
   const liveStatus = `${hero.label} lens. ${statusBadge}. ${
     gate === "waiting" ? hero.waiting : gate === "approved" ? hero.approved : hero.held
   }`;
@@ -99,9 +109,10 @@ export function SupervisionHero({
               <p className="mt-4 text-base leading-7 text-slate-200">{hero.scenario}</p>
               <div className="mt-5 grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
                 <button
+                  ref={holdRef}
                   type="button"
                   aria-pressed={gate === "held"}
-                  onClick={() => onGateChange("held")}
+                  onClick={() => setGate("held")}
                   className={cn(
                     "inline-flex min-h-11 items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition",
                     focusRing,
@@ -115,7 +126,7 @@ export function SupervisionHero({
                 <button
                   type="button"
                   aria-pressed={gate === "approved"}
-                  onClick={() => onGateChange("approved")}
+                  onClick={() => setGate("approved")}
                   className={cn(
                     "inline-flex min-h-11 items-center justify-center rounded-md border px-4 py-2 text-sm font-semibold transition",
                     focusRing,
@@ -129,7 +140,8 @@ export function SupervisionHero({
                 <button
                   type="button"
                   aria-pressed={inspect}
-                  aria-expanded={showProvenance}
+                  aria-expanded={inspect}
+                  aria-controls="provenance-diff"
                   onClick={() => onInspectChange(!inspect)}
                   className={cn(
                     "inline-flex min-h-11 items-center justify-center rounded-md border px-4 py-2 text-sm font-medium transition",
@@ -144,19 +156,23 @@ export function SupervisionHero({
                 {gate !== "waiting" ? (
                   <button
                     type="button"
-                    onClick={() => onGateChange("waiting")}
+                    onClick={() => {
+                      onGateChange("waiting");
+                      holdRef.current?.focus();
+                    }}
                     className={`inline-flex min-h-11 items-center justify-center rounded-md border border-space-line px-4 py-2 text-sm font-medium text-slate-100 transition hover:border-space-signal hover:bg-space-signal/10 hover:text-white ${focusRing}`}
                   >
                     Return to waiting
                   </button>
                 ) : null}
               </div>
-              <p className="mt-5 text-sm leading-7 text-slate-300" aria-live="polite">
+              <p className="mt-5 text-sm leading-7 text-slate-300" role="status" aria-live="polite">
                 {liveStatus}
               </p>
             </SurfaceCard>
 
             <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
+              <div id="provenance-diff">
               <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Provenance diff</p>
               <div className="mt-3 grid">
                 <div
@@ -181,6 +197,7 @@ export function SupervisionHero({
                     Inspect provenance to see what changed, why, and the source. Hold and the secondary action also open this record.
                   </p>
                 </div>
+              </div>
               </div>
             </SurfaceCard>
           </div>

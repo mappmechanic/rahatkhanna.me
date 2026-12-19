@@ -40,9 +40,7 @@ export function AutonomyDial({
     const next = LEVEL_ORDER[nextIndex];
     if (!next) return;
     onLevelChange(next);
-    requestAnimationFrame(() => {
-      stepRefs.current[nextIndex]?.focus();
-    });
+    stepRefs.current[nextIndex]?.focus();
   };
 
   const onTrackKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {

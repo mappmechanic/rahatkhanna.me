@@ -44,10 +44,12 @@ export function HybridHubPage() {
     pendingLedgerJump.current = false;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const targetId = ledgerFilter === "health" || ledgerFilter === "space" ? "ledger-planned" : "ledger-results";
-    document.getElementById(targetId)?.scrollIntoView({
+    const target = document.getElementById(targetId);
+    target?.scrollIntoView({
       behavior: reduceMotion ? "auto" : "smooth",
       block: "start",
     });
+    target?.focus({ preventScroll: true });
   }, [ledgerFilter]);
 
   return (
