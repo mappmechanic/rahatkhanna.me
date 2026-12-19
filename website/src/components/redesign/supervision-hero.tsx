@@ -62,8 +62,11 @@ export function SupervisionHero({
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <a
-            href="#ledger"
-            onClick={() => onLedgerJump(domain)}
+            href="#ledger-results"
+            onClick={(event) => {
+              event.preventDefault();
+              onLedgerJump(domain);
+            }}
             className={`inline-flex min-h-11 items-center text-sm text-sky-100 underline decoration-space-line/60 underline-offset-4 hover:text-white ${focusRing}`}
           >
             See matching proof in the ledger
@@ -90,7 +93,7 @@ export function SupervisionHero({
         </div>
 
         <div className="mt-10 grid gap-6 xl:grid-cols-[1.05fr_.95fr]">
-          <SurfaceCard className="space-y-6 border-space-line/45 p-4 sm:p-6">
+          <SurfaceCard className="space-y-6 border-space-line/45 p-4 sm:p-6 xl:min-h-[28rem]">
             <div className="flex flex-wrap items-center gap-2">
               <p className="font-mission text-xs uppercase tracking-normal text-space-ember">{hero.label}</p>
               <StatusPill tone={hero.pill === "Direction" ? "ember" : "signal"}>{hero.pill}</StatusPill>
@@ -172,27 +175,33 @@ export function SupervisionHero({
               </p>
             </SurfaceCard>
 
-            {showProvenance ? (
-              <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
-                <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Provenance diff</p>
-                <p className="mt-3 text-sm leading-7 text-slate-300">
-                  What changed, why it changed, and the source behind the held or released wording.
-                </p>
-                <div className="mt-5 grid gap-4">
-                  <DiffRow label="Before" body={hero.provenance.was} />
-                  <DiffRow label="After" body={hero.provenance.now} />
-                  <DiffRow label="Why" body={hero.provenance.why} />
-                  <DiffRow label="Source" body={hero.provenance.source} />
+            <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
+              <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Provenance diff</p>
+              <div className="mt-3 grid">
+                <div
+                  className={cn("col-start-1 row-start-1", !showProvenance && "invisible")}
+                  aria-hidden={!showProvenance}
+                >
+                  <p className="text-sm leading-7 text-slate-300">
+                    What changed, why it changed, and the source behind the held or released wording.
+                  </p>
+                  <div className="mt-5 grid gap-4">
+                    <DiffRow label="Before" body={hero.provenance.was} />
+                    <DiffRow label="After" body={hero.provenance.now} />
+                    <DiffRow label="Why" body={hero.provenance.why} />
+                    <DiffRow label="Source" body={hero.provenance.source} />
+                  </div>
                 </div>
-              </SurfaceCard>
-            ) : (
-              <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
-                <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Provenance diff</p>
-                <p className="mt-3 text-sm leading-7 text-slate-300">
-                  Inspect provenance to see what changed, why, and the source. Hold and the secondary action also open this record.
-                </p>
-              </SurfaceCard>
-            )}
+                <div
+                  className={cn("col-start-1 row-start-1", showProvenance && "invisible")}
+                  aria-hidden={showProvenance}
+                >
+                  <p className="text-sm leading-7 text-slate-300">
+                    Inspect provenance to see what changed, why, and the source. Hold and the secondary action also open this record.
+                  </p>
+                </div>
+              </div>
+            </SurfaceCard>
           </div>
         </div>
       </div>

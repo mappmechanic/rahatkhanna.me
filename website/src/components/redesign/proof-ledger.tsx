@@ -53,52 +53,56 @@ export function ProofLedger({
           />
         </div>
 
-        <div className="mt-10 space-y-4">
-          {entries.length > 0 ? (
-            entries.map((entry) => (
-              <LedgerCard
-                key={entry.id}
-                entry={entry}
-                view={views[entry.id] ?? "executive"}
-                onViewChange={(view) => setViews((current) => ({ ...current, [entry.id]: view }))}
-              />
-            ))
-          ) : (
-            <p className="text-sm leading-7 text-slate-300">
-              No published ledger entry is listed for this lens yet. The planned 2027 slot below is the current public placeholder. Use All to see every proof card.
-            </p>
-          )}
-        </div>
-
-        {slots.length > 0 ? (
-          <div className="mt-12">
-            <div className="mb-4 flex flex-wrap items-center gap-2">
-              <h3 className="text-xl font-semibold text-white">{ledger.plannedSeries.title}</h3>
-              <StatusPill tone="ember">Planned 2027</StatusPill>
-            </div>
-            <ol className="divide-y divide-space-line/35 overflow-hidden rounded-md border border-space-line/45 bg-black/20">
-              {slots.map((slot) => (
-                <li key={slot.id} className="grid gap-3 px-3 py-4 sm:px-4 md:grid-cols-[10rem_1fr] md:items-start md:gap-6">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
-                      {DOMAIN_LABEL[slot.domain]}
-                    </p>
-                    <StatusPill tone="ember">{slot.pill}</StatusPill>
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-white">{slot.title}</p>
-                    <p className="mt-1 text-sm leading-6 text-slate-300">{slot.note}</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      <ChannelLink href={ledger.channels.youtube} label="YouTube Shorts" />
-                      <ChannelLink href={ledger.channels.linkedin} label="LinkedIn" />
-                      <ChannelLink href={ledger.channels.x} label="X" />
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
+        <div id="ledger-results" className="scroll-mt-28">
+          <div className={cn("mt-10", entries.length === 2 || entries.length === 4 ? "grid gap-4 xl:grid-cols-2" : "space-y-4")}>
+            {entries.length > 0 ? (
+              entries.map((entry) => (
+                <LedgerCard
+                  key={entry.id}
+                  entry={entry}
+                  view={views[entry.id] ?? "executive"}
+                  onViewChange={(view) => setViews((current) => ({ ...current, [entry.id]: view }))}
+                />
+              ))
+            ) : (
+              <div className="telemetry-panel border-space-line p-4 sm:p-6">
+                <p className="text-sm leading-7 text-slate-300">
+                  No published ledger entry is listed for this lens yet. The planned 2027 slot below is the current public placeholder. Use All to see every proof card.
+                </p>
+              </div>
+            )}
           </div>
-        ) : null}
+
+          {slots.length > 0 ? (
+            <div id="ledger-planned" className={cn("scroll-mt-28", entries.length > 0 ? "mt-12" : "mt-6")}>
+              <div className="mb-4 flex flex-wrap items-center gap-2">
+                <h3 className="text-xl font-semibold text-white">{ledger.plannedSeries.title}</h3>
+                <StatusPill tone="ember">Planned 2027</StatusPill>
+              </div>
+              <ol className="divide-y divide-space-line/35 overflow-hidden rounded-md border border-space-line bg-black/20">
+                {slots.map((slot) => (
+                  <li key={slot.id} className="grid gap-3 px-3 py-4 sm:px-4 md:grid-cols-[11rem_1fr] md:items-start md:gap-6">
+                    <div className="flex flex-col items-start gap-2">
+                      <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
+                        {DOMAIN_LABEL[slot.domain]}
+                      </p>
+                      <StatusPill tone="ember">{slot.pill}</StatusPill>
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-white">{slot.title}</p>
+                      <p className="mt-1 text-sm leading-6 text-slate-300">{slot.note}</p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <ChannelLink href={ledger.channels.youtube} label="YouTube Shorts" />
+                        <ChannelLink href={ledger.channels.linkedin} label="LinkedIn" />
+                        <ChannelLink href={ledger.channels.x} label="X" />
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
+        </div>
 
         <div className="mt-10 border-t border-space-line/20 pt-4">
           <p className="mb-3 text-sm leading-6 text-slate-300">
@@ -155,7 +159,7 @@ function LedgerCard({
   onViewChange: (view: LedgerView) => void;
 }) {
   return (
-    <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
+    <SurfaceCard className="flex h-full flex-col border-space-line/45 p-4 sm:p-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-3xl">
           <div className="flex flex-wrap items-center gap-2">
@@ -184,19 +188,24 @@ function LedgerCard({
         />
       </div>
 
-      {view === "executive" ? (
-        <div className="mt-5 space-y-4">
+      <div className="mt-5 grid flex-1">
+        <div
+          className={cn("col-start-1 row-start-1 space-y-4", view !== "executive" && "invisible")}
+          aria-hidden={view !== "executive"}
+        >
           <Field label="Decision scope">{entry.executive.scope}</Field>
           <Field label="Multiplier">{entry.executive.multiplier}</Field>
           <Field label="Decision">{entry.executive.decision}</Field>
         </div>
-      ) : (
-        <div className="mt-5">
+        <div
+          className={cn("col-start-1 row-start-1", view !== "failure" && "invisible")}
+          aria-hidden={view !== "failure"}
+        >
           <Field label="Failure mode">{entry.failureModeNote}</Field>
         </div>
-      )}
+      </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-2">
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
         {entry.youtubeId ? (
           <ChannelLink href={`https://www.youtube.com/shorts/${entry.youtubeId}`} label="Watch on YouTube" />
         ) : (

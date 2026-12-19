@@ -189,8 +189,11 @@ export function AutonomyDial({
             <p className="mt-3 text-lg font-semibold text-white">{DOMAIN_LABEL[domain]}</p>
             <p className="mt-2 text-sm leading-7 text-slate-200">{HUB_LEVEL_DOMAIN[level][domain]}</p>
             <a
-              href="#ledger"
-              onClick={() => onLedgerJump(domain)}
+              href="#ledger-results"
+              onClick={(event) => {
+                event.preventDefault();
+                onLedgerJump(domain);
+              }}
               className="mt-4 inline-flex min-h-11 items-center text-sm text-sky-100 underline decoration-space-line/60 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
             >
               See matching proof in the ledger

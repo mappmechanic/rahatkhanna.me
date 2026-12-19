@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { AutonomyDial } from "@/components/redesign/autonomy-dial";
 import { ProofLedger } from "@/components/redesign/proof-ledger";
@@ -27,15 +27,28 @@ export function HybridHubPage() {
   const [inspects, setInspects] = useState<Record<HubDomain, boolean>>(emptyInspect);
   const [level, setLevel] = useState<AutonomyLevel>("l1");
   const [ledgerFilter, setLedgerFilter] = useState<HubFilter>("all");
+  const pendingLedgerJump = useRef(false);
 
   const chooseDomain = (next: HubDomain) => {
     setDomain(next);
   };
 
   const jumpToLedger = (next: HubDomain) => {
+    pendingLedgerJump.current = true;
     setDomain(next);
     setLedgerFilter(next);
   };
+
+  useEffect(() => {
+    if (!pendingLedgerJump.current) return;
+    pendingLedgerJump.current = false;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targetId = ledgerFilter === "health" || ledgerFilter === "space" ? "ledger-planned" : "ledger-results";
+    document.getElementById(targetId)?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
+  }, [ledgerFilter]);
 
   return (
     <>
