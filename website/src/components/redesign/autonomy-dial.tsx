@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 import { ChoiceGroup } from "@/components/redesign/choice-group";
 import { StatusPill } from "@/components/redesign/status-pill";
 import { Eyebrow, SurfaceCard } from "@/components/brand/primitives";
@@ -84,6 +86,16 @@ export function AutonomyDial({
               </a>
             ))}
           </div>
+          <p className="mt-4 text-sm leading-6 text-slate-400">
+            Founder and CTO history, the Packt book, and past talks:{" "}
+            <Link href="/about" className="text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white">
+              About
+            </Link>
+            {" · "}
+            <Link href="/speaking" className="text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white">
+              Speaking
+            </Link>
+          </p>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_.95fr]">

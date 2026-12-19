@@ -43,7 +43,7 @@ export const HUB_FILTERS: { id: HubFilter; label: string }[] = [
 export const HUB_HERO: Record<HubDomain, HubHero> = {
   agentic: {
     label: "Agentic UX",
-    pill: "Illustrative pattern",
+    pill: "Core thesis",
     question: "What does a person need in order to supervise an agent and still trust the result?",
     sees: "The work while the agent runs, not only the final reply.",
     stops: "At the moment a person should decide, before an irreversible step.",
@@ -52,7 +52,7 @@ export const HUB_HERO: Record<HubDomain, HubHero> = {
       "The agent proposes merging a dependency change after unit tests pass, while skipping the end-state eval.",
     waiting: "Waiting. The merge stays closed until a person inspects the missing end-state check.",
     approved:
-      "Approved as a reading of the contract. The merge still waits on the end-state eval. Passing unit tests is not that check.",
+      "Override logged. A person accepted the exception and took ownership; the missing check stays recorded in provenance.",
     held: "Held. The merge does not proceed. Inspect provenance surfaces the missing end-state eval.",
     provenance: {
       was: "Unit tests passed, so the agent treats the change as ready to merge.",
@@ -72,7 +72,7 @@ export const HUB_HERO: Record<HubDomain, HubHero> = {
       "The agent generated a bracket STL whose walls sit thinner than the tested print tolerance.",
     waiting: "Waiting. Slicing and actuation stay closed until a person reviews the planned part.",
     approved:
-      "Approved as a reading of the contract. The STL still does not go to slicing while the walls sit outside the tested print tolerance.",
+      "Override logged. A person accepted the exception and took ownership; the thin wall stays recorded in provenance.",
     held: "Held before slicing. The part does not reach the printer until a person reviews the wall thickness against the tested print tolerance.",
     provenance: {
       was: "The model produced an STL, so the next step is to slice and print.",
@@ -91,7 +91,7 @@ export const HUB_HERO: Record<HubDomain, HubHero> = {
     scenario: "The agent drafted a medication-interaction flag and marked the dosage as uncertain.",
     waiting: "Waiting. The flag stays with a clinician. The agent does not decide care.",
     approved:
-      "Approved only as a clinician sign-off. Sources, uncertainty, and the recorded decision stay with the flag.",
+      "Clinician sign-off recorded. Sources, dosage uncertainty, and the clinician's decision stay attached to the flag.",
     held: "Held. Routed to clinician sign-off with sources and uncertainty. The agent does not decide care.",
     provenance: {
       was: "The agent issued a confident interaction flag and treated it as a care decision.",
@@ -111,7 +111,7 @@ export const HUB_HERO: Record<HubDomain, HubHero> = {
       "During a comms blackout, the rover agent reached an unmapped slope outside the pre-agreed tilt bounds.",
     waiting: "Waiting. Outside the tilt bounds, the agent holds safe until a person can answer.",
     approved:
-      "Approved as a reading of the contract. Outside the tilt bounds, the rover still holds safe and waits for the ground link.",
+      "Override logged. A person accepted the exception and took ownership; the out-of-bounds action stays recorded in provenance.",
     held: "Held in a safe state. Trajectory logged. Waiting for the ground link.",
     provenance: {
       was: "The agent continued across the unmapped slope because no person was on the link to stop it.",
@@ -143,9 +143,9 @@ export const LEVELS: Record<AutonomyLevel, LevelSpec> = {
     label: "L0",
     name: "Human-Led",
     thesis: "A person does the work. Trust comes from what that person can see, change, and undo.",
-    scope: "Every action stays with the person. Nothing is delegated.",
+    scope: "People author, review, and ship every step; interfaces make state visible and reversible.",
     failure: "The person cannot tell what changed, or cannot reverse it.",
-    boundary: "Every action stays with the person. Nothing is delegated.",
+    boundary: "Nothing is delegated to an autonomous loop.",
     artifact:
       "Public web experiences for music.apple.com, classical.music.apple.com, and apps.apple.com, built with a team.",
   },

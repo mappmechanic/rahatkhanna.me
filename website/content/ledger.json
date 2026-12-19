@@ -38,9 +38,9 @@
       "executive": {
         "scope": "Host a live public conversation on the operating model for supervised agent work.",
         "multiplier": "A scheduled room where leaders can question the trust contract in the open.",
-        "decision": "Keep the session a live Q&A, with the event page as the public source."
+        "decision": "Pressure-test the supervision contract against real engineering leaders' questions in the open."
       },
-      "failureModeNote": "A public session is treated as proof of a shipped system, rather than as a live Q&A."
+      "failureModeNote": "Teams ship agents before agreeing on who handles exceptions or how an end state is verified."
     },
     {
       "id": "lab-01",

@@ -39,7 +39,7 @@ export function SupervisionHero({
   onInspectChange: (inspect: boolean) => void;
 }) {
   const hero = HUB_HERO[domain];
-  const showProvenance = inspect || gate === "held";
+  const showProvenance = inspect || gate === "held" || gate === "approved";
 
   return (
     <section id="supervision" className="relative overflow-hidden px-6 py-16 md:px-10 md:py-20">
@@ -49,7 +49,7 @@ export function SupervisionHero({
           See the work, stop at the gate, and inspect what changed.
         </h2>
         <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
-          Each lens runs an illustrative supervision contract. A person approves, holds, or inspects provenance before the action is treated as released.
+          Each lens runs an illustrative supervision contract. A person holds, overrides, or inspects provenance before the action is treated as released.
         </p>
 
         <div className="mt-8">
@@ -69,7 +69,7 @@ export function SupervisionHero({
           <SurfaceCard className="space-y-6">
             <div className="flex flex-wrap items-center gap-2">
               <p className="font-mission text-xs uppercase tracking-normal text-space-ember">{hero.label}</p>
-              <StatusPill tone={hero.pill === "Direction" ? "ember" : "muted"}>{hero.pill}</StatusPill>
+              <StatusPill tone={hero.pill === "Direction" ? "ember" : "signal"}>{hero.pill}</StatusPill>
             </div>
             <p className="text-2xl font-semibold leading-snug text-white">{hero.question}</p>
             <Field label="What the person sees while the agent works">{hero.sees}</Field>
@@ -92,19 +92,19 @@ export function SupervisionHero({
               <div className="mt-5 flex flex-wrap gap-2">
                 <button
                   type="button"
-                  aria-pressed={gate === "approved"}
-                  onClick={() => onGateChange("approved")}
+                  aria-pressed={gate === "held"}
+                  onClick={() => onGateChange("held")}
                   className="rounded-md bg-space-signal px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
                 >
-                  Approve
+                  Hold
                 </button>
                 <button
                   type="button"
-                  aria-pressed={gate === "held"}
-                  onClick={() => onGateChange("held")}
+                  aria-pressed={gate === "approved"}
+                  onClick={() => onGateChange("approved")}
                   className="rounded-md border border-space-line/50 bg-space-panel/70 px-4 py-2 text-sm font-semibold text-white transition hover:border-space-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
                 >
-                  Hold
+                  Approve
                 </button>
                 <button
                   type="button"

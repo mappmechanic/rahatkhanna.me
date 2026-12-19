@@ -42,7 +42,7 @@ export function HybridHubPage() {
               href="#supervision"
               className="inline-flex items-center justify-center gap-2 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
             >
-              Open the supervision lens <ArrowRight className="h-4 w-4" />
+              Try the supervision lens <ArrowRight className="h-4 w-4" />
             </a>
             <Link
               href="/contact"

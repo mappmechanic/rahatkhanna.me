@@ -1,6 +1,6 @@
 # 2027 Hybrid + Social Hub prototype
 
-This note records Pass 1 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
+This note records Pass 1 and Pass 2 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
 
 ## What the preview homepage does
 
@@ -8,7 +8,7 @@ The homepage on this branch is the Hybrid + Social Hub:
 
 1. Hero: humans direct, supervise, and verify AI agents.
 2. Live supervision lens, defaulting to Agentic UX, then Robotics, Healthcare, and Space Exploration.
-3. Human escalation gate with waiting, approved, and held states, plus a provenance diff.
+3. Human escalation gate with waiting, held, and override states, plus a provenance diff. Hold is the primary action.
 4. Autonomy dial from L0 Human-Led through L3 Physical-Digital Loop.
 5. Living proof ledger backed by `website/content/ledger.json`, with LinkedIn, X, and YouTube as outbound channels.
 
@@ -27,3 +27,4 @@ Planned 2027 short-video slots sit in a compact series strip. They are not publi
 - Contact stays LinkedIn: `https://www.linkedin.com/in/rahatkh`.
 - Existing routes stay live. `/vision` stays out of the sitemap.
 - Space exploration, robotics, and healthcare remain directions. Gate scenarios are illustrative patterns, not shipped deployments.
+- About and Speaking stay one click away from the track record and ledger footer.

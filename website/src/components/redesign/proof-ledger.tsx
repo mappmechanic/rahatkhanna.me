@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 import { ChoiceGroup } from "@/components/redesign/choice-group";
 import { StatusPill } from "@/components/redesign/status-pill";
@@ -81,6 +82,16 @@ export function ProofLedger() {
         ) : null}
 
         <div className="mt-10 border-t border-space-line/20 pt-4">
+          <p className="mb-3 text-sm leading-6 text-slate-400">
+            Founder and CTO history, the Packt book, and past talks:{" "}
+            <Link href="/about" className="text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white">
+              About
+            </Link>
+            {" · "}
+            <Link href="/speaking" className="text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white">
+              Speaking
+            </Link>
+          </p>
           <button
             type="button"
             aria-expanded={schemaOpen}
