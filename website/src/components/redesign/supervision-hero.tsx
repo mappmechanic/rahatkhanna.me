@@ -51,7 +51,7 @@ export function SupervisionHero({
   }`;
 
   return (
-    <section id="supervision" className="relative scroll-mt-24 overflow-hidden px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-20">
+    <section id="supervision" className="relative scroll-mt-28 overflow-hidden px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-7xl">
         <Eyebrow>Live supervision</Eyebrow>
         <h2 className="max-w-4xl text-3xl font-semibold text-white md:text-5xl">
@@ -89,7 +89,7 @@ export function SupervisionHero({
           />
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
+        <div className="mt-10 grid gap-6 xl:grid-cols-[1.05fr_.95fr]">
           <SurfaceCard className="space-y-6 border-space-line/45 p-4 sm:p-6">
             <div className="flex flex-wrap items-center gap-2">
               <p className="font-mission text-xs uppercase tracking-normal text-space-ember">{hero.label}</p>
@@ -137,7 +137,7 @@ export function SupervisionHero({
                     focusRing,
                     gate === "approved"
                       ? "border-space-mint bg-space-mint/20 text-space-mint shadow-[0_0_0_1px_hsl(var(--space-mint)/0.45)]"
-                      : "border-space-line/50 bg-space-panel/70 text-white hover:border-space-mint hover:bg-space-mint/10",
+                      : "border-space-line bg-space-panel/70 text-white hover:border-space-mint hover:bg-space-mint/10",
                   )}
                 >
                   {hero.approveLabel}
@@ -152,7 +152,7 @@ export function SupervisionHero({
                     focusRing,
                     inspect
                       ? "border-space-ember bg-space-ember/15 text-space-ember"
-                      : "border-space-line/40 text-slate-200 hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
+                      : "border-space-line text-slate-200 hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
                   )}
                 >
                   {inspect ? "Hide provenance" : "Inspect provenance"}
@@ -161,7 +161,7 @@ export function SupervisionHero({
                   <button
                     type="button"
                     onClick={() => onGateChange("waiting")}
-                    className={`inline-flex min-h-11 items-center justify-center rounded-md border border-space-line/55 px-4 py-2 text-sm font-medium text-slate-100 transition hover:border-space-signal hover:bg-space-signal/10 hover:text-white ${focusRing}`}
+                    className={`inline-flex min-h-11 items-center justify-center rounded-md border border-space-line px-4 py-2 text-sm font-medium text-slate-100 transition hover:border-space-signal hover:bg-space-signal/10 hover:text-white ${focusRing}`}
                   >
                     Return to waiting
                   </button>

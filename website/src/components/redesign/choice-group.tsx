@@ -34,16 +34,20 @@ export function ChoiceGroup<T extends string>({
     const option = options[nextIndex];
     if (!option) return;
     onChange(option.value);
-    refs.current[nextIndex]?.focus();
+    requestAnimationFrame(() => {
+      refs.current[nextIndex]?.focus();
+    });
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const focusedIndex = refs.current.findIndex((node) => node === document.activeElement);
+    const currentIndex = focusedIndex >= 0 ? focusedIndex : index;
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
-      move((index + 1) % options.length);
+      move((currentIndex + 1) % options.length);
     } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
       event.preventDefault();
-      move((index - 1 + options.length) % options.length);
+      move((currentIndex - 1 + options.length) % options.length);
     } else if (event.key === "Home") {
       event.preventDefault();
       move(0);
@@ -79,7 +83,7 @@ export function ChoiceGroup<T extends string>({
               "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
               selected
                 ? "border-space-signal bg-space-signal text-slate-950 shadow-signal"
-                : "border-space-line/55 bg-space-panel/80 text-slate-100 hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
+                : "border-space-line bg-space-panel/80 text-slate-100 hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
             )}
           >
             {option.label}

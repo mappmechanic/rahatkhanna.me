@@ -24,7 +24,7 @@ export function ProofLedger({
   const slots = plannedSlotsFor(filter);
 
   return (
-    <section id="ledger" className="relative scroll-mt-24 overflow-hidden px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-20">
+    <section id="ledger" className="relative scroll-mt-28 overflow-hidden px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-7xl">
         <Eyebrow>Living proof ledger</Eyebrow>
         <h2 className="max-w-4xl text-3xl font-semibold text-white md:text-5xl">
@@ -226,7 +226,7 @@ function ChannelLink({ href, label }: { href: string; label: string }) {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-space-line/55 px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
+        "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-space-line px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none",
       )}
     >

@@ -5,7 +5,7 @@ import { showVideoLetter } from "@/content/pending";
 import { footerLinks, publicSafetyNote } from "@/lib/site-data";
 
 const linkClassName =
-  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-space-line/45 px-3 py-2 text-sm text-slate-200 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none";
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-space-line px-3 py-2 text-sm text-slate-200 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none";
 
 export function Footer() {
   return (
@@ -26,6 +26,7 @@ export function Footer() {
             ) : (
               <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={linkClassName}>
                 {link.label}
+                <span className="sr-only">opens in a new tab</span>
               </a>
             ),
           )}

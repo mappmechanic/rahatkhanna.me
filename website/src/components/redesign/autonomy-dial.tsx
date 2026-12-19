@@ -40,16 +40,20 @@ export function AutonomyDial({
     const next = LEVEL_ORDER[nextIndex];
     if (!next) return;
     onLevelChange(next);
-    stepRefs.current[nextIndex]?.focus();
+    requestAnimationFrame(() => {
+      stepRefs.current[nextIndex]?.focus();
+    });
   };
 
   const onTrackKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const focusedIndex = stepRefs.current.findIndex((node) => node === document.activeElement);
+    const currentIndex = focusedIndex >= 0 ? focusedIndex : index;
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
-      moveLevel(Math.min(LEVEL_ORDER.length - 1, index + 1));
+      moveLevel((currentIndex + 1) % LEVEL_ORDER.length);
     } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
       event.preventDefault();
-      moveLevel(Math.max(0, index - 1));
+      moveLevel((currentIndex - 1 + LEVEL_ORDER.length) % LEVEL_ORDER.length);
     } else if (event.key === "Home") {
       event.preventDefault();
       moveLevel(0);
@@ -60,7 +64,7 @@ export function AutonomyDial({
   };
 
   return (
-    <section id="autonomy" className="relative scroll-mt-24 overflow-hidden bg-black/20 px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-20">
+    <section id="autonomy" className="relative scroll-mt-28 overflow-hidden bg-black/20 px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-7xl">
         <Eyebrow>Autonomy dial</Eyebrow>
         <h2 className="max-w-4xl text-3xl font-semibold text-white md:text-5xl">
@@ -98,7 +102,7 @@ export function AutonomyDial({
                     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
                     selected
                       ? "border-space-signal bg-space-signal text-slate-950 shadow-signal"
-                      : "border-space-line/55 bg-space-panel/80 text-slate-100 hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
+                      : "border-space-line bg-space-panel/80 text-slate-100 hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
                   )}
                 >
                   <span className="font-mission text-xs uppercase tracking-normal">{LEVELS[id].shortLabel}</span>
@@ -137,7 +141,7 @@ export function AutonomyDial({
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-space-line/55 px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:bg-space-signal/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-space-line px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:bg-space-signal/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none"
               >
                 {item.label}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -163,7 +167,7 @@ export function AutonomyDial({
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
+        <div className="mt-10 grid gap-6 xl:grid-cols-[1.05fr_.95fr]">
           <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
             <p className="font-mission text-xs uppercase tracking-normal text-space-ember">
               {spec.label} · {spec.name}

@@ -45,7 +45,7 @@ export function Header() {
           className="group flex min-h-11 items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
           onClick={() => setIsMenuOpen(false)}
         >
-          <span className="flex h-11 w-11 items-center justify-center rounded-md border border-space-line/40 bg-space-panel/90 text-sm font-semibold text-space-signal">
+          <span className="flex h-11 w-11 items-center justify-center rounded-md border border-space-line bg-space-panel/90 text-sm font-semibold text-space-signal">
             RK
           </span>
           <span className="rk-wordmark hidden text-sm font-semibold text-white sm:block">Rahat Khanna</span>
@@ -57,7 +57,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-md px-3 py-2 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white",
+                "inline-flex min-h-11 items-center rounded-md px-3 py-2 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none",
                 isActive(item.href) && "bg-white/10 text-white"
               )}
             >
@@ -68,7 +68,7 @@ export function Header() {
 
         <Link
           href={contactLink.href}
-          className="hidden rounded-md bg-space-signal px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 lg:inline-flex"
+          className="hidden min-h-11 items-center rounded-md bg-space-signal px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none lg:inline-flex"
         >
           {contactLink.label}
         </Link>
@@ -77,7 +77,7 @@ export function Header() {
           type="button"
           aria-label="Toggle navigation"
           aria-expanded={isMenuOpen}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-space-line/40 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-space-line text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal lg:hidden"
           onClick={() => setIsMenuOpen((current) => !current)}
         >
           {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -93,7 +93,7 @@ export function Header() {
                 href={item.href}
                 onClick={() => setIsMenuOpen(false)}
                 className={cn(
-                  "rounded-md px-3 py-3 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white",
+                  "inline-flex min-h-11 items-center rounded-md px-3 py-3 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none",
                   isActive(item.href) && "bg-white/10 text-white"
                 )}
               >
@@ -103,7 +103,7 @@ export function Header() {
             <Link
               href={contactLink.href}
               onClick={() => setIsMenuOpen(false)}
-              className="mt-2 rounded-md bg-space-signal px-3 py-3 text-center text-sm font-semibold text-slate-950"
+              className="mt-2 inline-flex min-h-11 items-center justify-center rounded-md bg-space-signal px-3 py-3 text-center text-sm font-semibold text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
             >
               {contactLink.label}
             </Link>
