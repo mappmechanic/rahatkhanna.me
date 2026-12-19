@@ -1,0 +1,199 @@
+"use client";
+
+import { useState } from "react";
+
+import { ChoiceGroup } from "@/components/redesign/choice-group";
+import { StatusPill } from "@/components/redesign/status-pill";
+import { Eyebrow, SurfaceCard } from "@/components/brand/primitives";
+import { DOMAIN_LABEL, HUB_FILTERS, type HubFilter, type LedgerView } from "@/content/hybrid-hub";
+import { ledger, ledgerEntriesFor, plannedSlotsFor, type LedgerEntry } from "@/content/ledger";
+import { cn } from "@/lib/utils";
+
+export function ProofLedger() {
+  const [filter, setFilter] = useState<HubFilter>("all");
+  const [views, setViews] = useState<Record<string, LedgerView>>({});
+  const [schemaOpen, setSchemaOpen] = useState(false);
+  const entries = ledgerEntriesFor(filter);
+  const slots = plannedSlotsFor(filter);
+
+  return (
+    <section id="ledger" className="relative overflow-hidden px-6 py-16 md:px-10 md:py-20">
+      <div className="mx-auto max-w-7xl">
+        <Eyebrow>Living proof ledger</Eyebrow>
+        <h2 className="max-w-4xl text-3xl font-semibold text-white md:text-5xl">
+          Proof lives here. Social channels point back.
+        </h2>
+        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
+          rahatkhanna.me is the home for each piece of proof. LinkedIn, X, and YouTube point back to it. Videos play on YouTube, so this site does not host or serve video files.
+        </p>
+
+        <div className="mt-6 flex flex-wrap gap-2">
+          <ChannelLink href={ledger.channels.linkedin} label="LinkedIn" />
+          <ChannelLink href={ledger.channels.x} label="X" />
+          <ChannelLink href={ledger.channels.youtube} label="YouTube" />
+        </div>
+
+        <div className="mt-8">
+          <p id="ledger-filter-label" className="font-mission mb-3 text-xs uppercase tracking-normal text-space-signal">
+            Domain filter
+          </p>
+          <ChoiceGroup
+            label="Domain filter"
+            labelledBy="ledger-filter-label"
+            value={filter}
+            onChange={setFilter}
+            options={HUB_FILTERS.map((item) => ({ value: item.id, label: item.label }))}
+          />
+        </div>
+
+        <div className="mt-10 space-y-4">
+          {entries.map((entry) => (
+            <LedgerCard
+              key={entry.id}
+              entry={entry}
+              view={views[entry.id] ?? "executive"}
+              onViewChange={(view) => setViews((current) => ({ ...current, [entry.id]: view }))}
+            />
+          ))}
+        </div>
+
+        {slots.length > 0 ? (
+          <div className="mt-12">
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <h3 className="text-xl font-semibold text-white">{ledger.plannedSeries.title}</h3>
+              <StatusPill tone="ember">Planned 2027</StatusPill>
+            </div>
+            <div className="grid gap-3 md:grid-cols-2">
+              {slots.map((slot) => (
+                <div key={slot.id} className="rounded-md border border-space-line/25 bg-black/20 px-4 py-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
+                      {DOMAIN_LABEL[slot.domain]}
+                    </p>
+                    <StatusPill tone="ember">{slot.pill}</StatusPill>
+                  </div>
+                  <p className="mt-2 text-sm font-semibold text-white">{slot.title}</p>
+                  <p className="mt-2 text-sm leading-6 text-slate-400">{slot.note}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        <div className="mt-10 border-t border-space-line/20 pt-4">
+          <button
+            type="button"
+            aria-expanded={schemaOpen}
+            onClick={() => setSchemaOpen((open) => !open)}
+            className="text-sm text-slate-400 underline decoration-space-line/50 underline-offset-4 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+          >
+            {schemaOpen ? "Hide ledger schema" : "Ledger schema"}
+          </button>
+          {schemaOpen ? (
+            <pre className="mt-3 overflow-x-auto rounded-md border border-space-line/25 bg-black/30 p-4 text-xs leading-6 text-slate-200">
+              {JSON.stringify(
+                {
+                  home: ledger.home,
+                  channels: ledger.channels,
+                  entries: ledger.entries.map((entry) => entry.id),
+                  plannedSeries: ledger.plannedSeries.slots.map((slot) => slot.id),
+                },
+                null,
+                2,
+              )}
+            </pre>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function LedgerCard({
+  entry,
+  view,
+  onViewChange,
+}: {
+  entry: LedgerEntry;
+  view: LedgerView;
+  onViewChange: (view: LedgerView) => void;
+}) {
+  return (
+    <SurfaceCard>
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+        <div className="max-w-3xl">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
+              {entry.label} · {DOMAIN_LABEL[entry.domain]}
+            </p>
+            <StatusPill tone={entry.pill === "Live Q&A" ? "mint" : entry.pill === "Lab Note" ? "ember" : "signal"}>
+              {entry.pill}
+            </StatusPill>
+          </div>
+          <h3 className="mt-2 text-2xl font-semibold text-white">{entry.title}</h3>
+          <p className="mt-3 text-sm leading-7 text-slate-300">{entry.note}</p>
+        </div>
+      </div>
+
+      <div className="mt-5">
+        <ChoiceGroup
+          label={`${entry.label} view`}
+          value={view}
+          onChange={onViewChange}
+          options={[
+            { value: "executive", label: "Executive View" },
+            { value: "failure", label: "Failure Mode" },
+          ]}
+        />
+      </div>
+
+      {view === "executive" ? (
+        <div className="mt-5 space-y-4">
+          <Field label="Decision scope">{entry.executive.scope}</Field>
+          <Field label="Multiplier">{entry.executive.multiplier}</Field>
+          <Field label="Decision">{entry.executive.decision}</Field>
+        </div>
+      ) : (
+        <div className="mt-5">
+          <Field label="Failure mode">{entry.failureModeNote}</Field>
+        </div>
+      )}
+
+      <div className="mt-5 flex flex-wrap items-center gap-2">
+        {entry.youtubeId ? (
+          <ChannelLink href={`https://www.youtube.com/shorts/${entry.youtubeId}`} label="Watch on YouTube" />
+        ) : (
+          <ChannelLink href={ledger.channels.youtube} label="YouTube channel" />
+        )}
+        {entry.linkedinUrl ? <ChannelLink href={entry.linkedinUrl} label="LinkedIn" /> : null}
+        {entry.xUrl ? <ChannelLink href={entry.xUrl} label="X" /> : null}
+        {entry.eventUrl ? <ChannelLink href={entry.eventUrl} label="Event page" /> : null}
+      </div>
+    </SurfaceCard>
+  );
+}
+
+function Field({ label, children }: { label: string; children: string }) {
+  return (
+    <div className="border-t border-space-line/20 pt-4">
+      <p className="font-mission text-xs uppercase tracking-normal text-space-signal">{label}</p>
+      <p className="mt-2 text-sm leading-7 text-slate-200">{children}</p>
+    </div>
+  );
+}
+
+function ChannelLink({ href, label }: { href: string; label: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(
+        "rounded-full border border-space-line/40 px-3 py-1.5 text-sm text-sky-100 transition hover:border-space-signal hover:text-white",
+        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
+      )}
+    >
+      {label}
+    </a>
+  );
+}

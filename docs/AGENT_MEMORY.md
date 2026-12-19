@@ -74,7 +74,7 @@ Release gate:
 
 Core routes:
 
-- `/` - executive AI landing page.
+- `/` - on `main`, the executive AI landing page. On the `redesign-2027-prototype` preview branch, Pass 1 of the 2027 Hybrid + Social Hub homepage. Do not merge that prototype to `main` until Rahat chooses the direction.
 - `/about` - story, timeline, teaching, beliefs, and the North Star.
 - `/agentic-ux` - short teaser. The bridge story stays a placeholder.
 - `/mentoring` - free mentoring only. No paid booking link and no public email.
@@ -101,7 +101,9 @@ Shared code:
 - `website/src/components/brand/motion-system.tsx` - reusable motion variants, flip cards, loaders, and transitions.
 - `website/src/components/brand/mission-page.tsx` - reusable page heroes, telemetry strips, mission rails, signal matrices, and command CTAs.
 - `website/src/components/brand/personal-os.tsx` - future Personal OS components.
-- `website/src/components/landing/executive-landing-page.tsx` - homepage.
+- `website/src/components/landing/executive-landing-page.tsx` - homepage on `main`.
+- `website/src/components/redesign/` - 2027 Hybrid + Social Hub prototype components, used only on `redesign-2027-prototype`.
+- `website/content/ledger.json` - living proof ledger and planned 2027 short-video slots for that prototype.
 
 ## Design Rules
 

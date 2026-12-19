@@ -1,0 +1,29 @@
+# 2027 Hybrid + Social Hub prototype
+
+This note records Pass 1 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
+
+## What the preview homepage does
+
+The homepage on this branch is the Hybrid + Social Hub:
+
+1. Hero: humans direct, supervise, and verify AI agents.
+2. Live supervision lens, defaulting to Agentic UX, then Robotics, Healthcare, and Space Exploration.
+3. Human escalation gate with waiting, approved, and held states, plus a provenance diff.
+4. Autonomy dial from L0 Human-Led through L3 Physical-Digital Loop.
+5. Living proof ledger backed by `website/content/ledger.json`, with LinkedIn, X, and YouTube as outbound channels.
+
+## Public anchors
+
+- RFC-01 Agent Change Provenance Standard, labeled Proposed RFC.
+- TALK-01 Leaders After Hours with CNCF Dallas on Wednesday, January 27, 2027, labeled Live Q&A. Event page: `https://luma.com/ra19jyyy`.
+- LAB-01 vibe-manufacturing builder note from December 18, 2026, labeled Lab Note. No result is claimed yet.
+- MODEL-01 Forward-Deployed Agent Rollout Contract, labeled Operating-model draft.
+
+Planned 2027 short-video slots sit in a compact series strip. They are not published videos.
+
+## Boundaries
+
+- Bio wording stays "Staff Software Engineer at Apple". Team work stays "with a team".
+- Contact stays LinkedIn: `https://www.linkedin.com/in/rahatkh`.
+- Existing routes stay live. `/vision` stays out of the sitemap.
+- Space exploration, robotics, and healthcare remain directions. Gate scenarios are illustrative patterns, not shipped deployments.

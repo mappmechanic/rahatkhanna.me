@@ -27,6 +27,7 @@ Do not publish job-search goals. Public pages stay on agentic UX, agent reliabil
 - Career arc.
 - What Rahat builds.
 - Speaking, writing, impact, and contact.
+- On the `redesign-2027-prototype` preview branch only: Hybrid + Social Hub with a live supervision lens, autonomy dial, and living proof ledger. Keep `/vision` live and out of `sitemap.xml`. Do not merge the prototype until Rahat chooses the direction.
 
 `/design-system`
 

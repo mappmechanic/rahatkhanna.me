@@ -1,0 +1,177 @@
+"use client";
+
+import { ChoiceGroup } from "@/components/redesign/choice-group";
+import { StatusPill } from "@/components/redesign/status-pill";
+import { Eyebrow, SurfaceCard } from "@/components/brand/primitives";
+import {
+  HUB_DOMAINS,
+  HUB_HERO,
+  type HubDomain,
+  type HubGate,
+} from "@/content/hybrid-hub";
+import { cn } from "@/lib/utils";
+
+const gateTone: Record<HubGate, string> = {
+  waiting: "border-space-ember/40 bg-space-ember/10 text-space-ember",
+  approved: "border-space-mint/40 bg-space-mint/10 text-space-mint",
+  held: "border-space-line/40 bg-space-signal/10 text-sky-100",
+};
+
+const gateLabel: Record<HubGate, string> = {
+  waiting: "Waiting for a person",
+  approved: "Approved",
+  held: "Held",
+};
+
+export function SupervisionHero({
+  domain,
+  gate,
+  inspect,
+  onDomainChange,
+  onGateChange,
+  onInspectChange,
+}: {
+  domain: HubDomain;
+  gate: HubGate;
+  inspect: boolean;
+  onDomainChange: (domain: HubDomain) => void;
+  onGateChange: (gate: HubGate) => void;
+  onInspectChange: (inspect: boolean) => void;
+}) {
+  const hero = HUB_HERO[domain];
+  const showProvenance = inspect || gate === "held";
+
+  return (
+    <section id="supervision" className="relative overflow-hidden px-6 py-16 md:px-10 md:py-20">
+      <div className="mx-auto max-w-7xl">
+        <Eyebrow>Live supervision</Eyebrow>
+        <h2 className="max-w-4xl text-3xl font-semibold text-white md:text-5xl">
+          See the work, stop at the gate, and inspect what changed.
+        </h2>
+        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
+          Each lens runs an illustrative supervision contract. A person approves, holds, or inspects provenance before the action is treated as released.
+        </p>
+
+        <div className="mt-8">
+          <p id="domain-lens-label" className="font-mission mb-3 text-xs uppercase tracking-normal text-space-signal">
+            Domain lens
+          </p>
+          <ChoiceGroup
+            label="Domain lens"
+            labelledBy="domain-lens-label"
+            value={domain}
+            onChange={onDomainChange}
+            options={HUB_DOMAINS.map((item) => ({ value: item.id, label: item.label }))}
+          />
+        </div>
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
+          <SurfaceCard className="space-y-6">
+            <div className="flex flex-wrap items-center gap-2">
+              <p className="font-mission text-xs uppercase tracking-normal text-space-ember">{hero.label}</p>
+              <StatusPill tone={hero.pill === "Direction" ? "ember" : "muted"}>{hero.pill}</StatusPill>
+            </div>
+            <p className="text-2xl font-semibold leading-snug text-white">{hero.question}</p>
+            <Field label="What the person sees while the agent works">{hero.sees}</Field>
+            <Field label="When it stops and asks">{hero.stops}</Field>
+            <Field label="What proves it did the job">{hero.proves}</Field>
+          </SurfaceCard>
+
+          <div className="space-y-6">
+            <SurfaceCard>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Human escalation gate</p>
+                  <StatusPill tone="ember">Illustrative pattern</StatusPill>
+                </div>
+                <span className={cn("rounded-full border px-3 py-1 text-xs font-medium", gateTone[gate])}>
+                  {gateLabel[gate]}
+                </span>
+              </div>
+              <p className="mt-4 text-base leading-7 text-slate-200">{hero.scenario}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  aria-pressed={gate === "approved"}
+                  onClick={() => onGateChange("approved")}
+                  className="rounded-md bg-space-signal px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+                >
+                  Approve
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={gate === "held"}
+                  onClick={() => onGateChange("held")}
+                  className="rounded-md border border-space-line/50 bg-space-panel/70 px-4 py-2 text-sm font-semibold text-white transition hover:border-space-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+                >
+                  Hold
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={inspect}
+                  aria-expanded={showProvenance}
+                  onClick={() => onInspectChange(!inspect)}
+                  className="rounded-md border border-space-line/40 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+                >
+                  {inspect ? "Hide provenance" : "Inspect provenance"}
+                </button>
+                {gate !== "waiting" ? (
+                  <button
+                    type="button"
+                    onClick={() => onGateChange("waiting")}
+                    className="rounded-md border border-space-line/40 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+                  >
+                    Return to waiting
+                  </button>
+                ) : null}
+              </div>
+              <p className="mt-5 text-sm leading-7 text-slate-300" aria-live="polite">
+                {gate === "waiting" ? hero.waiting : gate === "approved" ? hero.approved : hero.held}
+              </p>
+            </SurfaceCard>
+
+            {showProvenance ? (
+              <SurfaceCard>
+                <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Provenance diff</p>
+                <p className="mt-3 text-sm leading-7 text-slate-400">
+                  What changed, why it changed, and the source behind the held or released wording.
+                </p>
+                <div className="mt-5 grid gap-4">
+                  <DiffRow label="Before" body={hero.provenance.was} />
+                  <DiffRow label="After" body={hero.provenance.now} />
+                  <DiffRow label="Why" body={hero.provenance.why} />
+                  <DiffRow label="Source" body={hero.provenance.source} />
+                </div>
+              </SurfaceCard>
+            ) : (
+              <SurfaceCard>
+                <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Provenance diff</p>
+                <p className="mt-3 text-sm leading-7 text-slate-400">
+                  Inspect provenance to see what changed, why, and the source. Hold also opens this record.
+                </p>
+              </SurfaceCard>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Field({ label, children }: { label: string; children: string }) {
+  return (
+    <div className="border-t border-space-line/20 pt-4">
+      <p className="font-mission text-xs uppercase tracking-normal text-space-signal">{label}</p>
+      <p className="mt-2 text-base leading-7 text-slate-200">{children}</p>
+    </div>
+  );
+}
+
+function DiffRow({ label, body }: { label: string; body: string }) {
+  return (
+    <div className="border-t border-space-line/20 pt-4">
+      <p className="font-mission text-xs uppercase tracking-normal text-space-ember">{label}</p>
+      <p className="mt-2 text-sm leading-7 text-slate-200">{body}</p>
+    </div>
+  );
+}
