@@ -39,9 +39,13 @@ export function Header() {
           : "border-transparent bg-transparent"
       )}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10">
-        <Link href="/" className="group flex items-center gap-3" onClick={() => setIsMenuOpen(false)}>
-          <span className="flex h-9 w-9 items-center justify-center rounded-md border border-space-line/40 bg-space-panel/90 text-sm font-semibold text-space-signal">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4 md:px-10">
+        <Link
+          href="/"
+          className="group flex min-h-11 items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+          onClick={() => setIsMenuOpen(false)}
+        >
+          <span className="flex h-11 w-11 items-center justify-center rounded-md border border-space-line/40 bg-space-panel/90 text-sm font-semibold text-space-signal">
             RK
           </span>
           <span className="rk-wordmark hidden text-sm font-semibold text-white sm:block">Rahat Khanna</span>
@@ -73,7 +77,7 @@ export function Header() {
           type="button"
           aria-label="Toggle navigation"
           aria-expanded={isMenuOpen}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-space-line/40 text-white lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-space-line/40 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal lg:hidden"
           onClick={() => setIsMenuOpen((current) => !current)}
         >
           {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}

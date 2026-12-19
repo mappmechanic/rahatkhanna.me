@@ -1,6 +1,6 @@
 # 2027 Hybrid + Social Hub prototype
 
-This note records Pass 1 through Pass 4 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
+This note records Pass 1 through Pass 6 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
 
 ## What the preview homepage does
 
@@ -30,3 +30,5 @@ Planned 2027 short-video slots sit in a compact series strip. They are not publi
 - About and Speaking stay one click away from the track record and ledger footer.
 - Pass 3 keeps gate state per lens, adds radiogroup keyboard navigation, 44px tap targets, and external-link affordances.
 - Pass 4 adds lens-to-ledger jumps, Healthcare clinician sign-off labeling, brighter secondary text, reduced-motion-safe controls, and homepage metadata aligned to the new H1.
+- Pass 5 locks homepage title, description, and the space override line.
+- Pass 6 keeps that copy locked and tightens selected/hover states, 360px layout, 44px tap targets, and homepage client weight by rendering the static hero and contact CTA on the server.

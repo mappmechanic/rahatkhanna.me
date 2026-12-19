@@ -24,7 +24,7 @@ export function ProofLedger({
   const slots = plannedSlotsFor(filter);
 
   return (
-    <section id="ledger" className="relative overflow-hidden px-6 py-14 md:px-10 md:py-20">
+    <section id="ledger" className="relative scroll-mt-24 overflow-hidden px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-7xl">
         <Eyebrow>Living proof ledger</Eyebrow>
         <h2 className="max-w-4xl text-3xl font-semibold text-white md:text-5xl">
@@ -78,7 +78,7 @@ export function ProofLedger({
             </div>
             <ol className="divide-y divide-space-line/35 overflow-hidden rounded-md border border-space-line/45 bg-black/20">
               {slots.map((slot) => (
-                <li key={slot.id} className="grid gap-3 px-4 py-4 md:grid-cols-[10rem_1fr] md:items-start md:gap-6">
+                <li key={slot.id} className="grid gap-3 px-3 py-4 sm:px-4 md:grid-cols-[10rem_1fr] md:items-start md:gap-6">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
                       {DOMAIN_LABEL[slot.domain]}
@@ -105,14 +105,14 @@ export function ProofLedger({
             Founder and CTO history, the Packt book, and past talks:{" "}
             <Link
               href="/about"
-              className="inline-flex min-h-11 items-center text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
             >
               About
             </Link>
             {" · "}
             <Link
               href="/speaking"
-              className="inline-flex min-h-11 items-center text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
             >
               Speaking
             </Link>
@@ -155,7 +155,7 @@ function LedgerCard({
   onViewChange: (view: LedgerView) => void;
 }) {
   return (
-    <SurfaceCard>
+    <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-3xl">
           <div className="flex flex-wrap items-center gap-2">
@@ -176,6 +176,7 @@ function LedgerCard({
           label={`${entry.label} view`}
           value={view}
           onChange={onViewChange}
+          className="grid grid-cols-2 sm:flex"
           options={[
             { value: "executive", label: "Executive View" },
             { value: "failure", label: "Failure Mode" },
@@ -225,7 +226,7 @@ function ChannelLink({ href, label }: { href: string; label: string }) {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-space-line/55 px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:text-white",
+        "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-space-line/55 px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none",
       )}
     >

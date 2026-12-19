@@ -1,3 +1,5 @@
+import { CommandCTA } from "@/components/brand/mission-page";
+import { HomeHero } from "@/components/redesign/home-hero";
 import { HybridHubPage } from "@/components/redesign/hybrid-hub-page";
 import { adpListProfileUrl, confirmedHeadshotSrc } from "@/content/pending";
 import { descriptions, homeTitle, pageMeta, siteUrl } from "@/lib/seo";
@@ -36,7 +38,17 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <HybridHubPage />
+      <div className="space-field">
+        <HomeHero />
+        <HybridHubPage />
+        <CommandCTA
+          label="CONTACT"
+          title="The best way to reach me is LinkedIn."
+          body="I read every message."
+          href="/contact"
+          action="Start a conversation"
+        />
+      </div>
     </>
   );
 }

@@ -15,12 +15,14 @@ export function ChoiceGroup<T extends string>({
   options,
   onChange,
   labelledBy,
+  className,
 }: {
   label: string;
   value: T;
   options: ChoiceOption<T>[];
   onChange: (value: T) => void;
   labelledBy?: string;
+  className?: string;
 }) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const index = Math.max(
@@ -57,7 +59,7 @@ export function ChoiceGroup<T extends string>({
       aria-label={labelledBy ? undefined : label}
       aria-labelledby={labelledBy}
       onKeyDown={onKeyDown}
-      className="flex flex-wrap gap-2"
+      className={cn("flex flex-wrap gap-2", className)}
     >
       {options.map((option, optionIndex) => {
         const selected = option.value === value;
@@ -73,11 +75,11 @@ export function ChoiceGroup<T extends string>({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={cn(
-              "inline-flex min-h-11 items-center justify-center rounded-md border px-3 py-2 text-sm font-medium transition motion-reduce:transition-none",
+              "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border px-3 py-2 text-sm font-medium transition motion-reduce:transition-none",
               "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
               selected
                 ? "border-space-signal bg-space-signal text-slate-950 shadow-signal"
-                : "border-space-line/55 bg-space-panel/80 text-slate-100 hover:border-space-signal hover:text-white",
+                : "border-space-line/55 bg-space-panel/80 text-slate-100 hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
             )}
           >
             {option.label}

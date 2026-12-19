@@ -60,7 +60,7 @@ export function AutonomyDial({
   };
 
   return (
-    <section id="autonomy" className="relative overflow-hidden bg-black/20 px-6 py-14 md:px-10 md:py-20">
+    <section id="autonomy" className="relative scroll-mt-24 overflow-hidden bg-black/20 px-4 py-12 sm:px-6 sm:py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-7xl">
         <Eyebrow>Autonomy dial</Eyebrow>
         <h2 className="max-w-4xl text-3xl font-semibold text-white md:text-5xl">
@@ -78,7 +78,7 @@ export function AutonomyDial({
             role="radiogroup"
             aria-labelledby="autonomy-level-label"
             onKeyDown={onTrackKeyDown}
-            className="grid gap-2 sm:grid-cols-4"
+            className="grid grid-cols-2 gap-2 sm:grid-cols-4"
           >
             {LEVEL_ORDER.map((id, step) => {
               const selected = id === level;
@@ -98,7 +98,7 @@ export function AutonomyDial({
                     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
                     selected
                       ? "border-space-signal bg-space-signal text-slate-950 shadow-signal"
-                      : "border-space-line/55 bg-space-panel/80 text-slate-100 hover:border-space-signal hover:text-white",
+                      : "border-space-line/55 bg-space-panel/80 text-slate-100 hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
                   )}
                 >
                   <span className="font-mission text-xs uppercase tracking-normal">{LEVELS[id].shortLabel}</span>
@@ -125,7 +125,7 @@ export function AutonomyDial({
           ))}
         </div>
 
-        <div className="mt-8 telemetry-panel p-5">
+        <div className="mt-8 telemetry-panel border-space-line/45 p-4 sm:p-5">
           <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Track record</p>
           <p className="mt-2 text-sm leading-7 text-slate-300">
             Public web experiences for music.apple.com, classical.music.apple.com, and apps.apple.com, built with a team.
@@ -137,7 +137,7 @@ export function AutonomyDial({
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-space-line/55 px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-space-line/55 px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:bg-space-signal/10 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none"
               >
                 {item.label}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -149,14 +149,14 @@ export function AutonomyDial({
             Founder and CTO history, the Packt book, and past talks:{" "}
             <Link
               href="/about"
-              className="inline-flex min-h-11 items-center text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
             >
               About
             </Link>
             {" · "}
             <Link
               href="/speaking"
-              className="inline-flex min-h-11 items-center text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
             >
               Speaking
             </Link>
@@ -164,7 +164,7 @@ export function AutonomyDial({
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[1.05fr_.95fr]">
-          <SurfaceCard>
+          <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
             <p className="font-mission text-xs uppercase tracking-normal text-space-ember">
               {spec.label} · {spec.name}
             </p>
@@ -175,7 +175,7 @@ export function AutonomyDial({
             <Field label="Public artifact">{spec.artifact}</Field>
           </SurfaceCard>
 
-          <SurfaceCard>
+          <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
             <div className="flex flex-wrap items-center gap-2">
               <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
                 Current lens at {spec.shortLabel}
@@ -210,7 +210,7 @@ export function AutonomyDial({
                     key={item.id}
                     className={cn(
                       "border-t border-space-line/20 pt-4",
-                      active && "rounded-md border border-space-signal/40 bg-space-signal/5 px-4 pb-4",
+                      active && "rounded-md border border-space-signal/70 bg-space-signal/10 px-3 pb-4 sm:px-4",
                     )}
                   >
                     <p className="font-mission text-xs uppercase tracking-normal text-space-ember">

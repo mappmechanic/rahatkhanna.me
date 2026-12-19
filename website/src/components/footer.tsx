@@ -5,11 +5,11 @@ import { showVideoLetter } from "@/content/pending";
 import { footerLinks, publicSafetyNote } from "@/lib/site-data";
 
 const linkClassName =
-  "inline-flex min-h-11 items-center rounded-md border border-space-line/45 px-3 py-2 text-sm text-slate-200 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none";
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border border-space-line/45 px-3 py-2 text-sm text-slate-200 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none";
 
 export function Footer() {
   return (
-    <footer className="border-t border-space-line/20 bg-space-void px-6 py-10 md:px-10">
+    <footer className="border-t border-space-line/20 bg-space-void px-4 py-10 sm:px-6 md:px-10">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
           <Link href="/" className="inline-flex min-h-11 items-center text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal">Rahat Khanna</Link>
