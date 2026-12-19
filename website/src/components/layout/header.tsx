@@ -63,6 +63,7 @@ export function Header() {
                 "inline-flex min-h-11 items-center rounded-md px-3 py-2 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none",
                 isActive(item.href) && "bg-white/10 text-white"
               )}
+              aria-current={isActive(item.href) ? "page" : undefined}
             >
               {item.label}
             </Link>
@@ -99,6 +100,7 @@ export function Header() {
                   "inline-flex min-h-11 items-center rounded-md px-3 py-3 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none",
                   isActive(item.href) && "bg-white/10 text-white"
                 )}
+                aria-current={isActive(item.href) ? "page" : undefined}
               >
                 {item.label}
               </Link>
