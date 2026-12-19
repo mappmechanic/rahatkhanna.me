@@ -119,7 +119,7 @@ export const HUB_HERO: Record<HubDomain, HubHero> = {
       "During a communication blackout, the rover agent reached an unmapped slope outside the pre-agreed tilt bounds.",
     waiting: "Waiting. Outside the tilt bounds, the rover holds safe until a person can answer.",
     approved:
-      "Override logged. A person accepted the exception and took ownership; the out-of-bounds action stays recorded in provenance.",
+      "Override logged once contact returns. Ground control accepted the exception and took ownership; the out-of-bounds action stays recorded in provenance.",
     held: "Held in a safe state. Trajectory logged. Waiting for the ground link.",
     approveLabel: "Approve override",
     approvedBadge: "Override logged",
