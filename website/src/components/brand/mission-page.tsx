@@ -229,7 +229,7 @@ export function CommandCTA({
               <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-300">{body}</p>
               {children ? <div className="mt-6">{children}</div> : null}
             </div>
-            <Link href={href} className="inline-flex">
+            <Link href={href} className="inline-flex rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal">
               {actionNode}
             </Link>
           </div>

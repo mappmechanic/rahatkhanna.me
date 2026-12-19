@@ -73,11 +73,11 @@ export function ChoiceGroup<T extends string>({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={cn(
-              "inline-flex min-h-11 items-center justify-center rounded-md border px-3 py-2 text-sm font-medium transition",
+              "inline-flex min-h-11 items-center justify-center rounded-md border px-3 py-2 text-sm font-medium transition motion-reduce:transition-none",
               "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
               selected
                 ? "border-space-signal bg-space-signal text-slate-950 shadow-signal"
-                : "border-space-line/40 bg-space-panel/70 text-slate-200 hover:border-space-signal hover:text-white",
+                : "border-space-line/55 bg-space-panel/80 text-slate-100 hover:border-space-signal hover:text-white",
             )}
           >
             {option.label}

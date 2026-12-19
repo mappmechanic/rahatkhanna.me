@@ -22,6 +22,8 @@ export type HubHero = {
   waiting: string;
   approved: string;
   held: string;
+  approveLabel: string;
+  approvedBadge: string;
   provenance: ProvenanceDiff;
 };
 
@@ -53,7 +55,9 @@ export const HUB_HERO: Record<HubDomain, HubHero> = {
     waiting: "Waiting. The merge stays closed until a person inspects the missing end-state check.",
     approved:
       "Override logged. A person accepted the exception and took ownership; the missing check stays recorded in provenance.",
-    held: "Held. The merge does not proceed. Inspect provenance surfaces the missing end-state eval.",
+    held: "Held. The merge does not proceed. The missing end-state eval stays recorded in provenance.",
+    approveLabel: "Approve override",
+    approvedBadge: "Override logged",
     provenance: {
       was: "Unit tests passed, so the agent treats the change as ready to merge.",
       now: "The change stays unmerged until the end state is checked, not only the unit-test reply.",
@@ -74,6 +78,8 @@ export const HUB_HERO: Record<HubDomain, HubHero> = {
     approved:
       "Override logged. A person accepted the exception and took ownership; the thin wall stays recorded in provenance.",
     held: "Held before slicing. The part does not reach the printer until a person reviews the wall thickness against the tested print tolerance.",
+    approveLabel: "Approve override",
+    approvedBadge: "Override logged",
     provenance: {
       was: "The model produced an STL, so the next step is to slice and print.",
       now: "Hold before slicing. Compare the planned walls with the tested print tolerance, then inspect the physical part.",
@@ -93,6 +99,8 @@ export const HUB_HERO: Record<HubDomain, HubHero> = {
     approved:
       "Clinician sign-off recorded. Sources, dosage uncertainty, and the clinician's decision stay attached to the flag.",
     held: "Held. Routed to clinician sign-off with sources and uncertainty. The agent does not decide care.",
+    approveLabel: "Clinician sign-off",
+    approvedBadge: "Clinician sign-off",
     provenance: {
       was: "The agent issued a confident interaction flag and treated it as a care decision.",
       now: "The flag waits for a clinician, with sources and the uncertain dosage shown.",
@@ -108,11 +116,13 @@ export const HUB_HERO: Record<HubDomain, HubHero> = {
     stops: "Outside those bounds, it holds in a safe state and waits for a person, however long the reply takes.",
     proves: "A recorded end state, checked against the bounds, reviewable once contact returns.",
     scenario:
-      "During a comms blackout, the rover agent reached an unmapped slope outside the pre-agreed tilt bounds.",
-    waiting: "Waiting. Outside the tilt bounds, the agent holds safe until a person can answer.",
+      "During a communication blackout, the rover agent reached an unmapped slope outside the pre-agreed tilt bounds.",
+    waiting: "Waiting. Outside the tilt bounds, the rover holds safe until a person can answer.",
     approved:
       "Override logged. A person accepted the exception and took ownership; the out-of-bounds action stays recorded in provenance.",
     held: "Held in a safe state. Trajectory logged. Waiting for the ground link.",
+    approveLabel: "Approve override",
+    approvedBadge: "Override logged",
     provenance: {
       was: "The agent continued across the unmapped slope because no person was on the link to stop it.",
       now: "Hold safe, log the trajectory, and wait for the ground link. The tilt bounds travel with the action.",

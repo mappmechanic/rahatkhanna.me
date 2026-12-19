@@ -24,11 +24,13 @@ export function AutonomyDial({
   level,
   onLevelChange,
   onDomainChange,
+  onLedgerJump,
 }: {
   domain: HubDomain;
   level: AutonomyLevel;
   onLevelChange: (level: AutonomyLevel) => void;
   onDomainChange: (domain: HubDomain) => void;
+  onLedgerJump: (domain: HubDomain) => void;
 }) {
   const spec = LEVELS[level];
   const index = LEVEL_ORDER.indexOf(level);
@@ -92,11 +94,11 @@ export function AutonomyDial({
                   tabIndex={selected ? 0 : -1}
                   onClick={() => onLevelChange(id)}
                   className={cn(
-                    "relative min-h-11 rounded-md border px-3 py-3 text-left transition",
+                    "relative min-h-11 rounded-md border px-3 py-3 text-left transition motion-reduce:transition-none",
                     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
                     selected
                       ? "border-space-signal bg-space-signal text-slate-950 shadow-signal"
-                      : "border-space-line/40 bg-space-panel/70 text-slate-200 hover:border-space-signal hover:text-white",
+                      : "border-space-line/55 bg-space-panel/80 text-slate-100 hover:border-space-signal hover:text-white",
                   )}
                 >
                   <span className="font-mission text-xs uppercase tracking-normal">{LEVELS[id].shortLabel}</span>
@@ -113,11 +115,11 @@ export function AutonomyDial({
               <div
                 className={cn(
                   "h-2.5 w-2.5 shrink-0 rounded-full border",
-                  step <= index ? "border-space-signal bg-space-signal" : "border-space-line/40 bg-transparent",
+                  step <= index ? "border-space-signal bg-space-signal" : "border-space-line/55 bg-transparent",
                 )}
               />
               {step < LEVEL_ORDER.length - 1 ? (
-                <div className={cn("h-0.5 flex-1 rounded-full", step < index ? "bg-space-signal" : "bg-space-line/25")} />
+                <div className={cn("h-0.5 flex-1 rounded-full", step < index ? "bg-space-signal" : "bg-space-line/45")} />
               ) : null}
             </div>
           ))}
@@ -135,7 +137,7 @@ export function AutonomyDial({
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-space-line/40 px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-space-line/55 px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none"
               >
                 {item.label}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -143,7 +145,7 @@ export function AutonomyDial({
               </a>
             ))}
           </div>
-          <p className="mt-4 text-sm leading-6 text-slate-400">
+          <p className="mt-4 text-sm leading-6 text-slate-300">
             Founder and CTO history, the Packt book, and past talks:{" "}
             <Link
               href="/about"
@@ -182,6 +184,13 @@ export function AutonomyDial({
             </div>
             <p className="mt-3 text-lg font-semibold text-white">{DOMAIN_LABEL[domain]}</p>
             <p className="mt-2 text-sm leading-7 text-slate-200">{HUB_LEVEL_DOMAIN[level][domain]}</p>
+            <a
+              href="#ledger"
+              onClick={() => onLedgerJump(domain)}
+              className="mt-4 inline-flex min-h-11 items-center text-sm text-sky-100 underline decoration-space-line/60 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+            >
+              See matching proof in the ledger
+            </a>
 
             <div className="mt-5">
               <p className="font-mission mb-3 text-xs uppercase tracking-normal text-space-signal">Cross-read domains</p>

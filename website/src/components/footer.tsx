@@ -4,16 +4,17 @@ import { VideoLetterSignup } from "@/components/video-letter-signup";
 import { showVideoLetter } from "@/content/pending";
 import { footerLinks, publicSafetyNote } from "@/lib/site-data";
 
-const linkClassName = "rounded-md border border-space-line/30 px-3 py-2 text-sm text-slate-300 transition hover:border-space-signal hover:text-white";
+const linkClassName =
+  "inline-flex min-h-11 items-center rounded-md border border-space-line/45 px-3 py-2 text-sm text-slate-200 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none";
 
 export function Footer() {
   return (
     <footer className="border-t border-space-line/20 bg-space-void px-6 py-10 md:px-10">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
-          <Link href="/" className="text-sm font-semibold text-white">Rahat Khanna</Link>
-          <p className="mt-2 text-sm text-slate-400">Agentic UX, agent reliability, and evals.</p>
-          <p className="mt-3 max-w-2xl text-xs leading-5 text-slate-400">{publicSafetyNote}</p>
+          <Link href="/" className="inline-flex min-h-11 items-center text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal">Rahat Khanna</Link>
+          <p className="mt-2 text-sm text-slate-300">Agentic UX, agent reliability, and evals.</p>
+          <p className="mt-3 max-w-2xl text-xs leading-5 text-slate-300">{publicSafetyNote}</p>
           {showVideoLetter ? <VideoLetterSignup variant="compact" /> : null}
         </div>
         <div className="flex flex-wrap gap-3">

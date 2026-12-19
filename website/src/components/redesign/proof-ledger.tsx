@@ -11,8 +11,13 @@ import { DOMAIN_LABEL, HUB_FILTERS, type HubFilter, type LedgerView } from "@/co
 import { ledger, ledgerEntriesFor, plannedSlotsFor, type LedgerEntry } from "@/content/ledger";
 import { cn } from "@/lib/utils";
 
-export function ProofLedger() {
-  const [filter, setFilter] = useState<HubFilter>("all");
+export function ProofLedger({
+  filter,
+  onFilterChange,
+}: {
+  filter: HubFilter;
+  onFilterChange: (filter: HubFilter) => void;
+}) {
   const [views, setViews] = useState<Record<string, LedgerView>>({});
   const [schemaOpen, setSchemaOpen] = useState(false);
   const entries = ledgerEntriesFor(filter);
@@ -43,20 +48,26 @@ export function ProofLedger() {
             label="Domain filter"
             labelledBy="ledger-filter-label"
             value={filter}
-            onChange={setFilter}
+            onChange={onFilterChange}
             options={HUB_FILTERS.map((item) => ({ value: item.id, label: item.label }))}
           />
         </div>
 
         <div className="mt-10 space-y-4">
-          {entries.map((entry) => (
-            <LedgerCard
-              key={entry.id}
-              entry={entry}
-              view={views[entry.id] ?? "executive"}
-              onViewChange={(view) => setViews((current) => ({ ...current, [entry.id]: view }))}
-            />
-          ))}
+          {entries.length > 0 ? (
+            entries.map((entry) => (
+              <LedgerCard
+                key={entry.id}
+                entry={entry}
+                view={views[entry.id] ?? "executive"}
+                onViewChange={(view) => setViews((current) => ({ ...current, [entry.id]: view }))}
+              />
+            ))
+          ) : (
+            <p className="text-sm leading-7 text-slate-300">
+              No published ledger entry is listed for this lens yet. The planned 2027 slot below is the current public placeholder. Use All to see every proof card.
+            </p>
+          )}
         </div>
 
         {slots.length > 0 ? (
@@ -65,9 +76,9 @@ export function ProofLedger() {
               <h3 className="text-xl font-semibold text-white">{ledger.plannedSeries.title}</h3>
               <StatusPill tone="ember">Planned 2027</StatusPill>
             </div>
-            <ol className="divide-y divide-space-line/20 overflow-hidden rounded-md border border-space-line/25 bg-black/20">
+            <ol className="divide-y divide-space-line/35 overflow-hidden rounded-md border border-space-line/45 bg-black/20">
               {slots.map((slot) => (
-                <li key={slot.id} className="grid gap-2 px-4 py-4 md:grid-cols-[10rem_1fr] md:items-start md:gap-6">
+                <li key={slot.id} className="grid gap-3 px-4 py-4 md:grid-cols-[10rem_1fr] md:items-start md:gap-6">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
                       {DOMAIN_LABEL[slot.domain]}
@@ -76,7 +87,12 @@ export function ProofLedger() {
                   </div>
                   <div>
                     <p className="text-sm font-semibold text-white">{slot.title}</p>
-                    <p className="mt-1 text-sm leading-6 text-slate-400">{slot.note}</p>
+                    <p className="mt-1 text-sm leading-6 text-slate-300">{slot.note}</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      <ChannelLink href={ledger.channels.youtube} label="YouTube Shorts" />
+                      <ChannelLink href={ledger.channels.linkedin} label="LinkedIn" />
+                      <ChannelLink href={ledger.channels.x} label="X" />
+                    </div>
                   </div>
                 </li>
               ))}
@@ -85,7 +101,7 @@ export function ProofLedger() {
         ) : null}
 
         <div className="mt-10 border-t border-space-line/20 pt-4">
-          <p className="mb-3 text-sm leading-6 text-slate-400">
+          <p className="mb-3 text-sm leading-6 text-slate-300">
             Founder and CTO history, the Packt book, and past talks:{" "}
             <Link
               href="/about"
@@ -105,7 +121,7 @@ export function ProofLedger() {
             type="button"
             aria-expanded={schemaOpen}
             onClick={() => setSchemaOpen((open) => !open)}
-            className="inline-flex min-h-11 items-center text-sm text-slate-400 underline decoration-space-line/50 underline-offset-4 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+            className="inline-flex min-h-11 items-center text-sm text-slate-300 underline decoration-space-line/60 underline-offset-4 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none"
           >
             {schemaOpen ? "Hide ledger schema" : "Ledger schema"}
           </button>
@@ -209,8 +225,8 @@ function ChannelLink({ href, label }: { href: string; label: string }) {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-space-line/40 px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:text-white",
-        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
+        "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-space-line/55 px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:text-white",
+        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none",
       )}
     >
       {label}

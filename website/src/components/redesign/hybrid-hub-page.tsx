@@ -8,7 +8,7 @@ import { AutonomyDial } from "@/components/redesign/autonomy-dial";
 import { ProofLedger } from "@/components/redesign/proof-ledger";
 import { SupervisionHero } from "@/components/redesign/supervision-hero";
 import { CommandCTA } from "@/components/brand/mission-page";
-import type { AutonomyLevel, HubDomain, HubGate } from "@/content/hybrid-hub";
+import type { AutonomyLevel, HubDomain, HubFilter, HubGate } from "@/content/hybrid-hub";
 
 const emptyGates: Record<HubDomain, HubGate> = {
   agentic: "waiting",
@@ -29,6 +29,16 @@ export function HybridHubPage() {
   const [gates, setGates] = useState<Record<HubDomain, HubGate>>(emptyGates);
   const [inspects, setInspects] = useState<Record<HubDomain, boolean>>(emptyInspect);
   const [level, setLevel] = useState<AutonomyLevel>("l1");
+  const [ledgerFilter, setLedgerFilter] = useState<HubFilter>("all");
+
+  const chooseDomain = (next: HubDomain) => {
+    setDomain(next);
+  };
+
+  const jumpToLedger = (next: HubDomain) => {
+    setDomain(next);
+    setLedgerFilter(next);
+  };
 
   return (
     <div className="space-field">
@@ -48,13 +58,13 @@ export function HybridHubPage() {
           <div className="mt-7 flex flex-col gap-3 sm:flex-row md:mt-8">
             <a
               href="#supervision"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none"
             >
               Try the supervision lens <ArrowRight className="h-4 w-4" />
             </a>
             <Link
               href="/contact"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-space-line/50 bg-space-panel/70 px-5 py-3 text-sm font-semibold text-white transition hover:border-space-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-space-line/55 bg-space-panel/80 px-5 py-3 text-sm font-semibold text-white transition hover:border-space-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none"
             >
               Invite me to speak
             </Link>
@@ -66,17 +76,19 @@ export function HybridHubPage() {
         domain={domain}
         gate={gates[domain]}
         inspect={inspects[domain]}
-        onDomainChange={setDomain}
+        onDomainChange={chooseDomain}
         onGateChange={(gate) => setGates((current) => ({ ...current, [domain]: gate }))}
         onInspectChange={(inspect) => setInspects((current) => ({ ...current, [domain]: inspect }))}
+        onLedgerJump={jumpToLedger}
       />
       <AutonomyDial
         domain={domain}
         level={level}
         onLevelChange={setLevel}
-        onDomainChange={setDomain}
+        onDomainChange={chooseDomain}
+        onLedgerJump={jumpToLedger}
       />
-      <ProofLedger />
+      <ProofLedger filter={ledgerFilter} onFilterChange={setLedgerFilter} />
 
       <CommandCTA
         label="CONTACT"

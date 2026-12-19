@@ -23,6 +23,9 @@ const gateLabel: Record<HubGate, string> = {
   held: "Held",
 };
 
+const focusRing =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none";
+
 export function SupervisionHero({
   domain,
   gate,
@@ -30,6 +33,7 @@ export function SupervisionHero({
   onDomainChange,
   onGateChange,
   onInspectChange,
+  onLedgerJump,
 }: {
   domain: HubDomain;
   gate: HubGate;
@@ -37,10 +41,12 @@ export function SupervisionHero({
   onDomainChange: (domain: HubDomain) => void;
   onGateChange: (gate: HubGate) => void;
   onInspectChange: (inspect: boolean) => void;
+  onLedgerJump: (domain: HubDomain) => void;
 }) {
   const hero = HUB_HERO[domain];
   const showProvenance = inspect || gate === "held" || gate === "approved";
-  const liveStatus = `${hero.label} lens. ${gateLabel[gate]}. ${
+  const statusBadge = gate === "approved" ? hero.approvedBadge : gateLabel[gate];
+  const liveStatus = `${hero.label} lens. ${statusBadge}. ${
     gate === "waiting" ? hero.waiting : gate === "approved" ? hero.approved : hero.held
   }`;
 
@@ -51,9 +57,24 @@ export function SupervisionHero({
         <h2 className="max-w-4xl text-3xl font-semibold text-white md:text-5xl">
           See the work, stop at the gate, and inspect what changed.
         </h2>
-        <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 md:text-lg md:leading-8">
-          Each lens keeps its own gate. Hold is the default catch. Approve records a human override. Provenance stays inspectable.
+        <p className="mt-5 max-w-3xl text-base leading-7 text-slate-200 md:text-lg md:leading-8">
+          Each lens keeps its own gate. Hold is the default catch. The secondary action records a human override or a clinician sign-off. Provenance stays inspectable.
         </p>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <a
+            href="#ledger"
+            onClick={() => onLedgerJump(domain)}
+            className={`inline-flex min-h-11 items-center text-sm text-sky-100 underline decoration-space-line/60 underline-offset-4 hover:text-white ${focusRing}`}
+          >
+            See matching proof in the ledger
+          </a>
+          <a
+            href="#autonomy"
+            className={`inline-flex min-h-11 items-center text-sm text-sky-100 underline decoration-space-line/60 underline-offset-4 hover:text-white ${focusRing}`}
+          >
+            See this lens on the autonomy dial
+          </a>
+        </div>
 
         <div className="mt-8">
           <p id="domain-lens-label" className="font-mission mb-3 text-xs uppercase tracking-normal text-space-signal">
@@ -88,7 +109,7 @@ export function SupervisionHero({
                   <StatusPill tone="ember">Illustrative pattern</StatusPill>
                 </div>
                 <span className={cn("rounded-full border px-3 py-1 text-xs font-medium", gateTone[gate])}>
-                  {gateLabel[gate]}
+                  {statusBadge}
                 </span>
               </div>
               <p className="mt-4 text-base leading-7 text-slate-200">{hero.scenario}</p>
@@ -99,7 +120,7 @@ export function SupervisionHero({
                   onClick={() => onGateChange("held")}
                   className={cn(
                     "inline-flex min-h-11 items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition",
-                    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
+                    focusRing,
                     gate === "held"
                       ? "bg-space-signal text-slate-950 shadow-signal"
                       : "bg-space-signal text-slate-950 hover:bg-sky-300",
@@ -113,13 +134,13 @@ export function SupervisionHero({
                   onClick={() => onGateChange("approved")}
                   className={cn(
                     "inline-flex min-h-11 items-center justify-center rounded-md border px-4 py-2 text-sm font-semibold transition",
-                    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
+                    focusRing,
                     gate === "approved"
                       ? "border-space-mint bg-space-mint/15 text-space-mint"
                       : "border-space-line/50 bg-space-panel/70 text-white hover:border-space-mint",
                   )}
                 >
-                  Approve override
+                  {hero.approveLabel}
                 </button>
                 <button
                   type="button"
@@ -128,7 +149,7 @@ export function SupervisionHero({
                   onClick={() => onInspectChange(!inspect)}
                   className={cn(
                     "inline-flex min-h-11 items-center justify-center rounded-md border px-4 py-2 text-sm font-medium transition",
-                    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
+                    focusRing,
                     inspect
                       ? "border-space-ember/50 bg-space-ember/10 text-space-ember"
                       : "border-space-line/40 text-slate-200 hover:border-space-signal hover:text-white",
@@ -140,7 +161,7 @@ export function SupervisionHero({
                   <button
                     type="button"
                     onClick={() => onGateChange("waiting")}
-                    className="inline-flex min-h-11 items-center justify-center rounded-md border border-space-line/40 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+                    className={`inline-flex min-h-11 items-center justify-center rounded-md border border-space-line/55 px-4 py-2 text-sm font-medium text-slate-100 transition hover:border-space-signal hover:text-white ${focusRing}`}
                   >
                     Return to waiting
                   </button>
@@ -154,7 +175,7 @@ export function SupervisionHero({
             {showProvenance ? (
               <SurfaceCard>
                 <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Provenance diff</p>
-                <p className="mt-3 text-sm leading-7 text-slate-400">
+                <p className="mt-3 text-sm leading-7 text-slate-300">
                   What changed, why it changed, and the source behind the held or released wording.
                 </p>
                 <div className="mt-5 grid gap-4">
@@ -167,8 +188,8 @@ export function SupervisionHero({
             ) : (
               <SurfaceCard>
                 <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Provenance diff</p>
-                <p className="mt-3 text-sm leading-7 text-slate-400">
-                  Inspect provenance to see what changed, why, and the source. Hold and override also open this record.
+                <p className="mt-3 text-sm leading-7 text-slate-300">
+                  Inspect provenance to see what changed, why, and the source. Hold and the secondary action also open this record.
                 </p>
               </SurfaceCard>
             )}

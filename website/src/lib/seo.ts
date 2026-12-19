@@ -14,7 +14,7 @@ export const ogImage = {
 const pageImages: Record<string, { url: string; alt: string }> = {
   "/": {
     url: "/og/home.png",
-    alt: "Rahat Khanna. Agent reliability, evals, and the UX of trust. Agentic UX Builder.",
+    alt: "Rahat Khanna. I design how humans direct, supervise, and verify AI agents.",
   },
   "/about": {
     url: "/og/about.png",
@@ -47,7 +47,7 @@ const pageImages: Record<string, { url: string; alt: string }> = {
 };
 
 export const descriptions = {
-  home: "I build agents you can trust, and the interfaces you use to direct them. I am an Agentic UX Builder.",
+  home: "I design how humans direct, supervise, and verify AI agents. Staff Software Engineer at Apple. Building the trust layer for agentic UX, from software workflows today to robotics, healthcare, and space.",
   about:
     "I have built for the web since I was a teenager. I am a Staff Software Engineer at Apple, and I work on what a person needs to see when an agent acts.",
   agenticUx:
@@ -68,7 +68,7 @@ export const descriptions = {
   landingPrototype: "I keep this motion prototype private. It is not part of the public site.",
 } as const;
 
-export const homeTitle = "Agent reliability, evals, and the UX of trust | Agentic UX Builder";
+export const homeTitle = "I design how humans direct, supervise, and verify AI agents. | Agentic UX Builder";
 
 const privateRobots: Metadata["robots"] = {
   index: false,

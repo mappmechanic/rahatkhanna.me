@@ -10,7 +10,7 @@ import { Footer } from "@/components/footer";
 // Analytics
 import { Analytics } from "@vercel/analytics/react"
 
-import { descriptions, homeTitle, ogImage, ogImagePath, siteUrl } from "@/lib/seo";
+import { descriptions, homeTitle, siteUrl } from "@/lib/seo";
 
 const isProduction = process.env.VERCEL_ENV === "production";
 
@@ -34,13 +34,13 @@ export const metadata: Metadata = {
     url: siteUrl,
     siteName: "Rahat Khanna",
     type: "website",
-    images: [ogImage],
+    images: [{ url: "/og/home.png", width: 1200, height: 630, alt: "Rahat Khanna. I design how humans direct, supervise, and verify AI agents." }],
   },
   twitter: {
     card: "summary_large_image",
     title: homeTitle,
     description: descriptions.home,
-    images: [ogImagePath],
+    images: ["/og/home.png"],
   },
   appleWebApp: {
     capable: true,
