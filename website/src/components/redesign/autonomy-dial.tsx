@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef, type KeyboardEvent } from "react";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 import { ChoiceGroup } from "@/components/redesign/choice-group";
 import { StatusPill } from "@/components/redesign/status-pill";
@@ -21,50 +23,103 @@ export function AutonomyDial({
   domain,
   level,
   onLevelChange,
+  onDomainChange,
 }: {
   domain: HubDomain;
   level: AutonomyLevel;
   onLevelChange: (level: AutonomyLevel) => void;
+  onDomainChange: (domain: HubDomain) => void;
 }) {
   const spec = LEVELS[level];
   const index = LEVEL_ORDER.indexOf(level);
+  const stepRefs = useRef<Array<HTMLButtonElement | null>>([]);
+
+  const moveLevel = (nextIndex: number) => {
+    const next = LEVEL_ORDER[nextIndex];
+    if (!next) return;
+    onLevelChange(next);
+    stepRefs.current[nextIndex]?.focus();
+  };
+
+  const onTrackKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      event.preventDefault();
+      moveLevel(Math.min(LEVEL_ORDER.length - 1, index + 1));
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      event.preventDefault();
+      moveLevel(Math.max(0, index - 1));
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      moveLevel(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      moveLevel(LEVEL_ORDER.length - 1);
+    }
+  };
 
   return (
-    <section id="autonomy" className="relative overflow-hidden bg-black/20 px-6 py-16 md:px-10 md:py-20">
+    <section id="autonomy" className="relative overflow-hidden bg-black/20 px-6 py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-7xl">
         <Eyebrow>Autonomy dial</Eyebrow>
         <h2 className="max-w-4xl text-3xl font-semibold text-white md:text-5xl">
           Trust boundaries change with the operating model.
         </h2>
-        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
-          Move from human-led work to a physical-digital loop. Each level names the decision scope, the escalation trigger, the failure mode, and how that boundary carries into each domain.
+        <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 md:text-lg md:leading-8">
+          Move from human-led work to a physical-digital loop. Each level names scope, boundary, failure mode, and how that boundary carries into the current lens.
         </p>
 
         <div className="mt-8">
           <p id="autonomy-level-label" className="font-mission mb-3 text-xs uppercase tracking-normal text-space-signal">
             Operating model
           </p>
-          <ChoiceGroup
-            label="Operating model"
-            labelledBy="autonomy-level-label"
-            value={level}
-            onChange={onLevelChange}
-            options={LEVEL_ORDER.map((id) => ({
-              value: id,
-              label: `${LEVELS[id].shortLabel} ${LEVELS[id].name}`,
-            }))}
-          />
+          <div
+            role="radiogroup"
+            aria-labelledby="autonomy-level-label"
+            onKeyDown={onTrackKeyDown}
+            className="grid gap-2 sm:grid-cols-4"
+          >
+            {LEVEL_ORDER.map((id, step) => {
+              const selected = id === level;
+              return (
+                <button
+                  key={id}
+                  ref={(node) => {
+                    stepRefs.current[step] = node;
+                  }}
+                  type="button"
+                  role="radio"
+                  aria-checked={selected}
+                  tabIndex={selected ? 0 : -1}
+                  onClick={() => onLevelChange(id)}
+                  className={cn(
+                    "relative min-h-11 rounded-md border px-3 py-3 text-left transition",
+                    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
+                    selected
+                      ? "border-space-signal bg-space-signal text-slate-950 shadow-signal"
+                      : "border-space-line/40 bg-space-panel/70 text-slate-200 hover:border-space-signal hover:text-white",
+                  )}
+                >
+                  <span className="font-mission text-xs uppercase tracking-normal">{LEVELS[id].shortLabel}</span>
+                  <span className="mt-1 block text-sm font-semibold">{LEVELS[id].name}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="mt-6 flex gap-2" aria-hidden="true">
+        <div className="mt-5 flex items-center gap-2" aria-hidden="true">
           {LEVEL_ORDER.map((id, step) => (
-            <div
-              key={id}
-              className={cn(
-                "h-1.5 flex-1 rounded-full",
-                step <= index ? "bg-space-signal" : "bg-space-line/25",
-              )}
-            />
+            <div key={id} className="flex flex-1 items-center gap-2">
+              <div
+                className={cn(
+                  "h-2.5 w-2.5 shrink-0 rounded-full border",
+                  step <= index ? "border-space-signal bg-space-signal" : "border-space-line/40 bg-transparent",
+                )}
+              />
+              {step < LEVEL_ORDER.length - 1 ? (
+                <div className={cn("h-0.5 flex-1 rounded-full", step < index ? "bg-space-signal" : "bg-space-line/25")} />
+              ) : null}
+            </div>
           ))}
         </div>
 
@@ -80,19 +135,27 @@ export function AutonomyDial({
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full border border-space-line/40 px-3 py-1.5 text-sm text-sky-100 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-space-line/40 px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
               >
                 {item.label}
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="sr-only">opens in a new tab</span>
               </a>
             ))}
           </div>
           <p className="mt-4 text-sm leading-6 text-slate-400">
             Founder and CTO history, the Packt book, and past talks:{" "}
-            <Link href="/about" className="text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white">
+            <Link
+              href="/about"
+              className="inline-flex min-h-11 items-center text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+            >
               About
             </Link>
             {" · "}
-            <Link href="/speaking" className="text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white">
+            <Link
+              href="/speaking"
+              className="inline-flex min-h-11 items-center text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+            >
               Speaking
             </Link>
           </p>
@@ -104,8 +167,8 @@ export function AutonomyDial({
               {spec.label} · {spec.name}
             </p>
             <p className="mt-3 text-2xl font-semibold leading-snug text-white">{spec.thesis}</p>
-            <Field label="Decision scope">{spec.scope}</Field>
-            <Field label="Escalation trigger">{spec.boundary}</Field>
+            <Field label="Scope">{spec.scope}</Field>
+            <Field label="Boundary">{spec.boundary}</Field>
             <Field label="Failure mode">{spec.failure}</Field>
             <Field label="Public artifact">{spec.artifact}</Field>
           </SurfaceCard>
@@ -113,13 +176,23 @@ export function AutonomyDial({
           <SurfaceCard>
             <div className="flex flex-wrap items-center gap-2">
               <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
-                How this level carries into each domain
+                Current lens at {spec.shortLabel}
               </p>
               <StatusPill tone="ember">Direction</StatusPill>
             </div>
-            <p className="mt-3 text-sm leading-7 text-slate-400">
-              The domain chosen in the supervision lens is marked.
-            </p>
+            <p className="mt-3 text-lg font-semibold text-white">{DOMAIN_LABEL[domain]}</p>
+            <p className="mt-2 text-sm leading-7 text-slate-200">{HUB_LEVEL_DOMAIN[level][domain]}</p>
+
+            <div className="mt-5">
+              <p className="font-mission mb-3 text-xs uppercase tracking-normal text-space-signal">Cross-read domains</p>
+              <ChoiceGroup
+                label="Cross-read domains"
+                value={domain}
+                onChange={onDomainChange}
+                options={HUB_DOMAINS.map((item) => ({ value: item.id, label: item.label }))}
+              />
+            </div>
+
             <div className="mt-5 space-y-4">
               {HUB_DOMAINS.map((item) => {
                 const active = item.id === domain;

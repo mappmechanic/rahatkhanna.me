@@ -14,12 +14,12 @@ import { cn } from "@/lib/utils";
 const gateTone: Record<HubGate, string> = {
   waiting: "border-space-ember/40 bg-space-ember/10 text-space-ember",
   approved: "border-space-mint/40 bg-space-mint/10 text-space-mint",
-  held: "border-space-line/40 bg-space-signal/10 text-sky-100",
+  held: "border-space-signal/40 bg-space-signal/10 text-sky-100",
 };
 
 const gateLabel: Record<HubGate, string> = {
   waiting: "Waiting for a person",
-  approved: "Approved",
+  approved: "Override logged",
   held: "Held",
 };
 
@@ -40,16 +40,19 @@ export function SupervisionHero({
 }) {
   const hero = HUB_HERO[domain];
   const showProvenance = inspect || gate === "held" || gate === "approved";
+  const liveStatus = `${hero.label} lens. ${gateLabel[gate]}. ${
+    gate === "waiting" ? hero.waiting : gate === "approved" ? hero.approved : hero.held
+  }`;
 
   return (
-    <section id="supervision" className="relative overflow-hidden px-6 py-16 md:px-10 md:py-20">
+    <section id="supervision" className="relative overflow-hidden px-6 py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-7xl">
         <Eyebrow>Live supervision</Eyebrow>
         <h2 className="max-w-4xl text-3xl font-semibold text-white md:text-5xl">
           See the work, stop at the gate, and inspect what changed.
         </h2>
-        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
-          Each lens runs an illustrative supervision contract. A person holds, overrides, or inspects provenance before the action is treated as released.
+        <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 md:text-lg md:leading-8">
+          Each lens keeps its own gate. Hold is the default catch. Approve records a human override. Provenance stays inspectable.
         </p>
 
         <div className="mt-8">
@@ -94,7 +97,13 @@ export function SupervisionHero({
                   type="button"
                   aria-pressed={gate === "held"}
                   onClick={() => onGateChange("held")}
-                  className="rounded-md bg-space-signal px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+                  className={cn(
+                    "inline-flex min-h-11 items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition",
+                    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
+                    gate === "held"
+                      ? "bg-space-signal text-slate-950 shadow-signal"
+                      : "bg-space-signal text-slate-950 hover:bg-sky-300",
+                  )}
                 >
                   Hold
                 </button>
@@ -102,16 +111,28 @@ export function SupervisionHero({
                   type="button"
                   aria-pressed={gate === "approved"}
                   onClick={() => onGateChange("approved")}
-                  className="rounded-md border border-space-line/50 bg-space-panel/70 px-4 py-2 text-sm font-semibold text-white transition hover:border-space-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+                  className={cn(
+                    "inline-flex min-h-11 items-center justify-center rounded-md border px-4 py-2 text-sm font-semibold transition",
+                    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
+                    gate === "approved"
+                      ? "border-space-mint bg-space-mint/15 text-space-mint"
+                      : "border-space-line/50 bg-space-panel/70 text-white hover:border-space-mint",
+                  )}
                 >
-                  Approve
+                  Approve override
                 </button>
                 <button
                   type="button"
                   aria-pressed={inspect}
                   aria-expanded={showProvenance}
                   onClick={() => onInspectChange(!inspect)}
-                  className="rounded-md border border-space-line/40 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+                  className={cn(
+                    "inline-flex min-h-11 items-center justify-center rounded-md border px-4 py-2 text-sm font-medium transition",
+                    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
+                    inspect
+                      ? "border-space-ember/50 bg-space-ember/10 text-space-ember"
+                      : "border-space-line/40 text-slate-200 hover:border-space-signal hover:text-white",
+                  )}
                 >
                   {inspect ? "Hide provenance" : "Inspect provenance"}
                 </button>
@@ -119,14 +140,14 @@ export function SupervisionHero({
                   <button
                     type="button"
                     onClick={() => onGateChange("waiting")}
-                    className="rounded-md border border-space-line/40 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+                    className="inline-flex min-h-11 items-center justify-center rounded-md border border-space-line/40 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-space-signal hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
                   >
                     Return to waiting
                   </button>
                 ) : null}
               </div>
               <p className="mt-5 text-sm leading-7 text-slate-300" aria-live="polite">
-                {gate === "waiting" ? hero.waiting : gate === "approved" ? hero.approved : hero.held}
+                {liveStatus}
               </p>
             </SurfaceCard>
 
@@ -147,7 +168,7 @@ export function SupervisionHero({
               <SurfaceCard>
                 <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Provenance diff</p>
                 <p className="mt-3 text-sm leading-7 text-slate-400">
-                  Inspect provenance to see what changed, why, and the source. Hold also opens this record.
+                  Inspect provenance to see what changed, why, and the source. Hold and override also open this record.
                 </p>
               </SurfaceCard>
             )}

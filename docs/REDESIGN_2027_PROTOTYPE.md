@@ -1,6 +1,6 @@
 # 2027 Hybrid + Social Hub prototype
 
-This note records Pass 1 and Pass 2 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
+This note records Pass 1 through Pass 3 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
 
 ## What the preview homepage does
 
@@ -28,3 +28,4 @@ Planned 2027 short-video slots sit in a compact series strip. They are not publi
 - Existing routes stay live. `/vision` stays out of the sitemap.
 - Space exploration, robotics, and healthcare remain directions. Gate scenarios are illustrative patterns, not shipped deployments.
 - About and Speaking stay one click away from the track record and ledger footer.
+- Pass 3 keeps gate state per lens, adds radiogroup keyboard navigation, 44px tap targets, and external-link affordances.

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
 import { ChoiceGroup } from "@/components/redesign/choice-group";
 import { StatusPill } from "@/components/redesign/status-pill";
@@ -18,13 +19,13 @@ export function ProofLedger() {
   const slots = plannedSlotsFor(filter);
 
   return (
-    <section id="ledger" className="relative overflow-hidden px-6 py-16 md:px-10 md:py-20">
+    <section id="ledger" className="relative overflow-hidden px-6 py-14 md:px-10 md:py-20">
       <div className="mx-auto max-w-7xl">
         <Eyebrow>Living proof ledger</Eyebrow>
         <h2 className="max-w-4xl text-3xl font-semibold text-white md:text-5xl">
           Proof lives here. Social channels point back.
         </h2>
-        <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
+        <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 md:text-lg md:leading-8">
           rahatkhanna.me is the home for each piece of proof. LinkedIn, X, and YouTube point back to it. Videos play on YouTube, so this site does not host or serve video files.
         </p>
 
@@ -64,31 +65,39 @@ export function ProofLedger() {
               <h3 className="text-xl font-semibold text-white">{ledger.plannedSeries.title}</h3>
               <StatusPill tone="ember">Planned 2027</StatusPill>
             </div>
-            <div className="grid gap-3 md:grid-cols-2">
+            <ol className="divide-y divide-space-line/20 overflow-hidden rounded-md border border-space-line/25 bg-black/20">
               {slots.map((slot) => (
-                <div key={slot.id} className="rounded-md border border-space-line/25 bg-black/20 px-4 py-4">
+                <li key={slot.id} className="grid gap-2 px-4 py-4 md:grid-cols-[10rem_1fr] md:items-start md:gap-6">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
                       {DOMAIN_LABEL[slot.domain]}
                     </p>
                     <StatusPill tone="ember">{slot.pill}</StatusPill>
                   </div>
-                  <p className="mt-2 text-sm font-semibold text-white">{slot.title}</p>
-                  <p className="mt-2 text-sm leading-6 text-slate-400">{slot.note}</p>
-                </div>
+                  <div>
+                    <p className="text-sm font-semibold text-white">{slot.title}</p>
+                    <p className="mt-1 text-sm leading-6 text-slate-400">{slot.note}</p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         ) : null}
 
         <div className="mt-10 border-t border-space-line/20 pt-4">
           <p className="mb-3 text-sm leading-6 text-slate-400">
             Founder and CTO history, the Packt book, and past talks:{" "}
-            <Link href="/about" className="text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white">
+            <Link
+              href="/about"
+              className="inline-flex min-h-11 items-center text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+            >
               About
             </Link>
             {" · "}
-            <Link href="/speaking" className="text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white">
+            <Link
+              href="/speaking"
+              className="inline-flex min-h-11 items-center text-sky-100 underline decoration-space-line/50 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+            >
               Speaking
             </Link>
           </p>
@@ -96,7 +105,7 @@ export function ProofLedger() {
             type="button"
             aria-expanded={schemaOpen}
             onClick={() => setSchemaOpen((open) => !open)}
-            className="text-sm text-slate-400 underline decoration-space-line/50 underline-offset-4 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+            className="inline-flex min-h-11 items-center text-sm text-slate-400 underline decoration-space-line/50 underline-offset-4 transition hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
           >
             {schemaOpen ? "Hide ledger schema" : "Ledger schema"}
           </button>
@@ -200,11 +209,13 @@ function ChannelLink({ href, label }: { href: string; label: string }) {
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "rounded-full border border-space-line/40 px-3 py-1.5 text-sm text-sky-100 transition hover:border-space-signal hover:text-white",
+        "inline-flex min-h-11 items-center gap-1.5 rounded-full border border-space-line/40 px-3 py-2 text-sm text-sky-100 transition hover:border-space-signal hover:text-white",
         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
       )}
     >
       {label}
+      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+      <span className="sr-only">opens in a new tab</span>
     </a>
   );
 }

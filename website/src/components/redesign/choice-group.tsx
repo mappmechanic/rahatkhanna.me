@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef, type KeyboardEvent } from "react";
+
 import { cn } from "@/lib/utils";
 
 type ChoiceOption<T extends string> = {
@@ -20,26 +22,61 @@ export function ChoiceGroup<T extends string>({
   onChange: (value: T) => void;
   labelledBy?: string;
 }) {
+  const refs = useRef<Array<HTMLButtonElement | null>>([]);
+  const index = Math.max(
+    0,
+    options.findIndex((option) => option.value === value),
+  );
+
+  const move = (nextIndex: number) => {
+    const option = options[nextIndex];
+    if (!option) return;
+    onChange(option.value);
+    refs.current[nextIndex]?.focus();
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+      event.preventDefault();
+      move((index + 1) % options.length);
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+      event.preventDefault();
+      move((index - 1 + options.length) % options.length);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      move(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      move(options.length - 1);
+    }
+  };
+
   return (
     <div
-      role="group"
+      role="radiogroup"
       aria-label={labelledBy ? undefined : label}
       aria-labelledby={labelledBy}
+      onKeyDown={onKeyDown}
       className="flex flex-wrap gap-2"
     >
-      {options.map((option) => {
+      {options.map((option, optionIndex) => {
         const selected = option.value === value;
         return (
           <button
             key={option.value}
+            ref={(node) => {
+              refs.current[optionIndex] = node;
+            }}
             type="button"
-            aria-pressed={selected}
+            role="radio"
+            aria-checked={selected}
+            tabIndex={selected ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={cn(
-              "rounded-md border px-3 py-2 text-sm font-medium transition",
+              "inline-flex min-h-11 items-center justify-center rounded-md border px-3 py-2 text-sm font-medium transition",
               "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
               selected
-                ? "border-space-signal bg-space-signal text-slate-950"
+                ? "border-space-signal bg-space-signal text-slate-950 shadow-signal"
                 : "border-space-line/40 bg-space-panel/70 text-slate-200 hover:border-space-signal hover:text-white",
             )}
           >
