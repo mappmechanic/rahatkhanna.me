@@ -39,7 +39,10 @@ export function Header() {
           : "border-transparent bg-transparent"
       )}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4 md:px-10">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 sm:py-3 md:px-10 [@media(max-height:450px)]:py-2"
+      >
         <Link
           href="/"
           className="group flex min-h-11 items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
@@ -51,7 +54,7 @@ export function Header() {
           <span className="rk-wordmark hidden text-sm font-semibold text-white sm:block">Rahat Khanna</span>
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden min-w-0 flex-1 flex-wrap items-center justify-end gap-1 lg:flex">
           {pageLinks.map((item) => (
             <Link
               key={item.href}

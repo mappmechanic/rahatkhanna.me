@@ -60,25 +60,6 @@ export function SupervisionHero({
         <p className="mt-5 max-w-3xl text-base leading-7 text-slate-200 md:text-lg md:leading-8">
           Each lens keeps its own gate. Hold is the default catch. The secondary action records a human override or a clinician sign-off. Provenance stays inspectable.
         </p>
-        <div className="mt-5 flex flex-wrap gap-3">
-          <a
-            href="#ledger-results"
-            onClick={(event) => {
-              event.preventDefault();
-              onLedgerJump(domain);
-            }}
-            className={`inline-flex min-h-11 items-center text-sm text-sky-100 underline decoration-space-line/60 underline-offset-4 hover:text-white ${focusRing}`}
-          >
-            See matching proof in the ledger
-          </a>
-          <a
-            href="#autonomy"
-            className={`inline-flex min-h-11 items-center text-sm text-sky-100 underline decoration-space-line/60 underline-offset-4 hover:text-white ${focusRing}`}
-          >
-            See this lens on the autonomy dial
-          </a>
-        </div>
-
         <div className="mt-8">
           <p id="domain-lens-label" className="font-mission mb-3 text-xs uppercase tracking-normal text-space-signal">
             Domain lens
@@ -203,6 +184,25 @@ export function SupervisionHero({
               </div>
             </SurfaceCard>
           </div>
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href="#ledger-results"
+            onClick={(event) => {
+              event.preventDefault();
+              onLedgerJump(domain);
+            }}
+            className={`inline-flex min-h-11 items-center text-sm text-sky-100 underline decoration-space-line/60 underline-offset-4 hover:text-white ${focusRing}`}
+          >
+            See matching proof in the ledger
+          </a>
+          <a
+            href="#autonomy"
+            className={`inline-flex min-h-11 items-center text-sm text-sky-100 underline decoration-space-line/60 underline-offset-4 hover:text-white ${focusRing}`}
+          >
+            See this lens on the autonomy dial
+          </a>
         </div>
       </div>
     </section>

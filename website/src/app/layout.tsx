@@ -5,6 +5,7 @@ import "./globals.css";
 
 // Components
 import { Header } from "@/components/layout/header";
+import { SkipLink } from "@/components/layout/skip-link";
 import { Footer } from "@/components/footer";
 
 // Analytics
@@ -73,8 +74,9 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body className="flex min-h-screen flex-col bg-background">
+        <SkipLink />
         <Header />
-        <main className="flex-grow">
+        <main id="main-content" tabIndex={-1} className="flex-grow scroll-mt-28 outline-none">
           {children}
         </main>
         <Footer />
