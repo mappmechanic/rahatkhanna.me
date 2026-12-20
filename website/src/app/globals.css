@@ -392,6 +392,15 @@
   min-width: 44px;
 }
 
+.ledger-series-pills {
+  gap: 0.375rem;
+}
+
+.ledger-series-pills a {
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+}
+
 .ledger-view-toggle [role="radio"] {
   border-radius: 0;
   border-width: 0;
@@ -474,6 +483,14 @@
   .ledger-proof-card [data-ledger-view="failure"] {
     border-left-color: #fbbf24;
   }
+
+  .ledger-series-card .border-l-2 {
+    border-left-color: #fbbf24;
+  }
+
+  .ledger-series-card .telemetry-panel {
+    border-color: #7dd3fc;
+  }
 }
 
 @media (forced-colors: active) {
@@ -507,7 +524,8 @@
     color: HighlightText !important;
   }
 
-  .ledger-proof-card .border-l-2 {
+  .ledger-proof-card .border-l-2,
+  .ledger-series-card .border-l-2 {
     border-left-color: CanvasText;
   }
 }
@@ -631,7 +649,8 @@
   }
 
   .telemetry-panel,
-  #ledger-planned li {
+  #ledger-planned li,
+  .ledger-series-card {
     break-inside: avoid;
     page-break-inside: avoid;
     border: 1px solid #bbb !important;

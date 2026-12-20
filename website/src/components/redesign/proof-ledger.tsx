@@ -89,24 +89,29 @@ export function ProofLedger({
                 <h3 className="text-xl font-semibold text-white">{ledger.plannedSeries.title}</h3>
                 <StatusPill tone="ember">Planned 2027</StatusPill>
               </div>
-              <ol className="divide-y divide-space-line/35 overflow-hidden rounded-md border border-space-line bg-black/20">
+              <ol className={cn("grid gap-4", slots.length > 1 && "lg:grid-cols-2")}>
                 {slots.map((slot) => (
-                  <li key={slot.id} className="grid gap-3 px-3 py-4 sm:px-5 md:grid-cols-[10.5rem_1fr] md:items-start md:gap-5">
-                    <div className="flex flex-col items-start gap-2">
-                      <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
-                        {DOMAIN_LABEL[slot.domain]}
-                      </p>
-                      <StatusPill tone="ember">{slot.pill}</StatusPill>
-                    </div>
-                    <div>
-                      <p className="text-sm font-semibold text-white">{slot.title}</p>
-                      <p className="mt-1 text-sm leading-6 text-slate-300">{slot.note}</p>
-                      <div className="ledger-series-pills mt-3 flex flex-wrap items-center gap-2">
-                        <ChannelLink href={ledger.channels.youtube} label="YouTube Shorts" />
-                        <ChannelLink href={ledger.channels.linkedin} label="LinkedIn" />
-                        <ChannelLink href={ledger.channels.x} label="X" />
+                  <li key={slot.id} className="ledger-series-card h-full">
+                    <SurfaceCard className="flex h-full flex-col border-space-line/45 p-4 sm:p-5">
+                      <div className="flex h-full flex-1 flex-col border-l-2 border-space-ember/80 pl-3 sm:pl-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
+                            {DOMAIN_LABEL[slot.domain]}
+                          </p>
+                          <StatusPill tone="ember">{slot.pill}</StatusPill>
+                        </div>
+                        <p className="mt-3 text-sm font-semibold text-white">{slot.title}</p>
+                        <p className="mt-1 text-sm leading-6 text-slate-300">{slot.note}</p>
+                        <div className="ledger-series-pills mt-auto flex flex-wrap items-center gap-2 border-t border-space-line/20 pt-3">
+                          <ChannelLink
+                            href={slot.youtubeId ? `https://www.youtube.com/shorts/${slot.youtubeId}` : ledger.channels.youtube}
+                            label="YouTube Shorts"
+                          />
+                          <ChannelLink href={ledger.channels.linkedin} label="LinkedIn" />
+                          <ChannelLink href={ledger.channels.x} label="X" />
+                        </div>
                       </div>
-                    </div>
+                    </SurfaceCard>
                   </li>
                 ))}
               </ol>
