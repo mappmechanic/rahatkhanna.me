@@ -74,7 +74,7 @@ Release gate:
 
 Core routes:
 
-- `/` - on `main`, the executive AI landing page. On the `redesign-2027-prototype` preview branch, the 2027 Hybrid + Social Hub homepage through Pass 18. Copy is locked after Pass 5. Do not merge that prototype to `main` until Rahat chooses the direction.
+- `/` - on `main`, the executive AI landing page. On the `redesign-2027-prototype` preview branch, the 2027 Hybrid + Social Hub homepage through Pass 19. Copy is locked after Pass 5. Do not merge that prototype to `main` until Rahat chooses the direction.
 - `/about` - story, timeline, teaching, beliefs, and the North Star.
 - `/agentic-ux` - short teaser. The bridge story stays a placeholder.
 - `/mentoring` - free mentoring only. No paid booking link and no public email.

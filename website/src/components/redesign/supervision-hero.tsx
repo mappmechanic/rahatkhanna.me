@@ -158,6 +158,7 @@ export function SupervisionHero({
                     type="button"
                     onClick={() => {
                       onGateChange("waiting");
+                      onInspectChange(false);
                       holdRef.current?.focus();
                     }}
                     className={`inline-flex min-h-11 items-center justify-center rounded-md border border-space-line px-4 py-2 text-sm font-medium text-slate-100 transition hover:border-space-signal hover:bg-space-signal/10 hover:text-white ${focusRing}`}
