@@ -84,14 +84,14 @@ export function ProofLedger({
           </div>
 
           {slots.length > 0 ? (
-            <div id="ledger-planned" className={cn("scroll-mt-28", entries.length > 0 ? "mt-12" : "mt-6")} tabIndex={-1}>
+            <div id="ledger-planned" className={cn("scroll-mt-28", entries.length > 0 ? "mt-8" : "mt-6")} tabIndex={-1}>
               <div className="mb-4 flex flex-wrap items-center gap-2">
                 <h3 className="text-xl font-semibold text-white">{ledger.plannedSeries.title}</h3>
                 <StatusPill tone="ember">Planned 2027</StatusPill>
               </div>
               <ol className="divide-y divide-space-line/35 overflow-hidden rounded-md border border-space-line bg-black/20">
                 {slots.map((slot) => (
-                  <li key={slot.id} className="grid gap-3 px-3 py-4 sm:px-4 md:grid-cols-[11rem_1fr] md:items-start md:gap-6">
+                  <li key={slot.id} className="grid gap-3 px-4 py-4 sm:px-5 md:grid-cols-[11rem_1fr] md:items-start md:gap-6">
                     <div className="flex flex-col items-start gap-2">
                       <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
                         {DOMAIN_LABEL[slot.domain]}

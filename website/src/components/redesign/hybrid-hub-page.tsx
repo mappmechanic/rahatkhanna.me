@@ -28,6 +28,7 @@ export function HybridHubPage() {
   const [level, setLevel] = useState<AutonomyLevel>("l1");
   const [ledgerFilter, setLedgerFilter] = useState<HubFilter>("all");
   const pendingLedgerJump = useRef(false);
+  const arrivalTimer = useRef<number | null>(null);
 
   const chooseDomain = (next: HubDomain) => {
     setDomain(next);
@@ -45,11 +46,24 @@ export function HybridHubPage() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const targetId = ledgerFilter === "health" || ledgerFilter === "space" ? "ledger-planned" : "ledger-results";
     const target = document.getElementById(targetId);
+    const activeFilter = document.querySelector<HTMLElement>('#ledger [role="radio"][aria-checked="true"]');
+    activeFilter?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "nearest",
+      inline: "center",
+    });
     target?.scrollIntoView({
       behavior: reduceMotion ? "auto" : "smooth",
       block: "start",
     });
     target?.focus({ preventScroll: true });
+    if (target) {
+      if (arrivalTimer.current) window.clearTimeout(arrivalTimer.current);
+      document.getElementById("ledger-results")?.classList.remove("ledger-arrival");
+      document.getElementById("ledger-planned")?.classList.remove("ledger-arrival");
+      target.classList.add("ledger-arrival");
+      arrivalTimer.current = window.setTimeout(() => target.classList.remove("ledger-arrival"), reduceMotion ? 900 : 1600);
+    }
   }, [ledgerFilter]);
 
   return (

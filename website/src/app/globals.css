@@ -360,6 +360,26 @@
   }
 }
 
+.ledger-arrival {
+  outline: 2px solid hsl(var(--space-signal));
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ledger-arrival {
+    animation: ledger-arrival 1.4s ease-out;
+  }
+}
+
+@keyframes ledger-arrival {
+  0% {
+    outline-color: hsl(var(--space-signal));
+  }
+  100% {
+    outline-color: hsl(var(--space-signal) / 0.15);
+  }
+}
+
 @media (prefers-contrast: more) {
   .text-slate-200,
   .text-slate-300,

@@ -1,6 +1,6 @@
 # 2027 Hybrid + Social Hub prototype
 
-This note records Pass 1 through Pass 19 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
+This note records Pass 1 through Pass 20 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
 
 ## What the preview homepage does
 
@@ -45,3 +45,4 @@ Planned 2027 short-video slots sit in a compact series strip. They are not publi
 - Pass 17 keeps copy locked and aligns share-card metadata, adds a branded not-found page, and strengthens contrast only when `prefers-contrast: more` is set.
 - Pass 18 keeps copy locked and aligns canonical URLs, JSON-LD, and browser manifest chrome with the existing dark brand palette.
 - Pass 19 keeps copy locked and closes provenance when Return to waiting restores the gate, so the inspect control matches the waiting state.
+- Pass 20 keeps copy locked and sharpens gate-state borders, dial progression, and the ledger arrival highlight after a proof jump.

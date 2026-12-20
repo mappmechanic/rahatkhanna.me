@@ -19,6 +19,12 @@ const gateTone: Record<HubGate, string> = {
   held: "border-space-signal/40 bg-space-signal/10 text-sky-100",
 };
 
+const gateCardTone: Record<HubGate, string> = {
+  waiting: "border-space-ember/55",
+  held: "border-space-signal",
+  approved: "border-space-mint",
+};
+
 const gateLabel: Record<HubGate, string> = {
   waiting: "Waiting for a person",
   approved: "Override logged",
@@ -96,7 +102,7 @@ export function SupervisionHero({
           </SurfaceCard>
 
           <div className="space-y-6">
-            <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
+            <SurfaceCard className={cn("border p-4 sm:p-6", gateCardTone[gate])}>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Human escalation gate</p>
@@ -172,7 +178,7 @@ export function SupervisionHero({
               </p>
             </SurfaceCard>
 
-            <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
+            <SurfaceCard className={cn("border-space-line/45 p-4 sm:p-6", inspect && "border-space-signal/70")}>
               <div id="provenance-diff">
               <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Provenance diff</p>
               <div className="mt-3 grid">
@@ -238,9 +244,9 @@ function Field({ label, children }: { label: string; children: string }) {
 
 function DiffRow({ label, body }: { label: string; body: string }) {
   return (
-    <div className="border-t border-space-line/20 pt-4">
+    <div className="border-t border-space-line/35 pt-4">
       <p className="font-mission text-xs uppercase tracking-normal text-space-ember">{label}</p>
-      <p className="mt-2 text-sm leading-7 text-slate-200">{body}</p>
+      <p className="mt-2 border-l-2 border-space-line/50 pl-3 text-sm leading-7 text-slate-200">{body}</p>
     </div>
   );
 }

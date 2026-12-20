@@ -99,7 +99,7 @@ export function AutonomyDial({
                     "relative min-h-11 rounded-md border px-3 py-3 text-left transition motion-reduce:transition-none",
                     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
                     selected
-                      ? "border-space-signal bg-space-signal text-slate-950 shadow-signal"
+                      ? "border-space-signal bg-space-signal text-slate-950 shadow-signal outline outline-2 outline-offset-2 outline-space-signal/70"
                       : "border-space-line bg-space-panel/80 text-slate-100 hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
                   )}
                 >
@@ -116,12 +116,16 @@ export function AutonomyDial({
             <div key={id} className="flex flex-1 items-center gap-2">
               <div
                 className={cn(
-                  "h-2.5 w-2.5 shrink-0 rounded-full border",
-                  step <= index ? "border-space-signal bg-space-signal" : "border-space-line/55 bg-transparent",
+                  "shrink-0 rounded-full border",
+                  step === index
+                    ? "h-3.5 w-3.5 border-space-signal bg-space-signal outline outline-2 outline-offset-2 outline-space-signal/50"
+                    : step < index
+                      ? "h-2.5 w-2.5 border-space-signal bg-space-signal"
+                      : "h-2.5 w-2.5 border-space-line/70 bg-transparent",
                 )}
               />
               {step < LEVEL_ORDER.length - 1 ? (
-                <div className={cn("h-0.5 flex-1 rounded-full", step < index ? "bg-space-signal" : "bg-space-line/45")} />
+                <div className={cn("h-1 flex-1 rounded-full", step < index ? "bg-space-signal" : "bg-space-line/55")} />
               ) : null}
             </div>
           ))}
