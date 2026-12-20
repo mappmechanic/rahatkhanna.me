@@ -23,7 +23,8 @@ import {
   trainedDevelopersText,
   upcomingTalkText,
 } from "@/content/pending";
-import { descriptions, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { descriptions, pageMeta, siteUrl } from "@/lib/seo";
 import { internalTalkNote, speakingTopics } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMeta({
@@ -40,6 +41,15 @@ const pastTalks = [
 export default function SpeakingPage() {
   return (
     <div className="space-field min-h-screen">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Speaking | Rahat Khanna",
+          url: `${siteUrl}/speaking`,
+          description: descriptions.speaking,
+        }}
+      />
       <SectionShell
         title="Speaking"
         titleAs="h1"

@@ -1,7 +1,8 @@
 import { CommandCTA } from "@/components/brand/mission-page";
+import { JsonLd } from "@/components/json-ld";
 import { HomeHero } from "@/components/redesign/home-hero";
 import { HybridHubPage } from "@/components/redesign/hybrid-hub-page";
-import { adpListProfileUrl, confirmedHeadshotSrc } from "@/content/pending";
+import { confirmedHeadshotSrc } from "@/content/pending";
 import { descriptions, homeTitle, pageMeta, siteUrl } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -10,34 +11,36 @@ export const metadata = pageMeta({
   path: "/",
 });
 
-const personJsonLd = {
+const homeJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Rahat Khanna",
-  url: siteUrl,
-  jobTitle: "Staff Software Engineer",
-  ...(confirmedHeadshotSrc ? { image: `${siteUrl}${confirmedHeadshotSrc}` } : {}),
-  worksFor: {
-    "@type": "Organization",
-    name: "Apple",
-  },
-  sameAs: [
-    "https://www.linkedin.com/in/rahatkh",
-    "https://github.com/mappmechanic",
-    adpListProfileUrl,
-    "https://x.com/mappmechanic",
-    "https://www.youtube.com/@rahat-khanna",
+  "@graph": [
+    {
+      "@type": "Person",
+      name: "Rahat Khanna",
+      url: siteUrl,
+      jobTitle: "Staff Software Engineer at Apple",
+      description: descriptions.home,
+      ...(confirmedHeadshotSrc ? { image: `${siteUrl}${confirmedHeadshotSrc}` } : {}),
+      sameAs: [
+        "https://www.linkedin.com/in/rahatkh",
+        "https://github.com/mappmechanic",
+        "https://x.com/mappmechanic",
+        "https://www.youtube.com/@rahat-khanna",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      name: "Rahat Khanna",
+      url: siteUrl,
+      description: descriptions.home,
+    },
   ],
-  knowsAbout: ["Agentic UX", "AI Agent Evaluation", "Agent Observability"],
 };
 
 export default function Home() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-      />
+      <JsonLd data={homeJsonLd} />
       <div className="space-field">
         <HomeHero />
         <HybridHubPage />

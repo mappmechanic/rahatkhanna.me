@@ -39,6 +39,7 @@
     scroll-behavior: smooth;
     scroll-padding-top: calc(6.5rem + env(safe-area-inset-top, 0px));
     background: hsl(var(--background));
+    color-scheme: dark;
   }
 
   :focus-visible {
