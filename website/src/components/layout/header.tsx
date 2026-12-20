@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -12,6 +12,8 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname() ?? "";
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const menuRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,6 +33,19 @@ export function Header() {
     media.addEventListener("change", closeOnDesktop);
     return () => media.removeEventListener("change", closeOnDesktop);
   }, []);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const firstLink = menuRef.current?.querySelector<HTMLElement>("a");
+    firstLink?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setIsMenuOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isMenuOpen]);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -88,9 +103,11 @@ export function Header() {
         </Link>
 
         <button
+          ref={toggleRef}
           type="button"
-          aria-label="Toggle navigation"
+          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={isMenuOpen}
+          aria-controls="mobile-navigation"
           className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-space-line text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal lg:hidden"
           onClick={() => setIsMenuOpen((current) => !current)}
         >
@@ -98,33 +115,42 @@ export function Header() {
         </button>
       </nav>
 
-      {isMenuOpen ? (
-        <div className="max-h-[calc(100dvh-4.5rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] overflow-y-auto border-t border-space-line/20 bg-space-void/95 py-4 pl-[max(1.5rem,env(safe-area-inset-left,0px))] pr-[max(1.5rem,env(safe-area-inset-right,0px))] pb-[max(1rem,env(safe-area-inset-bottom,0px))] backdrop-blur-xl lg:hidden">
-          <div className="grid gap-2">
-            {pageLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsMenuOpen(false)}
-                className={cn(
-                  "inline-flex min-h-11 items-center rounded-md px-3 py-3 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none",
-                  isActive(item.href) && "bg-white/10 text-white"
-                )}
-                aria-current={isActive(item.href) ? "page" : undefined}
-              >
-                {item.label}
-              </Link>
-            ))}
+      <noscript>
+        <style>{`@media (max-width: 1023px) { #mobile-navigation.hidden { display: block !important; } }`}</style>
+      </noscript>
+
+      <div
+        ref={menuRef}
+        id="mobile-navigation"
+        className={cn(
+          !isMenuOpen && "hidden",
+          "max-h-[calc(100dvh-4.5rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] overflow-y-auto border-t border-space-line/20 bg-space-void/95 py-4 pl-[max(1.5rem,env(safe-area-inset-left,0px))] pr-[max(1.5rem,env(safe-area-inset-right,0px))] pb-[max(1rem,env(safe-area-inset-bottom,0px))] backdrop-blur-xl lg:hidden"
+        )}
+      >
+        <div className="grid gap-2">
+          {pageLinks.map((item) => (
             <Link
-              href={contactLink.href}
+              key={item.href}
+              href={item.href}
               onClick={() => setIsMenuOpen(false)}
-              className="mt-2 inline-flex min-h-11 items-center justify-center rounded-md bg-space-signal px-3 py-3 text-center text-sm font-semibold text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+              className={cn(
+                "inline-flex min-h-11 items-center rounded-md px-3 py-3 text-sm text-slate-300 transition hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none",
+                isActive(item.href) && "bg-white/10 text-white"
+              )}
+              aria-current={isActive(item.href) ? "page" : undefined}
             >
-              {contactLink.label}
+              {item.label}
             </Link>
-          </div>
+          ))}
+          <Link
+            href={contactLink.href}
+            onClick={() => setIsMenuOpen(false)}
+            className="mt-2 inline-flex min-h-11 items-center justify-center rounded-md bg-space-signal px-3 py-3 text-center text-sm font-semibold text-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+          >
+            {contactLink.label}
+          </Link>
         </div>
-      ) : null}
+      </div>
     </header>
   );
 }
