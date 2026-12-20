@@ -9,7 +9,7 @@ const linkClassName =
 
 export function Footer() {
   return (
-    <footer aria-label="Site" className="border-t border-space-line/20 bg-space-void px-4 py-10 sm:px-6 md:px-10">
+    <footer aria-label="Site" className="border-t border-space-line/20 bg-space-void pt-10 pb-[max(2.5rem,calc(2.5rem+env(safe-area-inset-bottom,0px)))] pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))] sm:pl-[max(1.5rem,env(safe-area-inset-left,0px))] sm:pr-[max(1.5rem,env(safe-area-inset-right,0px))] md:pl-[max(2.5rem,env(safe-area-inset-left,0px))] md:pr-[max(2.5rem,env(safe-area-inset-right,0px))]">
       <div className="mx-auto flex max-w-7xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div>
           <Link href="/" className="inline-flex min-h-11 items-center text-sm font-semibold text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal">Rahat Khanna</Link>

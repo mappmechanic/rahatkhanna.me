@@ -22,6 +22,16 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (media.matches) setIsMenuOpen(false);
+    };
+    closeOnDesktop();
+    media.addEventListener("change", closeOnDesktop);
+    return () => media.removeEventListener("change", closeOnDesktop);
+  }, []);
+
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
@@ -33,7 +43,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b transition duration-300",
+        "sticky top-0 z-50 border-b pt-[env(safe-area-inset-top,0px)] transition duration-300",
         isScrolled
           ? "border-space-line/20 bg-space-void/80 backdrop-blur-xl"
           : "border-transparent bg-transparent"
@@ -41,7 +51,7 @@ export function Header() {
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 sm:py-3 md:px-10 [@media(max-height:450px)]:py-2"
+        className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 py-2 pl-[max(1rem,env(safe-area-inset-left,0px))] pr-[max(1rem,env(safe-area-inset-right,0px))] sm:py-3 sm:pl-[max(1.5rem,env(safe-area-inset-left,0px))] sm:pr-[max(1.5rem,env(safe-area-inset-right,0px))] md:pl-[max(2.5rem,env(safe-area-inset-left,0px))] md:pr-[max(2.5rem,env(safe-area-inset-right,0px))] [@media(max-height:450px)]:py-2"
       >
         <Link
           href="/"
@@ -89,7 +99,7 @@ export function Header() {
       </nav>
 
       {isMenuOpen ? (
-        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-space-line/20 bg-space-void/95 px-6 py-4 backdrop-blur-xl lg:hidden">
+        <div className="max-h-[calc(100dvh-4.5rem-env(safe-area-inset-top,0px)-env(safe-area-inset-bottom,0px))] overflow-y-auto border-t border-space-line/20 bg-space-void/95 py-4 pl-[max(1.5rem,env(safe-area-inset-left,0px))] pr-[max(1.5rem,env(safe-area-inset-right,0px))] pb-[max(1rem,env(safe-area-inset-bottom,0px))] backdrop-blur-xl lg:hidden">
           <div className="grid gap-2">
             {pageLinks.map((item) => (
               <Link

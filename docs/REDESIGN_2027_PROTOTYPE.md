@@ -1,6 +1,6 @@
 # 2027 Hybrid + Social Hub prototype
 
-This note records Pass 1 through Pass 13 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
+This note records Pass 1 through Pass 14 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
 
 ## What the preview homepage does
 
@@ -39,3 +39,4 @@ Planned 2027 short-video slots sit in a compact series strip. They are not publi
 - Pass 11 keeps copy locked and syncs inspect/provenance ARIA, keeps rapid lens and dial keyboard focus aligned, announces ledger filter counts, and moves focus to the filtered ledger after a proof jump.
 - Pass 12 keeps copy locked and makes the sticky header occupy layout space so `#main-content` and other hash targets land clear of the header across Chromium, Firefox, and WebKit.
 - Pass 13 keeps copy locked and caps the open mobile menu to the viewport so the sticky header stays pinned on short landscape screens.
+- Pass 14 keeps copy locked and adds safe-area padding for the header, menu, skip link, and footer, and closes the mobile menu when the viewport reaches desktop width.
