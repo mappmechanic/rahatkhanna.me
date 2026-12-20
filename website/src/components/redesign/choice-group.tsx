@@ -61,7 +61,7 @@ export function ChoiceGroup<T extends string>({
       aria-label={labelledBy ? undefined : label}
       aria-labelledby={labelledBy}
       onKeyDown={onKeyDown}
-      className={cn("flex flex-wrap gap-2", className)}
+      className={cn("hub-choice flex flex-wrap gap-2", className)}
     >
       {options.map((option, optionIndex) => {
         const selected = option.value === value;
@@ -77,11 +77,11 @@ export function ChoiceGroup<T extends string>({
             tabIndex={selected ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={cn(
-              "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border px-3 py-2 text-sm font-medium transition motion-reduce:transition-none",
+              "inline-flex min-h-11 min-w-11 items-center justify-center rounded-md border px-3 py-2 text-sm font-medium",
               "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
               selected
-                ? "border-space-signal bg-space-signal text-slate-950 shadow-signal"
-                : "border-space-line bg-space-panel/80 text-slate-100 hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
+                ? "border-[#38bdf8] bg-[#38bdf8] text-[#05070d]"
+                : "border-space-line bg-[#0b1220] text-[#f8fafc] hover:border-[#38bdf8]",
             )}
           >
             {option.label}

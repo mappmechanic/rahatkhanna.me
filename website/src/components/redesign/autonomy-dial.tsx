@@ -131,7 +131,74 @@ export function AutonomyDial({
           ))}
         </div>
 
-        <div className="mt-8 telemetry-panel border-space-line/45 p-4 sm:p-5">
+        <div id="autonomy-readout" className="mt-6 grid gap-6 xl:grid-cols-[1.05fr_.95fr]">
+          <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
+            <p className="font-mission text-xs uppercase tracking-normal text-space-ember">
+              {spec.label} · {spec.name}
+            </p>
+            <p className="mt-3 text-2xl font-semibold leading-snug text-white">{spec.thesis}</p>
+            <Field label="Scope">{spec.scope}</Field>
+            <Field label="Boundary">{spec.boundary}</Field>
+            <Field label="Failure mode">{spec.failure}</Field>
+            <Field label="Public artifact">{spec.artifact}</Field>
+          </SurfaceCard>
+
+          <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
+            <div className="border-l-2 border-[#38bdf8] pl-3 sm:pl-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
+                  Current lens at {spec.shortLabel}
+                </p>
+                <StatusPill tone="ember">Direction</StatusPill>
+              </div>
+              <p className="mt-3 text-lg font-semibold text-white">{DOMAIN_LABEL[domain]}</p>
+              <p className="mt-2 text-sm leading-7 text-slate-200">{HUB_LEVEL_DOMAIN[level][domain]}</p>
+              <a
+                href="#ledger-results"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onLedgerJump(domain);
+                }}
+                className="mt-4 inline-flex min-h-11 items-center text-sm text-sky-100 underline decoration-space-line/60 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
+              >
+                See matching proof in the ledger
+              </a>
+            </div>
+
+            <div className="mt-6">
+              <p className="font-mission mb-3 text-xs uppercase tracking-normal text-space-signal">Cross-read domains</p>
+              <ChoiceGroup
+                label="Cross-read domains"
+                value={domain}
+                onChange={onDomainChange}
+                options={HUB_DOMAINS.map((item) => ({ value: item.id, label: item.label }))}
+              />
+            </div>
+
+            <div className="mt-5 space-y-0">
+              {HUB_DOMAINS.map((item) => {
+                const active = item.id === domain;
+                return (
+                  <div
+                    key={item.id}
+                    className={cn(
+                      "border-t border-space-line/20 border-l-2 py-4 pl-3 sm:pl-4",
+                      active ? "border-l-[#38bdf8] bg-space-signal/10" : "border-l-transparent",
+                    )}
+                  >
+                    <p className={cn("font-mission text-xs uppercase tracking-normal", active ? "text-[#7dd3fc]" : "text-space-ember")}>
+                      {DOMAIN_LABEL[item.id]}
+                      {active ? " · current lens" : ""}
+                    </p>
+                    <p className="mt-2 text-sm leading-7 text-slate-200">{HUB_LEVEL_DOMAIN[level][item.id]}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </SurfaceCard>
+        </div>
+
+        <div className="mt-6 telemetry-panel border-space-line/45 p-4 sm:p-5">
           <p className="font-mission text-xs uppercase tracking-normal text-space-signal">Track record</p>
           <p className="mt-2 text-sm leading-7 text-slate-300">
             Public web experiences for music.apple.com, classical.music.apple.com, and apps.apple.com, built with a team.
@@ -167,71 +234,6 @@ export function AutonomyDial({
               Speaking
             </Link>
           </p>
-        </div>
-
-        <div className="mt-10 grid gap-6 xl:grid-cols-[1.05fr_.95fr]">
-          <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
-            <p className="font-mission text-xs uppercase tracking-normal text-space-ember">
-              {spec.label} · {spec.name}
-            </p>
-            <p className="mt-3 text-2xl font-semibold leading-snug text-white">{spec.thesis}</p>
-            <Field label="Scope">{spec.scope}</Field>
-            <Field label="Boundary">{spec.boundary}</Field>
-            <Field label="Failure mode">{spec.failure}</Field>
-            <Field label="Public artifact">{spec.artifact}</Field>
-          </SurfaceCard>
-
-          <SurfaceCard className="border-space-line/45 p-4 sm:p-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
-                Current lens at {spec.shortLabel}
-              </p>
-              <StatusPill tone="ember">Direction</StatusPill>
-            </div>
-            <p className="mt-3 text-lg font-semibold text-white">{DOMAIN_LABEL[domain]}</p>
-            <p className="mt-2 text-sm leading-7 text-slate-200">{HUB_LEVEL_DOMAIN[level][domain]}</p>
-            <a
-              href="#ledger-results"
-              onClick={(event) => {
-                event.preventDefault();
-                onLedgerJump(domain);
-              }}
-              className="mt-4 inline-flex min-h-11 items-center text-sm text-sky-100 underline decoration-space-line/60 underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal"
-            >
-              See matching proof in the ledger
-            </a>
-
-            <div className="mt-5">
-              <p className="font-mission mb-3 text-xs uppercase tracking-normal text-space-signal">Cross-read domains</p>
-              <ChoiceGroup
-                label="Cross-read domains"
-                value={domain}
-                onChange={onDomainChange}
-                options={HUB_DOMAINS.map((item) => ({ value: item.id, label: item.label }))}
-              />
-            </div>
-
-            <div className="mt-5 space-y-4">
-              {HUB_DOMAINS.map((item) => {
-                const active = item.id === domain;
-                return (
-                  <div
-                    key={item.id}
-                    className={cn(
-                      "border-t border-space-line/20 pt-4",
-                      active && "rounded-md border border-space-signal/70 bg-space-signal/10 px-3 pb-4 sm:px-4",
-                    )}
-                  >
-                    <p className="font-mission text-xs uppercase tracking-normal text-space-ember">
-                      {DOMAIN_LABEL[item.id]}
-                      {active ? " · current lens" : ""}
-                    </p>
-                    <p className="mt-2 text-sm leading-7 text-slate-200">{HUB_LEVEL_DOMAIN[level][item.id]}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </SurfaceCard>
         </div>
       </div>
     </section>

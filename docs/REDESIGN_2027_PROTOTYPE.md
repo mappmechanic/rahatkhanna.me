@@ -1,6 +1,6 @@
 # 2027 Hybrid + Social Hub prototype
 
-This note records Pass 1 through Pass 21 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
+This note records Pass 1 through Pass 22 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
 
 ## What the preview homepage does
 
@@ -47,3 +47,4 @@ Planned 2027 short-video slots sit in a compact series strip. They are not publi
 - Pass 19 keeps copy locked and closes provenance when Return to waiting restores the gate, so the inspect control matches the waiting state.
 - Pass 20 keeps copy locked and sharpens gate-state borders, dial progression, and the ledger arrival highlight after a proof jump.
 - Pass 21 keeps copy locked and turns the ledger Executive View / Failure Mode control into a high-contrast segmented switch with a mode accent on the card body.
+- Pass 22 keeps copy locked, places the L0–L3 readout directly under the dial controls, and aligns Domain lens / Cross-read active radios with the same high-contrast selected state.

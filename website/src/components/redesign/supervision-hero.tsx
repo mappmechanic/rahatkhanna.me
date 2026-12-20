@@ -90,15 +90,23 @@ export function SupervisionHero({
         </div>
 
         <div className="mt-10 grid gap-6 xl:grid-cols-[1.05fr_.95fr]">
-          <SurfaceCard className="space-y-6 border-space-line/45 p-4 sm:p-6 xl:min-h-[28rem]">
-            <div className="flex flex-wrap items-center gap-2">
-              <p className="font-mission text-xs uppercase tracking-normal text-space-ember">{hero.label}</p>
-              <StatusPill tone={hero.pill === "Direction" ? "ember" : "signal"}>{hero.pill}</StatusPill>
+          <SurfaceCard className="border-space-line/45 p-4 sm:p-6 xl:min-h-[28rem]">
+            <div
+              data-hero-lens={hero.pill === "Direction" ? "direction" : "thesis"}
+              className={cn(
+                "space-y-6 border-l-2 pl-3 sm:pl-4",
+                hero.pill === "Direction" ? "border-space-ember" : "border-[#38bdf8]",
+              )}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-mission text-xs uppercase tracking-normal text-space-ember">{hero.label}</p>
+                <StatusPill tone={hero.pill === "Direction" ? "ember" : "signal"}>{hero.pill}</StatusPill>
+              </div>
+              <p className="text-2xl font-semibold leading-snug text-white">{hero.question}</p>
+              <Field label="What the person sees while the agent works">{hero.sees}</Field>
+              <Field label="When it stops and asks">{hero.stops}</Field>
+              <Field label="What proves it did the job">{hero.proves}</Field>
             </div>
-            <p className="text-2xl font-semibold leading-snug text-white">{hero.question}</p>
-            <Field label="What the person sees while the agent works">{hero.sees}</Field>
-            <Field label="When it stops and asks">{hero.stops}</Field>
-            <Field label="What proves it did the job">{hero.proves}</Field>
           </SurfaceCard>
 
           <div className="space-y-6">
