@@ -70,7 +70,7 @@ export function MissionPageHero({
   ) : null;
 
   return (
-    <section className="relative overflow-hidden px-6 pb-16 pt-32 md:px-10 md:pb-20 md:pt-36">
+    <section className="relative overflow-hidden px-6 pb-16 pt-16 md:px-10 md:pb-20 md:pt-20">
       <div className="absolute inset-0 space-grid opacity-35" />
       <div className={cn("mx-auto grid max-w-7xl gap-8 lg:items-end", hasAside && "lg:grid-cols-[1.08fr_.92fr]")}>
         <div className="relative z-10">

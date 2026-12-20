@@ -22,7 +22,7 @@ export default function AgenticUxPage() {
         eyebrow="Draft definition"
         title="Agentic UX"
         titleAs="h1"
-        className="pt-32 md:pt-36"
+        className="pt-16 md:pt-20"
         intro="Designing the experience of delegating to, supervising, and verifying software that acts. The questions: what does the user see while the agent works, when does it ask, how do you undo, what proves it did what it said, and how does trust get calibrated over time."
       >
         <div className="grid gap-4 md:grid-cols-2">

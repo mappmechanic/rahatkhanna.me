@@ -56,7 +56,7 @@ export default function AboutPage() {
       <SectionShell
         title="I have built things for the web since I was a teenager."
         titleAs="h1"
-        className="pb-10 pt-32 md:pb-12 md:pt-36"
+        className="pb-10 pt-16 md:pb-12 md:pt-20"
       >
         <div className="max-w-3xl space-y-6 text-base leading-8 text-slate-300">
           <p>{openingLine}</p>

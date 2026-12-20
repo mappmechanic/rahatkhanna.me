@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 export function HomeHero() {
   return (
-    <section className="relative overflow-hidden px-4 pb-8 pt-20 sm:px-6 md:px-10 md:pb-12 md:pt-36 [@media(max-height:450px)]:pb-6 [@media(max-height:450px)]:pt-16">
+    <section className="relative overflow-hidden px-4 pb-8 pt-8 sm:px-6 md:px-10 md:pb-12 md:pt-16 [@media(max-height:450px)]:pb-6 [@media(max-height:450px)]:pt-6">
       <div className="absolute inset-0 space-grid opacity-35" />
       <div className="absolute inset-0 star-noise opacity-25" />
       <div className="relative z-10 mx-auto max-w-7xl">

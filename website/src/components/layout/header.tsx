@@ -33,7 +33,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed left-0 right-0 top-0 z-50 border-b transition duration-300",
+        "sticky top-0 z-50 border-b transition duration-300",
         isScrolled
           ? "border-space-line/20 bg-space-void/80 backdrop-blur-xl"
           : "border-transparent bg-transparent"
