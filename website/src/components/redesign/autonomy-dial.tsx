@@ -96,15 +96,15 @@ export function AutonomyDial({
                   tabIndex={selected ? 0 : -1}
                   onClick={() => onLevelChange(id)}
                   className={cn(
-                    "relative min-h-11 rounded-md border px-3 py-3 text-left transition motion-reduce:transition-none",
+                    "relative min-h-11 rounded-md border px-3 py-3 text-left",
                     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal",
                     selected
-                      ? "border-space-signal bg-space-signal text-slate-950 shadow-signal outline outline-2 outline-offset-2 outline-space-signal/70"
-                      : "border-space-line bg-space-panel/80 text-slate-100 hover:border-space-signal hover:bg-space-signal/10 hover:text-white",
+                      ? "border-[#38bdf8] bg-[#38bdf8] text-[#05070d]"
+                      : "border-space-line bg-[#0b1220] text-[#f8fafc] hover:border-[#38bdf8]",
                   )}
                 >
-                  <span className="font-mission text-xs uppercase tracking-normal">{LEVELS[id].shortLabel}</span>
-                  <span className="mt-1 block text-sm font-semibold">{LEVELS[id].name}</span>
+                  <span className={cn("font-mission text-xs uppercase tracking-normal", selected ? "text-[#05070d]" : "text-[#f8fafc]")}>{LEVELS[id].shortLabel}</span>
+                  <span className={cn("mt-1 block text-sm font-semibold", selected ? "text-[#05070d]" : "text-[#f8fafc]")}>{LEVELS[id].name}</span>
                 </button>
               );
             })}
