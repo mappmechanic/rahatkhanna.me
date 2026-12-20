@@ -359,6 +359,42 @@
   }
 }
 
+@media (prefers-contrast: more) {
+  .text-slate-200,
+  .text-slate-300,
+  .text-slate-400,
+  .text-slate-500,
+  .text-sky-100 {
+    color: #f8fafc !important;
+  }
+
+  .border-space-line\/20,
+  .border-space-line\/25,
+  .border-space-line\/30,
+  .border-space-line\/35,
+  .border-space-line\/40,
+  .border-space-line\/45,
+  .border-space-line\/55,
+  .divide-space-line\/35 > :not([hidden]) ~ :not([hidden]) {
+    border-color: #7dd3fc !important;
+  }
+
+  .telemetry-panel,
+  header,
+  footer,
+  [role="radio"],
+  button,
+  a.rounded-full,
+  a.rounded-md {
+    border-color: #7dd3fc;
+  }
+
+  :focus-visible {
+    outline: 3px solid #f8fafc !important;
+    outline-offset: 3px !important;
+  }
+}
+
 @media print {
   @page {
     margin: 0.6in;

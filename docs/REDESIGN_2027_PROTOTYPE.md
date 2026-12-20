@@ -1,6 +1,6 @@
 # 2027 Hybrid + Social Hub prototype
 
-This note records Pass 1 through Pass 16 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
+This note records Pass 1 through Pass 17 of the 2027 redesign on branch `redesign-2027-prototype`. It is a preview, not a `main` release.
 
 ## What the preview homepage does
 
@@ -42,3 +42,4 @@ Planned 2027 short-video slots sit in a compact series strip. They are not publi
 - Pass 14 keeps copy locked and adds safe-area padding for the header, menu, skip link, and footer, and closes the mobile menu when the viewport reaches desktop width.
 - Pass 15 keeps copy locked and adds mobile-menu keyboard focus, Escape close, and a no-JavaScript header navigation fallback.
 - Pass 16 keeps copy locked and adds an ink-friendly print stylesheet so the prototype pages print without a sticky header covering content.
+- Pass 17 keeps copy locked and aligns share-card metadata, adds a branded not-found page, and strengthens contrast only when `prefers-contrast: more` is set.

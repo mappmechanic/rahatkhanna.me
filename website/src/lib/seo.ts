@@ -18,7 +18,7 @@ const pageImages: Record<string, { url: string; alt: string }> = {
   },
   "/about": {
     url: "/og/about.png",
-    alt: "Rahat Khanna. About. Staff Software Engineer at Apple.",
+    alt: "Rahat Khanna. I have built things for the web since I was a teenager.",
   },
   "/agentic-ux": {
     url: "/og/agentic-ux.png",
@@ -43,6 +43,10 @@ const pageImages: Record<string, { url: string; alt: string }> = {
   "/contact": {
     url: "/og/contact.png",
     alt: "Rahat Khanna. Contact. Reach me on LinkedIn.",
+  },
+  "/vision": {
+    url: "/og/vision.png",
+    alt: "Rahat Khanna. Agentic UX, and a reliability stack people can inspect.",
   },
 };
 
@@ -113,7 +117,7 @@ export function pageMeta({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [image.url],
+      images: [{ url: image.url, alt: image.alt }],
     },
     ...(noindex ? { robots: privateRobots } : {}),
   };
