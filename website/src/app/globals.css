@@ -360,6 +360,100 @@
   }
 }
 
+.ledger-view-toggle {
+  width: 100%;
+}
+
+.ledger-series-pills a,
+.ledger-card-pills a {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.ledger-view-toggle [role="radio"] {
+  border-radius: 0;
+  border-width: 0;
+  transition: none;
+  background: #0b1220;
+  color: #f8fafc;
+}
+
+.ledger-view-toggle [role="radio"][aria-checked="true"] {
+  background: #38bdf8;
+  color: #05070d;
+  box-shadow: none;
+}
+
+.ledger-view-toggle [role="radio"]:hover {
+  background: #0b1220;
+  color: #f8fafc;
+}
+
+.ledger-view-toggle [role="radio"][aria-checked="true"]:hover {
+  background: #38bdf8;
+  color: #05070d;
+}
+
+.ledger-view-toggle [role="radio"] + [role="radio"] {
+  box-shadow: inset 1px 0 0 hsl(var(--space-line));
+}
+
+.ledger-view-toggle [role="radio"][aria-checked="true"] + [role="radio"],
+.ledger-view-toggle [role="radio"] + [role="radio"][aria-checked="true"] {
+  box-shadow: none;
+}
+
+@media (min-width: 640px) {
+  .ledger-view-toggle {
+    width: auto;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .ledger-view-toggle {
+    border-color: #7dd3fc;
+  }
+
+  .ledger-view-toggle [role="radio"] {
+    background: #0b1220;
+    color: #f8fafc;
+  }
+
+  .ledger-view-toggle [role="radio"][aria-checked="true"] {
+    background: #38bdf8;
+    color: #05070d;
+  }
+
+  .ledger-proof-card [data-ledger-view="executive"] {
+    border-left-color: #7dd3fc;
+  }
+
+  .ledger-proof-card [data-ledger-view="failure"] {
+    border-left-color: #fbbf24;
+  }
+}
+
+@media (forced-colors: active) {
+  .ledger-view-toggle {
+    border-color: CanvasText;
+  }
+
+  .ledger-view-toggle [role="radio"] {
+    background: Canvas !important;
+    color: CanvasText !important;
+    box-shadow: none;
+  }
+
+  .ledger-view-toggle [role="radio"][aria-checked="true"] {
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  .ledger-proof-card .border-l-2 {
+    border-left-color: CanvasText;
+  }
+}
+
 .ledger-arrival {
   outline: 2px solid hsl(var(--space-signal));
   outline-offset: 6px;

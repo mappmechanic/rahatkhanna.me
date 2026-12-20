@@ -91,7 +91,7 @@ export function ProofLedger({
               </div>
               <ol className="divide-y divide-space-line/35 overflow-hidden rounded-md border border-space-line bg-black/20">
                 {slots.map((slot) => (
-                  <li key={slot.id} className="grid gap-3 px-4 py-4 sm:px-5 md:grid-cols-[11rem_1fr] md:items-start md:gap-6">
+                  <li key={slot.id} className="grid gap-3 px-3 py-4 sm:px-5 md:grid-cols-[10.5rem_1fr] md:items-start md:gap-5">
                     <div className="flex flex-col items-start gap-2">
                       <p className="font-mission text-xs uppercase tracking-normal text-space-signal">
                         {DOMAIN_LABEL[slot.domain]}
@@ -101,7 +101,7 @@ export function ProofLedger({
                     <div>
                       <p className="text-sm font-semibold text-white">{slot.title}</p>
                       <p className="mt-1 text-sm leading-6 text-slate-300">{slot.note}</p>
-                      <div className="mt-3 flex flex-wrap gap-2">
+                      <div className="ledger-series-pills mt-3 flex flex-wrap items-center gap-2">
                         <ChannelLink href={ledger.channels.youtube} label="YouTube Shorts" />
                         <ChannelLink href={ledger.channels.linkedin} label="LinkedIn" />
                         <ChannelLink href={ledger.channels.x} label="X" />
@@ -169,7 +169,7 @@ function LedgerCard({
   onViewChange: (view: LedgerView) => void;
 }) {
   return (
-    <SurfaceCard className="flex h-full flex-col border-space-line/45 p-4 sm:p-6">
+    <SurfaceCard className="ledger-proof-card flex h-full flex-col border-space-line/45 p-4 sm:p-5 md:p-6">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-3xl">
           <div className="flex flex-wrap items-center gap-2">
@@ -190,7 +190,7 @@ function LedgerCard({
           label={`${entry.label} view`}
           value={view}
           onChange={onViewChange}
-          className="grid grid-cols-2 sm:flex"
+          className="ledger-view-toggle grid grid-cols-2 gap-0 overflow-hidden rounded-md border border-space-line sm:inline-grid"
           options={[
             { value: "executive", label: "Executive View" },
             { value: "failure", label: "Failure Mode" },
@@ -198,7 +198,13 @@ function LedgerCard({
         />
       </div>
 
-      <div className="mt-5 grid flex-1">
+      <div
+        data-ledger-view={view}
+        className={cn(
+          "mt-5 grid flex-1 border-l-2 pl-3 sm:pl-4",
+          view === "failure" ? "border-space-ember" : "border-[#38bdf8]",
+        )}
+      >
         <div
           className={cn("col-start-1 row-start-1 space-y-4", view !== "executive" && "invisible")}
           aria-hidden={view !== "executive"}
@@ -215,7 +221,7 @@ function LedgerCard({
         </div>
       </div>
 
-      <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+      <div className="ledger-card-pills mt-auto flex flex-wrap items-center gap-2 pt-4 sm:pt-5">
         {entry.youtubeId ? (
           <ChannelLink href={`https://www.youtube.com/shorts/${entry.youtubeId}`} label="Watch on YouTube" />
         ) : (
