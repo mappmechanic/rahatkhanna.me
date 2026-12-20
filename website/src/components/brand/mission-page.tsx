@@ -70,7 +70,7 @@ export function MissionPageHero({
   ) : null;
 
   return (
-    <section className="relative overflow-hidden px-6 pb-16 pt-32 md:px-10 md:pb-20 md:pt-36">
+    <section className="relative overflow-hidden px-6 pb-16 pt-16 md:px-10 md:pb-20 md:pt-20">
       <div className="absolute inset-0 space-grid opacity-35" />
       <div className={cn("mx-auto grid max-w-7xl gap-8 lg:items-end", hasAside && "lg:grid-cols-[1.08fr_.92fr]")}>
         <div className="relative z-10">
@@ -212,15 +212,15 @@ export function CommandCTA({
   children?: ReactNode;
 }) {
   const actionNode = (
-    <span className="inline-flex items-center justify-center gap-2 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300">
+    <span className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 motion-reduce:transition-none">
       {action} <ArrowRight className="h-4 w-4" />
     </span>
   );
 
   return (
-    <section className="relative overflow-hidden px-6 py-20 md:px-10 md:py-28">
+    <section className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-20 md:px-10 md:py-28">
       <div className="mx-auto max-w-7xl">
-        <div className="hud-frame p-5 md:p-7">
+        <div className="hud-frame p-4 sm:p-5 md:p-7">
           <div className="hud-scan" />
           <div className="relative z-10 grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
             <div>
@@ -229,7 +229,7 @@ export function CommandCTA({
               <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-300">{body}</p>
               {children ? <div className="mt-6">{children}</div> : null}
             </div>
-            <Link href={href} className="inline-flex">
+            <Link href={href} className="inline-flex min-h-11 rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal">
               {actionNode}
             </Link>
           </div>

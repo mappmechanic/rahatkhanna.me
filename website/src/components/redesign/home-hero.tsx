@@ -1,0 +1,36 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+export function HomeHero() {
+  return (
+    <section className="relative overflow-hidden px-4 pb-8 pt-8 sm:px-6 md:px-10 md:pb-12 md:pt-16 [@media(max-height:450px)]:pb-6 [@media(max-height:450px)]:pt-6">
+      <div className="absolute inset-0 space-grid opacity-35" />
+      <div className="absolute inset-0 star-noise opacity-25" />
+      <div className="relative z-10 mx-auto max-w-7xl">
+        <p className="mb-4 inline-flex rounded-full border border-space-line/40 bg-space-panel/80 px-4 py-2 text-sm text-space-signal md:mb-5">
+          2027 Hybrid + Social Hub prototype
+        </p>
+        <h1 className="max-w-5xl text-[2rem] font-semibold leading-tight text-white sm:text-4xl md:text-6xl">
+          I design how humans direct, supervise, and verify AI agents.
+        </h1>
+        <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 md:mt-6 md:text-lg md:leading-8">
+          Former founder/CTO, Staff Software Engineer at Apple. Building the trust layer for agentic UX—from software workflows today to robotics, healthcare, and space.
+        </p>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row md:mt-8">
+          <a
+            href="#supervision"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-space-signal px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none"
+          >
+            Try the supervision lens <ArrowRight className="h-4 w-4" />
+          </a>
+          <Link
+            href="/contact"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-space-line/55 bg-space-panel/80 px-5 py-3 text-sm font-semibold text-white transition hover:border-space-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-space-signal motion-reduce:transition-none"
+          >
+            Invite me to speak
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,15 +1,20 @@
 {
   "name": "Rahat Khanna",
   "short_name": "Rahat Khanna",
-  "description": "Personal brand website and AI Multiverse by Rahat Khanna",
+  "description": "Former founder/CTO, Staff Software Engineer at Apple. Building the trust layer for agentic UX—from software workflows today to robotics, healthcare, and space.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#312e81",
-  "theme_color": "#312e81",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
       "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
       "type": "image/png"
     },
     {
@@ -18,4 +23,4 @@
       "type": "image/png"
     }
   ]
-} 
+}

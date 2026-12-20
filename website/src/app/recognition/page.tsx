@@ -92,7 +92,7 @@ export default function RecognitionPage() {
       <SectionShell
         title="Recognition"
         titleAs="h1"
-        className="pt-32 md:pt-36"
+        className="pt-16 md:pt-20"
         intro="A short list of things I have delivered, in order, with links where they are public."
       >
         <div className="space-y-4">

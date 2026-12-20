@@ -19,7 +19,8 @@ import {
   trainedDevelopersText,
   underClaimText,
 } from "@/content/pending";
-import { descriptions, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { descriptions, pageMeta, siteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = pageMeta({
   title: "About",
@@ -52,11 +53,27 @@ const secondaryCta =
 
 export default function AboutPage() {
   return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          name: "About | Rahat Khanna",
+          url: `${siteUrl}/about`,
+          description: descriptions.about,
+          mainEntity: {
+            "@type": "Person",
+            name: "Rahat Khanna",
+            jobTitle: "Staff Software Engineer at Apple",
+            url: siteUrl,
+          },
+        }}
+      />
     <div className="space-field min-h-screen">
       <SectionShell
         title="I have built things for the web since I was a teenager."
         titleAs="h1"
-        className="pb-10 pt-32 md:pb-12 md:pt-36"
+        className="pb-10 pt-16 md:pb-12 md:pt-20"
       >
         <div className="max-w-3xl space-y-6 text-base leading-8 text-slate-300">
           <p>{openingLine}</p>
@@ -172,5 +189,6 @@ export default function AboutPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }

@@ -1,0 +1,119 @@
+{
+  "home": "https://rahatkhanna.me",
+  "channels": {
+    "linkedin": "https://www.linkedin.com/in/rahatkh",
+    "x": "https://x.com/mappmechanic",
+    "youtube": "https://www.youtube.com/@rahat-khanna"
+  },
+  "entries": [
+    {
+      "id": "rfc-01",
+      "label": "RFC-01",
+      "domain": "agentic",
+      "pill": "Proposed RFC",
+      "title": "Agent Change Provenance Standard",
+      "note": "A proposed open record of who changed what, and why, when an agent edits shared work.",
+      "youtubeId": null,
+      "linkedinUrl": "https://www.linkedin.com/in/rahatkh",
+      "xUrl": "https://x.com/mappmechanic",
+      "eventUrl": null,
+      "executive": {
+        "scope": "Decide the rule for recording who changed what, and why, when agents edit shared work.",
+        "multiplier": "A standard other teams can adopt, rather than a private tool.",
+        "decision": "Trust an agent-made change only when its author, intent, and accepting check can be inspected."
+      },
+      "failureModeNote": "A reply says the work is done while the change itself cannot be traced."
+    },
+    {
+      "id": "talk-01",
+      "label": "TALK-01",
+      "domain": "agentic",
+      "pill": "Live Q&A",
+      "title": "Leaders After Hours, with CNCF Dallas",
+      "note": "Live Q&A on Wednesday, January 27, 2027, on leading reliable, human-supervised agent work.",
+      "youtubeId": null,
+      "linkedinUrl": "https://www.linkedin.com/in/rahatkh",
+      "xUrl": "https://x.com/mappmechanic",
+      "eventUrl": "https://luma.com/ra19jyyy",
+      "executive": {
+        "scope": "Host a live public conversation on the operating model for supervised agent work.",
+        "multiplier": "A scheduled room where leaders can question the trust contract in the open.",
+        "decision": "Pressure-test the supervision contract against real engineering leaders' questions in the open."
+      },
+      "failureModeNote": "Teams ship agents before agreeing on who handles exceptions or how an end state is verified."
+    },
+    {
+      "id": "lab-01",
+      "label": "LAB-01",
+      "domain": "robotics",
+      "pill": "Lab Note",
+      "title": "Vibe Manufacturing: Where Agent-to-3D-Print Breaks First",
+      "note": "December 18, 2026 builder note. Desk robot pen holder, designed with an agent and headed to a Bambu Lab printer.",
+      "youtubeId": null,
+      "linkedinUrl": "https://www.linkedin.com/in/rahatkh",
+      "xUrl": "https://x.com/mappmechanic",
+      "eventUrl": null,
+      "executive": {
+        "scope": "Decide whether the same supervision contract holds when the output is a physical part.",
+        "multiplier": "A public notebook of where the loop breaks, so others learn from the failure rather than from a demo.",
+        "decision": "Believe the printed part over the model's description of it."
+      },
+      "failureModeNote": "Log the first place the physical part disagrees with the design. No result is claimed yet."
+    },
+    {
+      "id": "model-01",
+      "label": "MODEL-01",
+      "domain": "agentic",
+      "pill": "Operating-model draft",
+      "title": "Forward-Deployed Agent Rollout Contract",
+      "note": "A draft contract for where an agent may act, when it must stop and ask, and who owns the outcome.",
+      "youtubeId": null,
+      "linkedinUrl": "https://www.linkedin.com/in/rahatkh",
+      "xUrl": "https://x.com/mappmechanic",
+      "eventUrl": null,
+      "executive": {
+        "scope": "Decide where an agent may act, when it must stop and ask, and who owns the outcome.",
+        "multiplier": "A contract a team can reuse on the next deployment, so each rollout starts from an agreed boundary.",
+        "decision": "Widen autonomy only after the proof of the end state is inspectable."
+      },
+      "failureModeNote": "Autonomy grows while the escalation boundary stays implicit."
+    }
+  ],
+  "plannedSeries": {
+    "title": "2027 Short-Video Series (Planned)",
+    "slots": [
+      {
+        "id": "short-2027-agentic-ux",
+        "domain": "agentic",
+        "pill": "Planned 2027",
+        "title": "Agentic UX: check the end state, not the reply",
+        "note": "Planned short-video slot on what proves an agent did the job.",
+        "youtubeId": null
+      },
+      {
+        "id": "short-2027-robotics",
+        "domain": "robotics",
+        "pill": "Planned 2027",
+        "title": "Robotics: approving the plan before the machine moves",
+        "note": "Planned short-video slot on the gate before physical actuation.",
+        "youtubeId": null
+      },
+      {
+        "id": "short-2027-healthcare",
+        "domain": "health",
+        "pill": "Planned 2027",
+        "title": "Healthcare: why a clinician signs off",
+        "note": "Planned short-video slot on human sign-off for life-critical decisions.",
+        "youtubeId": null
+      },
+      {
+        "id": "short-2027-space",
+        "domain": "space",
+        "pill": "Planned 2027",
+        "title": "Space exploration: what an agent may do when no one can answer in time",
+        "note": "Planned short-video slot on bounded autonomy under communication delay.",
+        "youtubeId": null
+      }
+    ]
+  }
+}

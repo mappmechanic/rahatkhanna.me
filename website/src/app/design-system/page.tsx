@@ -20,7 +20,7 @@ export const metadata = pageMeta({
 export default function DesignSystemPage() {
   return (
     <div className="space-field min-h-screen">
-      <section className="px-6 pb-14 pt-32 md:px-10">
+      <section className="px-6 pb-14 pt-16 md:px-10 md:pt-20">
         <div className="mx-auto max-w-7xl">
           <Eyebrow>Design System v1</Eyebrow>
           <h1 className="max-w-4xl text-4xl font-semibold leading-tight text-white md:text-6xl">

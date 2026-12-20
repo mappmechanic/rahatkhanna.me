@@ -14,11 +14,11 @@ export const ogImage = {
 const pageImages: Record<string, { url: string; alt: string }> = {
   "/": {
     url: "/og/home.png",
-    alt: "Rahat Khanna. Agent reliability, evals, and the UX of trust. Agentic UX Builder.",
+    alt: "Rahat Khanna. I design how humans direct, supervise, and verify AI agents.",
   },
   "/about": {
     url: "/og/about.png",
-    alt: "Rahat Khanna. About. Staff Software Engineer at Apple.",
+    alt: "Rahat Khanna. I have built things for the web since I was a teenager.",
   },
   "/agentic-ux": {
     url: "/og/agentic-ux.png",
@@ -44,10 +44,14 @@ const pageImages: Record<string, { url: string; alt: string }> = {
     url: "/og/contact.png",
     alt: "Rahat Khanna. Contact. Reach me on LinkedIn.",
   },
+  "/vision": {
+    url: "/og/vision.png",
+    alt: "Rahat Khanna. Agentic UX, and a reliability stack people can inspect.",
+  },
 };
 
 export const descriptions = {
-  home: "I build agents you can trust, and the interfaces you use to direct them. I am an Agentic UX Builder.",
+  home: "Former founder/CTO, Staff Software Engineer at Apple. Building the trust layer for agentic UX—from software workflows today to robotics, healthcare, and space.",
   about:
     "I have built for the web since I was a teenager. I am a Staff Software Engineer at Apple, and I work on what a person needs to see when an agent acts.",
   agenticUx:
@@ -68,7 +72,7 @@ export const descriptions = {
   landingPrototype: "I keep this motion prototype private. It is not part of the public site.",
 } as const;
 
-export const homeTitle = "Agent reliability, evals, and the UX of trust | Agentic UX Builder";
+export const homeTitle = "Rahat Khanna — Human-Supervised AI Agents & Agentic UX";
 
 const privateRobots: Metadata["robots"] = {
   index: false,
@@ -113,7 +117,7 @@ export function pageMeta({
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [image.url],
+      images: [{ url: image.url, alt: image.alt }],
     },
     ...(noindex ? { robots: privateRobots } : {}),
   };

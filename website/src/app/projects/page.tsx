@@ -85,7 +85,7 @@ export default function ProjectsPage() {
         title="Public products and platforms that prove product judgment at scale."
         intro="These are selected public contexts: Apple Music and the App Store, built with a team, plus commerce operations. The implementation details stay private."
         titleAs="h1"
-        className="pt-32 md:pt-36"
+        className="pt-16 md:pt-20"
       >
         <div className="grid gap-5 md:grid-cols-2">
           {shippedProducts.map((product, index) => {

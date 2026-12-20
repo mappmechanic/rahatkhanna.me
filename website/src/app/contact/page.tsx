@@ -2,6 +2,8 @@ import { showVideoLetter } from "@/content/pending";
 import { descriptions, pageMeta } from "@/lib/seo";
 import { linkedInProfileUrl } from "@/lib/site-data";
 import { VideoLetterSignup } from "@/components/video-letter-signup";
+import { JsonLd } from "@/components/json-ld";
+import { siteUrl } from "@/lib/seo";
 
 export const metadata = pageMeta({
   title: "Contact",
@@ -12,7 +14,16 @@ export const metadata = pageMeta({
 export default function ContactPage() {
   return (
     <div className="space-field min-h-screen">
-      <section className="px-6 pb-24 pt-32 md:px-10 md:pt-36">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Contact | Rahat Khanna",
+          url: `${siteUrl}/contact`,
+          description: descriptions.contact,
+        }}
+      />
+      <section className="px-6 pb-24 pt-16 md:px-10 md:pt-20">
         <div className="mx-auto max-w-3xl">
           <h1 className="text-4xl font-semibold text-white md:text-6xl">Contact</h1>
           <p className="mt-6 text-lg leading-8 text-slate-300">

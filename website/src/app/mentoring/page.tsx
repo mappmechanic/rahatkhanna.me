@@ -22,7 +22,7 @@ export default function MentoringPage() {
         eyebrow="Free"
         title="Mentoring"
         titleAs="h1"
-        className="pt-32 md:pt-36"
+        className="pt-16 md:pt-20"
         intro="I mentor engineers moving into agents and evals, early-career technologists, and founders thinking about reliability. A session is 30 minutes. We start from your question and finish with a next step you can take this week."
       >
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.8fr)]">

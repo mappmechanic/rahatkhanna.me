@@ -6,7 +6,8 @@ import { CommandCTA, MissionPageHero, MissionRail, SignalMatrix } from "@/compon
 import { SectionShell, SignalBadge, SurfaceCard } from "@/components/brand/primitives";
 import { AutonomyConstellation, SignalRibbon } from "@/components/brand/unique-elements";
 import { fieldNoteDateText, showRahatOs, showVisionDashboardWording } from "@/content/pending";
-import { descriptions, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { descriptions, pageMeta, siteUrl } from "@/lib/seo";
 import { thesisCards, visionSignals, writingPosts } from "@/lib/site-data";
 
 export const metadata: Metadata = pageMeta({
@@ -150,6 +151,15 @@ const rahatOsPrinciples = [
 export default function VisionPage() {
   return (
     <div className="space-field min-h-screen">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          name: "Vision | Rahat Khanna",
+          url: `${siteUrl}/vision`,
+          description: descriptions.vision,
+        }}
+      />
       <MissionPageHero
         eyebrow="Long-term vision"
         title="Agentic UX, and a reliability stack people can inspect."
