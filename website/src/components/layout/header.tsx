@@ -89,7 +89,7 @@ export function Header() {
       </nav>
 
       {isMenuOpen ? (
-        <div className="border-t border-space-line/20 bg-space-void/95 px-6 py-4 backdrop-blur-xl lg:hidden">
+        <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-space-line/20 bg-space-void/95 px-6 py-4 backdrop-blur-xl lg:hidden">
           <div className="grid gap-2">
             {pageLinks.map((item) => (
               <Link
