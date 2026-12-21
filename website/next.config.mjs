@@ -4,6 +4,7 @@ import withSvgr from "next-svgr";
 const isProduction = process.env.VERCEL_ENV === "production";
 
 const nextConfig = {
+  transpilePackages: ["three"],
   async redirects() {
     return [
       { source: "/writing", destination: "/vision", statusCode: 301 },

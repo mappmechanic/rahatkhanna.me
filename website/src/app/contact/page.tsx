@@ -12,7 +12,7 @@ export const metadata = pageMeta({
 export default function ContactPage() {
   return (
     <div className="space-field min-h-screen">
-      <section className="px-6 pb-24 pt-32 md:px-10 md:pt-36">
+      <section className="px-6 pb-24 pt-28 md:px-10 md:pt-32">
         <div className="mx-auto max-w-3xl">
           <h1 className="text-4xl font-semibold text-white md:text-6xl">Contact</h1>
           <p className="mt-6 text-lg leading-8 text-slate-300">

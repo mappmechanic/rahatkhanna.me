@@ -1,0 +1,58 @@
+{
+  "home": "https://rahatkhanna.me",
+  "channels": {
+    "linkedin": "https://www.linkedin.com/in/rahatkh",
+    "x": "https://x.com/mappmechanic",
+    "youtube": "https://www.youtube.com/@rahat-khanna"
+  },
+  "plannedSeries": {
+    "title": "2027 Short-Video Series",
+    "slots": [
+      {
+        "id": "short-2027-space",
+        "domain": "space",
+        "pill": "Planned 2027",
+        "title": "Space: bounded autonomy",
+        "youtubeId": null
+      },
+      {
+        "id": "short-2027-robotics",
+        "domain": "robotics",
+        "pill": "Planned 2027",
+        "title": "Robotics: approve before motion",
+        "youtubeId": null
+      },
+      {
+        "id": "short-2027-healthcare",
+        "domain": "healthcare",
+        "pill": "Planned 2027",
+        "title": "Healthcare: clinician sign-off",
+        "youtubeId": null
+      }
+    ]
+  },
+  "proof": [
+    {
+      "id": "cncf-dallas",
+      "title": "CNCF Dallas Live Q&A",
+      "line": "Wed Jan 27, 2027 · Leaders After Hours",
+      "href": "https://luma.com/ra19jyyy"
+    },
+    {
+      "id": "vibe-manufacturing",
+      "title": "Vibe-Manufacturing Lab",
+      "line": "Dec 18, 2026 · 3D-printed hardware & agentic workflows",
+      "href": "https://www.linkedin.com/in/rahatkh"
+    },
+    {
+      "id": "shipped-at-scale",
+      "title": "Shipped at Scale",
+      "line": "Staff Software Engineer at Apple, with a team",
+      "hrefs": [
+        "https://music.apple.com",
+        "https://classical.music.apple.com",
+        "https://apps.apple.com"
+      ]
+    }
+  ]
+}

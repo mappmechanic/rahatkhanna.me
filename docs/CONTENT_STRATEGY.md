@@ -22,11 +22,9 @@ Do not publish job-search goals. Public pages stay on agentic UX, agent reliabil
 
 `/`
 
-- Fast executive credibility.
-- Clear thesis.
-- Career arc.
-- What Rahat builds.
-- Speaking, writing, impact, and contact.
+- Immediate interactive 3D hero: Space, Robotics, and Healthcare, with Hold / Approve supervision.
+- Headline: "I design how humans direct, supervise, and verify AI agents."
+- Visual 2027 short-video strip and a compact proof strip. Minimal prose.
 
 `/design-system`
 

@@ -1,4 +1,4 @@
-import { ExecutiveLandingPage } from "@/components/landing/executive-landing-page";
+import { HomeRedesign } from "@/components/landing/home-redesign";
 import { adpListProfileUrl, confirmedHeadshotSrc } from "@/content/pending";
 import { descriptions, homeTitle, pageMeta, siteUrl } from "@/lib/seo";
 
@@ -13,7 +13,7 @@ const personJsonLd = {
   "@type": "Person",
   name: "Rahat Khanna",
   url: siteUrl,
-  jobTitle: "Staff Software Engineer",
+  jobTitle: "Staff Software Engineer at Apple",
   ...(confirmedHeadshotSrc ? { image: `${siteUrl}${confirmedHeadshotSrc}` } : {}),
   worksFor: {
     "@type": "Organization",
@@ -26,7 +26,7 @@ const personJsonLd = {
     "https://x.com/mappmechanic",
     "https://www.youtube.com/@rahat-khanna",
   ],
-  knowsAbout: ["Agentic UX", "AI Agent Evaluation", "Agent Observability"],
+  knowsAbout: ["Human-supervised AI agents", "Agentic UX"],
 };
 
 export default function Home() {
@@ -36,7 +36,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <ExecutiveLandingPage />
+      <HomeRedesign />
     </>
   );
 }
