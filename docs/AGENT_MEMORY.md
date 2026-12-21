@@ -47,7 +47,7 @@ The public label is Agentic UX Builder: Staff Software Engineer at Apple, founde
 - Reach Rahat on LinkedIn. `showVideoLetter` is off, so the sign-up is hidden on `/contact` and in the footer. The contact line is "The best way to reach me is LinkedIn. I read every message." The form can return when `showVideoLetter` is true and `VIDEOLETTER_PROVIDER` is set.
 - LinkedIn is `https://www.linkedin.com/in/rahatkh`.
 - `/contact` is the header and footer contact path. `/design-system` and `/landing-prototype` stay noindexed and out of the nav.
-- The root title is "Agent reliability, evals, and the UX of trust | Agentic UX Builder". Preview and local builds send noindex. Production indexing uses the apex host.
+- The root title on the 2027 prototype is "Rahat Khanna — Human-Supervised AI Agents & Agentic UX". Preview and local builds send noindex. Production indexing uses the apex host.
 - Home keeps that H1 and the longer Agentic UX Builder sub. Do not shorten the sub until a session has been delivered.
 - ADPList copy stays "Mentor on ADPList, helping engineers move into ML/AI roles." The profile URL is `https://adplist.org/mentors/rahat-khanna-mappmechanic`. No award wording. Mentoring is free only.
 - The Mar 2, 2018 freeCodeCamp live-comment article is off via `showLiveCommentArticle`. The Feb 11, 2018 graph article stays.
@@ -74,7 +74,7 @@ Release gate:
 
 Core routes:
 
-- `/` - executive AI landing page.
+- `/` - 2027 redesign prototype: full-viewport interactive 3D hero (Space, Robotics, Healthcare) plus a visual video and proof strip. Title: "Rahat Khanna — Human-Supervised AI Agents & Agentic UX".
 - `/about` - story, timeline, teaching, beliefs, and the North Star.
 - `/agentic-ux` - short teaser. The bridge story stays a placeholder.
 - `/mentoring` - free mentoring only. No paid booking link and no public email.

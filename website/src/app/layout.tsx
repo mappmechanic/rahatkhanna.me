@@ -1,16 +1,33 @@
 import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Mono, Manrope, Space_Grotesk } from "next/font/google";
 
-// Styles & Fonts
 import "./globals.css";
 
-// Components
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/footer";
+import { Analytics } from "@vercel/analytics/react";
 
-// Analytics
-import { Analytics } from "@vercel/analytics/react"
-
+const enableAnalytics = process.env.VERCEL === "1";
 import { descriptions, homeTitle, ogImage, ogImagePath, siteUrl } from "@/lib/seo";
+
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-display-face",
+  display: "swap",
+});
+
+const body = Manrope({
+  subsets: ["latin"],
+  variable: "--font-body-face",
+  display: "swap",
+});
+
+const mission = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mission-face",
+  display: "swap",
+});
 
 const isProduction = process.env.VERCEL_ENV === "production";
 
@@ -27,7 +44,7 @@ export const metadata: Metadata = {
   robots: isProduction
     ? { index: true, follow: true }
     : { index: false, follow: false, nocache: true },
-  manifest: '/manifest.json',
+  manifest: "/manifest.json",
   openGraph: {
     title: homeTitle,
     description: descriptions.home,
@@ -44,17 +61,17 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    statusBarStyle: 'black-translucent',
-    title: 'Rahat Khanna.me'
-  }
+    statusBarStyle: "black-translucent",
+    title: "Rahat Khanna.me",
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#05070d',
+  themeColor: "#05070d",
   colorScheme: "dark",
-  width: 'device-width',
+  width: "device-width",
   initialScale: 1,
-  viewportFit: 'cover'
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -63,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`dark ${display.variable} ${body.variable} ${mission.variable}`}>
       <head>
         <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -72,13 +89,11 @@ export default function RootLayout({
         <meta name="apple-mobile-web-app-title" content="Rahat Khanna" />
         <link rel="manifest" href="/site.webmanifest" />
       </head>
-      <body className="flex min-h-screen flex-col bg-background">
+      <body className="flex min-h-screen flex-col overflow-x-hidden bg-[#05070d]">
         <Header />
-        <main className="flex-grow">
-          {children}
-        </main>
+        <main className="flex-grow">{children}</main>
         <Footer />
-        <Analytics />
+        {enableAnalytics ? <Analytics /> : null}
       </body>
     </html>
   );

@@ -36,6 +36,7 @@ The typography should feel technical, optimistic, and precise. If a custom font 
 
 Use these as reusable motifs:
 
+- Full-viewport WebGL sculpture as the homepage hero
 - Mission-control grid
 - Star texture
 - Orbital traces
