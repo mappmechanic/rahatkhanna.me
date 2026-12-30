@@ -33,12 +33,12 @@ type DomainConfig = {
 const DOMAIN_CONFIG: Record<Domain, DomainConfig> = {
   robotics: {
     file: "/models/amazing-hand.glb",
-    exposure: 1.06,
-    envIntensity: 1.05,
-    keyIntensity: 2.3,
-    fillIntensity: 0.75,
-    rimIntensity: 2.2,
-    bloom: 0.12,
+    exposure: 0.98,
+    envIntensity: 0.88,
+    keyIntensity: 1.76,
+    fillIntensity: 0.74,
+    rimIntensity: 1.55,
+    bloom: 0.08,
     targetSize: { desktop: 1.98, mobile: 1.82 },
     rotation: [-0.08, 0.56, -0.05],
     position: [0.04, 0.1, 0],
@@ -192,31 +192,31 @@ function applyDomainMaterials(root: THREE.Object3D, domain: Domain, rimColor: st
           metalness: 0.44,
           roughness: 0.34,
           roughnessMap: noiseMap,
-          clearcoat: 0.16,
-          clearcoatRoughness: 0.38,
-          envMapIntensity: 1.05,
+          clearcoat: 0.08,
+          clearcoatRoughness: 0.42,
+          envMapIntensity: 0.86,
         });
       } else if (materialName.includes("anodized")) {
         mesh.material = new THREE.MeshPhysicalMaterial({
           color: "#2a2e36",
-          metalness: 0.82,
-          roughness: 0.28,
+          metalness: 0.8,
+          roughness: 0.36,
           roughnessMap: noiseMap,
-          clearcoat: 0.12,
-          clearcoatRoughness: 0.28,
-          envMapIntensity: 1.05,
+          clearcoat: 0.03,
+          clearcoatRoughness: 0.36,
+          envMapIntensity: 0.88,
         });
       } else if (materialName.includes("titanium")) {
         mesh.material = new THREE.MeshPhysicalMaterial({
           color: "#b8c0cc",
-          metalness: 0.94,
-          roughness: 0.26,
+          metalness: 0.9,
+          roughness: 0.37,
           roughnessMap: brushedMap,
-          anisotropy: 0.28,
+          anisotropy: 0.18,
           anisotropyRotation: Math.PI / 2.4,
-          clearcoat: 0.04,
-          clearcoatRoughness: 0.3,
-          envMapIntensity: 1.02,
+          clearcoat: 0,
+          clearcoatRoughness: 0.4,
+          envMapIntensity: 0.82,
         });
       } else if (materialName.includes("warm")) {
         mesh.material = new THREE.MeshPhysicalMaterial({
@@ -400,7 +400,7 @@ export async function mountHeroStage({
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(width, height), 0.12, 0.36, 0.96);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(width, height), 0.08, 0.32, 0.98);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
 
