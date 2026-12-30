@@ -27,6 +27,10 @@ export function ObsidianHeroCanvas({ domain, mode }: Props) {
     const still = new URLSearchParams(window.location.search).get("still") === "1";
     const isMobile = window.innerWidth <= 768;
 
+    ["/models/amazing-hand.glb", "/models/parker-solar-probe.glb", "/models/brain-allen.glb"].forEach((file) => {
+      void fetch(file, { cache: "force-cache" });
+    });
+
     void import("@/components/landing/obsidian-hero-stage").then(async (mod) => {
       if (cancelled || !containerRef.current) return;
       const stage = await mod.mountHeroStage({
@@ -36,12 +40,15 @@ export function ObsidianHeroCanvas({ domain, mode }: Props) {
         isMobile,
         reducedMotion,
         still,
+        getDomain: () => domainRef.current,
       });
       if (cancelled) {
         stage.dispose();
         return;
       }
       stageRef.current = stage;
+      void stage.setDomain(domainRef.current);
+      stage.setMode(modeRef.current);
     });
 
     const onResize = () => stageRef.current?.resize();

@@ -180,10 +180,49 @@
   display: block;
 }
 
+.obsidian-stage-canvas {
+  position: relative;
+}
+
 .obsidian-stage canvas {
   background: transparent;
-  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 66%, transparent 100%);
-  mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 66%, transparent 100%);
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 58%, rgba(0, 0, 0, 0.42) 76%, transparent 96%),
+    radial-gradient(ellipse 94% 74% at 50% 42%, #000 46%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000 58%, rgba(0, 0, 0, 0.42) 76%, transparent 96%),
+    radial-gradient(ellipse 94% 74% at 50% 42%, #000 46%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.obsidian-stage-canvas.is-loading::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(220px, 46%);
+  height: min(220px, 46%);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    rgba(125, 211, 252, 0) 18%,
+    rgba(125, 211, 252, 0.16) 48%,
+    rgba(125, 211, 252, 0) 78%
+  );
+  background-size: 220% 100%;
+  animation: obsidian-stage-shimmer 1.15s linear infinite;
+}
+
+@keyframes obsidian-stage-shimmer {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
 }
 
 .obsidian-below {
@@ -249,7 +288,8 @@
 }
 
 .obsidian-video-thumb {
-  height: 176px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   position: relative;
   display: flex;
   align-items: center;

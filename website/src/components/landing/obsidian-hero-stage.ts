@@ -14,6 +14,7 @@ export type HeroStageHandle = {
   setDomain: (domain: Domain) => Promise<void>;
   setMode: (mode: Mode) => void;
   resize: () => void;
+  frameStill: () => void;
   dispose: () => void;
 };
 
@@ -51,8 +52,7 @@ const DOMAIN_CONFIG: Record<Domain, DomainConfig> = {
     fillIntensity: 0.5,
     rimIntensity: 1.75,
     bloom: 0.14,
-    // Slightly smaller than the mockup so antenna whiskers stay inside the panel.
-    targetSize: { desktop: 2.55, mobile: 2.25 },
+    targetSize: { desktop: 2.85, mobile: 2.48 },
     rotation: [0.26, -0.68, -0.14],
     position: [-0.04, 0.08, 0],
   },
@@ -234,16 +234,25 @@ function applyDomainMaterials(root: THREE.Object3D, domain: Domain, rimColor: st
 }
 
 function fitAndCenter(root: THREE.Object3D, targetSize: number) {
+  root.position.set(0, 0, 0);
+  root.scale.setScalar(1);
+  root.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(root);
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
   const maxDim = Math.max(size.x, size.y, size.z) || 1;
   const scale = targetSize / maxDim;
   root.scale.setScalar(scale);
-  root.position.sub(center.multiplyScalar(scale));
+  root.position.copy(center).multiplyScalar(-scale);
 }
 
-function verticesFit(object: THREE.Object3D, camera: THREE.Camera, margin: number, sampleAll = false) {
+function verticesFit(
+  object: THREE.Object3D,
+  camera: THREE.Camera,
+  margin: number,
+  sampleAll = false,
+  marginY = margin,
+) {
   const vertex = new THREE.Vector3();
   let fits = true;
   object.updateMatrixWorld(true);
@@ -255,7 +264,7 @@ function verticesFit(object: THREE.Object3D, camera: THREE.Camera, margin: numbe
     const step = sampleAll ? 1 : Math.max(1, Math.floor(position.count / 2500));
     for (let i = 0; i < position.count; i += step) {
       vertex.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld).project(camera);
-      if (Math.abs(vertex.x) > 1 - margin || Math.abs(vertex.y) > 1 - margin) {
+      if (Math.abs(vertex.x) > 1 - margin || Math.abs(vertex.y) > 1 - marginY) {
         fits = false;
         return;
       }
@@ -264,9 +273,9 @@ function verticesFit(object: THREE.Object3D, camera: THREE.Camera, margin: numbe
   return fits;
 }
 
-function shrinkToFit(pivot: THREE.Group, camera: THREE.Camera, margin: number) {
+function shrinkToFit(pivot: THREE.Group, camera: THREE.Camera, margin: number, marginY = margin) {
   let guard = 0;
-  while (!verticesFit(pivot, camera, margin, true) && guard < 28) {
+  while (!verticesFit(pivot, camera, margin, true, marginY) && guard < 36) {
     pivot.scale.multiplyScalar(0.96);
     guard += 1;
   }
@@ -292,44 +301,74 @@ function projectedBounds(object: THREE.Object3D, camera: THREE.Camera) {
   return bounds;
 }
 
-function fitSpaceInsideFrame(pivot: THREE.Group, camera: THREE.Camera, margin: number) {
-  shrinkToFit(pivot, camera, margin);
-  let guard = 0;
-  while (guard < 18) {
-    const previous = pivot.scale.x;
-    pivot.scale.multiplyScalar(1.03);
-    pivot.updateMatrixWorld(true);
-    if (!verticesFit(pivot, camera, margin, true)) {
-      pivot.scale.setScalar(previous);
-      pivot.updateMatrixWorld(true);
-      break;
-    }
-    guard += 1;
-  }
+function recenterProjected(pivot: THREE.Group, camera: THREE.Camera) {
+  const bounds = projectedBounds(pivot, camera);
+  const centerX = (bounds.minX + bounds.maxX) / 2;
+  const centerY = (bounds.minY + bounds.maxY) / 2;
+  const perspective = camera as THREE.PerspectiveCamera;
+  const distance = Math.abs(perspective.position.z);
+  const halfHeight = Math.tan(THREE.MathUtils.degToRad(perspective.fov) / 2) * distance;
+  const halfWidth = halfHeight * perspective.aspect;
+  pivot.position.x -= centerX * halfWidth;
+  pivot.position.y -= centerY * halfHeight;
+  pivot.updateMatrixWorld(true);
+}
 
-  // Recenter the contained spacecraft, then grow again into any free margin.
-  for (let pass = 0; pass < 6; pass += 1) {
-    const bounds = projectedBounds(pivot, camera);
-    const centerX = (bounds.minX + bounds.maxX) / 2;
-    const centerY = (bounds.minY + bounds.maxY) / 2;
-    const perspective = camera as THREE.PerspectiveCamera;
-    const distance = Math.abs(perspective.position.z);
-    const halfHeight = Math.tan(THREE.MathUtils.degToRad(perspective.fov) / 2) * distance;
-    const halfWidth = halfHeight * perspective.aspect;
-    pivot.position.x -= centerX * halfWidth;
-    pivot.position.y -= centerY * halfHeight;
-    pivot.updateMatrixWorld(true);
-    if (!verticesFit(pivot, camera, margin, true)) {
-      shrinkToFit(pivot, camera, margin);
+function maxProjectedExtent(object: THREE.Object3D, camera: THREE.Camera) {
+  const vertex = new THREE.Vector3();
+  let maxX = 0;
+  let maxY = 0;
+  object.updateMatrixWorld(true);
+  object.traverse((node) => {
+    const mesh = node as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const position = mesh.geometry.getAttribute("position");
+    if (!position) return;
+    for (let i = 0; i < position.count; i += 1) {
+      vertex.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld).project(camera);
+      maxX = Math.max(maxX, Math.abs(vertex.x));
+      maxY = Math.max(maxY, Math.abs(vertex.y));
     }
-    const previous = pivot.scale.x;
-    pivot.scale.multiplyScalar(1.02);
-    pivot.updateMatrixWorld(true);
-    if (!verticesFit(pivot, camera, margin, true)) {
-      pivot.scale.setScalar(previous);
-      pivot.updateMatrixWorld(true);
-    }
+  });
+  return { maxX, maxY };
+}
+
+function fitSpaceInsideFrame(
+  pivot: THREE.Group,
+  camera: THREE.Camera,
+  marginX: number,
+  marginY: number,
+) {
+  const fits = () => verticesFit(pivot, camera, marginX, true, marginY);
+  recenterProjected(pivot, camera);
+  const extent = maxProjectedExtent(pivot, camera);
+  const scaleX = extent.maxX > 0 ? (1 - marginX) / extent.maxX : 1;
+  const scaleY = extent.maxY > 0 ? (1 - marginY) / extent.maxY : 1;
+  pivot.scale.setScalar(pivot.scale.x * Math.min(scaleX, scaleY));
+  pivot.updateMatrixWorld(true);
+  recenterProjected(pivot, camera);
+
+  let low = fits() ? pivot.scale.x : pivot.scale.x * 0.7;
+  let high = Math.max(low * 1.35, pivot.scale.x * 1.35);
+  if (!fits()) {
+    shrinkToFit(pivot, camera, marginX, marginY);
+    recenterProjected(pivot, camera);
+    low = pivot.scale.x;
+    high = low * 1.35;
   }
+  for (let i = 0; i < 10; i += 1) {
+    const mid = (low + high) / 2;
+    pivot.scale.setScalar(mid);
+    pivot.updateMatrixWorld(true);
+    recenterProjected(pivot, camera);
+    if (fits()) low = mid;
+    else high = mid;
+  }
+  pivot.scale.setScalar(low);
+  pivot.updateMatrixWorld(true);
+  recenterProjected(pivot, camera);
+  if (!fits()) shrinkToFit(pivot, camera, marginX, marginY);
+  recenterProjected(pivot, camera);
 }
 
 export async function mountHeroStage({
@@ -339,6 +378,7 @@ export async function mountHeroStage({
   isMobile = false,
   reducedMotion = false,
   still = false,
+  getDomain,
 }: {
   container: HTMLElement;
   domain?: Domain;
@@ -346,6 +386,7 @@ export async function mountHeroStage({
   isMobile?: boolean;
   reducedMotion?: boolean;
   still?: boolean;
+  getDomain?: () => Domain;
 }): Promise<HeroStageHandle> {
   const width = container.clientWidth || 720;
   const height = container.clientHeight || 720;
@@ -400,22 +441,22 @@ export async function mountHeroStage({
   under.position.set(0.3, -1.6, 0.9);
   scene.add(under);
 
-  let groundTex = makeRadialGroundTexture("rgba(96,165,250,0.14)", "rgba(96,165,250,0.035)");
+  let groundTex = makeRadialGroundTexture("rgba(96,165,250,0.11)", "rgba(96,165,250,0.022)");
   const groundPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(4.4, 4.4),
+    new THREE.PlaneGeometry(2.05, 2.05),
     new THREE.MeshBasicMaterial({ map: groundTex, transparent: true, depthWrite: false }),
   );
   groundPlane.rotation.x = -Math.PI / 2;
-  groundPlane.position.y = -1.16;
+  groundPlane.position.y = -0.84;
   scene.add(groundPlane);
 
-  const holdGroundTex = makeRadialGroundTexture("rgba(245,158,11,0.14)", "rgba(245,158,11,0.04)");
+  const holdGroundTex = makeRadialGroundTexture("rgba(245,158,11,0.11)", "rgba(245,158,11,0.024)");
   const holdGroundPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(4.4, 4.4),
+    new THREE.PlaneGeometry(2.05, 2.05),
     new THREE.MeshBasicMaterial({ map: holdGroundTex, transparent: true, depthWrite: false, opacity: 0 }),
   );
   holdGroundPlane.rotation.x = -Math.PI / 2;
-  holdGroundPlane.position.y = -1.159;
+  holdGroundPlane.position.y = -0.839;
   scene.add(holdGroundPlane);
 
   const loader = new GLTFLoader();
@@ -425,6 +466,8 @@ export async function mountHeroStage({
 
   const cache = new Map<Domain, THREE.Group>();
   const loading = new Map<Domain, Promise<THREE.Group>>();
+  const warmed = new Set<Domain>();
+  const warming = new Map<Domain, Promise<void>>();
 
   const pivot = new THREE.Group();
   scene.add(pivot);
@@ -446,6 +489,7 @@ export async function mountHeroStage({
   let fittedScale = 1;
   let modeBlend = mode === "hold" ? 1 : 0;
   let modeTarget = modeBlend;
+  let requestedDomain: Domain = domain;
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
@@ -524,16 +568,73 @@ export async function mountHeroStage({
     const pose = poseFor(next);
     pivot.clear();
     pivot.scale.setScalar(1);
+    group.visible = true;
     pivot.add(group);
     pivot.rotation.set(...pose.rotation);
     pivot.position.set(...pose.position);
     pivot.updateMatrixWorld(true);
     camera.updateMatrixWorld(true);
     if (next === "space") {
-      // Mockup scale clips the antenna wires; fit the largest pose that keeps every wire inside.
-      fitSpaceInsideFrame(pivot, camera, isMobile ? 0.08 : 0.05);
+      const size = renderer.getSize(new THREE.Vector2());
+      const marginPx = 24;
+      const marginX = (marginPx / Math.max(size.x, 1)) * 2;
+      const marginY = (marginPx / Math.max(size.y, 1)) * 2;
+      fitSpaceInsideFrame(pivot, camera, marginX, marginY);
     }
     fittedScale = pivot.scale.x;
+  }
+
+  function initGroupTextures(group: THREE.Group) {
+    group.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      materials.forEach((material) => {
+        for (const value of Object.values(material)) {
+          if (value && typeof value === "object" && (value as THREE.Texture).isTexture) {
+            renderer.initTexture(value as THREE.Texture);
+          }
+        }
+      });
+    });
+  }
+
+  async function warmupDomain(next: Domain) {
+    if (warmed.has(next) || disposed) return;
+    const inflight = warming.get(next);
+    if (inflight) return inflight;
+
+    const task = (async () => {
+      const group = await loadDomain(next);
+      if (disposed) return;
+      initGroupTextures(group);
+      const attachedToPivot = group.parent === pivot;
+      if (!attachedToPivot) {
+        group.visible = false;
+        scene.add(group);
+      }
+      try {
+        if (typeof renderer.compileAsync === "function") {
+          await renderer.compileAsync(scene, camera);
+        } else {
+          renderer.compile(scene, camera);
+        }
+      } finally {
+        if (!attachedToPivot && group.parent === scene) {
+          scene.remove(group);
+        }
+        group.visible = true;
+      }
+      warmed.add(next);
+      warming.delete(next);
+    })();
+    warming.set(next, task);
+    return task;
+  }
+
+  function setStageLoading(loadingNow: boolean) {
+    container.classList.toggle("is-loading", loadingNow);
+    (window as Window & { __HERO_LOADING?: boolean }).__HERO_LOADING = loadingNow;
   }
 
   function setModelOpacity(opacity: number) {
@@ -543,9 +644,30 @@ export async function mountHeroStage({
       if (!mesh.isMesh) return;
       const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       materials.forEach((material) => {
-        material.transparent = opacity < 0.999;
-        material.opacity = opacity;
-        material.depthWrite = opacity > 0.95;
+        const stored = material.userData.heroBase as
+          | { transparent: boolean; opacity: number; depthWrite: boolean }
+          | undefined;
+        if (!stored) {
+          material.userData.heroBase = {
+            transparent: material.transparent,
+            opacity: material.opacity,
+            depthWrite: material.depthWrite,
+          };
+        }
+        const base = material.userData.heroBase as {
+          transparent: boolean;
+          opacity: number;
+          depthWrite: boolean;
+        };
+        if (opacity >= 0.999) {
+          material.transparent = base.transparent;
+          material.opacity = base.opacity;
+          material.depthWrite = base.depthWrite;
+          return;
+        }
+        material.transparent = true;
+        material.opacity = base.opacity * opacity;
+        material.depthWrite = false;
       });
     });
   }
@@ -553,10 +675,15 @@ export async function mountHeroStage({
   async function showDomain(next: Domain, animate: boolean) {
     const group = await loadDomain(next);
     if (disposed) return;
+    await warmupDomain(next);
+    if (disposed) return;
     applyDomainLighting(next);
     placeModel(group, next);
     applyModeLighting();
     activeDomain = next;
+    (window as Window & { __HERO_ACTIVE_DOMAIN?: Domain }).__HERO_ACTIVE_DOMAIN = next;
+    setStageLoading(false);
+    pivot.visible = true;
     if (!animate || reducedMotion || still) {
       setModelOpacity(1);
       return;
@@ -571,7 +698,9 @@ export async function mountHeroStage({
         pivot.scale.setScalar(fittedScale * (0.94 + 0.06 * eased));
         if (t < 1) requestAnimationFrame(tick);
         else {
+          setModelOpacity(1);
           pivot.scale.setScalar(fittedScale);
+          pivot.visible = true;
           resolve();
         }
       };
@@ -587,6 +716,9 @@ export async function mountHeroStage({
     renderer.setSize(nextWidth, nextHeight);
     composer.setSize(nextWidth, nextHeight);
     bloom.setSize(nextWidth, nextHeight);
+    if (activeDomain === "space" && pivot.children[0]) {
+      placeModel(pivot.children[0] as THREE.Group, "space");
+    }
   }
 
   function onPointerDown(event: PointerEvent) {
@@ -667,40 +799,78 @@ export async function mountHeroStage({
 
   applyDomainLighting(domain);
   applyModeLighting();
-  await showDomain(domain, false);
+  const bootDomain = getDomain?.() ?? domain;
+  await showDomain(bootDomain, false);
   composer.render();
   composer.render();
   renderFrame();
 
+  (window as Window & { __HERO_ACTIVE_DOMAIN?: Domain }).__HERO_ACTIVE_DOMAIN = bootDomain;
+  (window as Window & { __HERO_MODELS_READY?: boolean }).__HERO_MODELS_READY = false;
+  if (still) {
+    (window as Window & { __RENDER_DOMAIN_STILL?: typeof renderDomainStill }).__RENDER_DOMAIN_STILL =
+      renderDomainStill;
+  }
+
+  const idleLoad = (Object.keys(DOMAIN_CONFIG) as Domain[]).filter((item) => item !== bootDomain);
+  void (async () => {
+    for (const item of idleLoad) {
+      if (disposed) return;
+      await warmupDomain(item);
+    }
+    if (!disposed) {
+      warmed.add(bootDomain);
+      (window as Window & { __HERO_MODELS_READY?: boolean }).__HERO_MODELS_READY = true;
+    }
+  })();
+
+  function hideCurrentModel() {
+    setModelOpacity(0);
+    pivot.visible = false;
+    composer.render();
+  }
+
+  async function setDomain(next: Domain) {
+    requestedDomain = next;
+    if (next !== activeDomain) {
+      hideCurrentModel();
+      if (!cache.has(next) || !warmed.has(next)) setStageLoading(true);
+    }
+    if (switching) return;
+    if (next === activeDomain) return;
+    switching = true;
+    try {
+      while (!disposed && requestedDomain !== activeDomain) {
+        const target = requestedDomain;
+        hideCurrentModel();
+        if (!cache.has(target) || !warmed.has(target)) {
+          setStageLoading(true);
+        }
+        await showDomain(target, true);
+        if (disposed) return;
+        if (requestedDomain === target) {
+          pivot.visible = true;
+          setStageLoading(false);
+        }
+      }
+    } finally {
+      switching = false;
+      if (!disposed && requestedDomain === activeDomain) {
+        pivot.visible = true;
+        setStageLoading(false);
+      }
+    }
+  }
+
+  const latestDomain = getDomain?.() ?? bootDomain;
+  if (latestDomain !== activeDomain) {
+    await setDomain(latestDomain);
+  }
+
   (window as Window & { __HERO_READY?: boolean }).__HERO_READY = true;
 
-  const idleLoad = (Object.keys(DOMAIN_CONFIG) as Domain[]).filter((item) => item !== domain);
-  window.setTimeout(() => {
-    if (disposed) return;
-    idleLoad.forEach((item) => {
-      void loadDomain(item);
-    });
-  }, 400);
-
   return {
-    async setDomain(next: Domain) {
-      if (next === activeDomain || switching) return;
-      switching = true;
-      if (!reducedMotion && !still) {
-        const start = performance.now();
-        await new Promise<void>((resolve) => {
-          const tick = (now: number) => {
-            const t = Math.min(1, (now - start) / 280);
-            setModelOpacity(1 - t);
-            if (t < 1) requestAnimationFrame(tick);
-            else resolve();
-          };
-          requestAnimationFrame(tick);
-        });
-      }
-      await showDomain(next, true);
-      switching = false;
-    },
+    setDomain,
     setMode(next: Mode) {
       activeMode = next;
       modeTarget = next === "hold" ? 1 : 0;
@@ -710,6 +880,18 @@ export async function mountHeroStage({
       }
     },
     resize,
+    frameStill() {
+      const size = renderer.getSize(new THREE.Vector2());
+      const marginPx = Math.max(36, Math.round(Math.min(size.x, size.y) * 0.12));
+      const marginX = (marginPx / Math.max(size.x, 1)) * 2;
+      const marginY = (marginPx / Math.max(size.y, 1)) * 2;
+      pivot.scale.setScalar(1);
+      pivot.position.set(0, 0.04, 0);
+      pivot.updateMatrixWorld(true);
+      fitSpaceInsideFrame(pivot, camera, marginX, marginY);
+      fittedScale = pivot.scale.x;
+      composer.render();
+    },
     dispose() {
       disposed = true;
       cancelAnimationFrame(frameId);
@@ -752,9 +934,10 @@ export async function renderDomainStill({
     reducedMotion: true,
     still: true,
   });
+  stage.frameStill();
   await new Promise((resolve) => requestAnimationFrame(() => resolve(null)));
   const canvas = container.querySelector("canvas");
-  const dataUrl = canvas ? canvas.toDataURL("image/webp", 0.86) : "";
+  const dataUrl = canvas ? canvas.toDataURL("image/webp", 0.9) : "";
   stage.dispose();
   container.remove();
   return dataUrl;
