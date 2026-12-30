@@ -243,7 +243,7 @@ function fitAndCenter(root: THREE.Object3D, targetSize: number) {
   root.position.sub(center.multiplyScalar(scale));
 }
 
-function verticesFit(object: THREE.Object3D, camera: THREE.Camera, margin: number) {
+function verticesFit(object: THREE.Object3D, camera: THREE.Camera, margin: number, sampleAll = false) {
   const vertex = new THREE.Vector3();
   let fits = true;
   object.updateMatrixWorld(true);
@@ -252,7 +252,7 @@ function verticesFit(object: THREE.Object3D, camera: THREE.Camera, margin: numbe
     if (!mesh.isMesh || !fits) return;
     const position = mesh.geometry.getAttribute("position");
     if (!position) return;
-    const step = Math.max(1, Math.floor(position.count / 2500));
+    const step = sampleAll ? 1 : Math.max(1, Math.floor(position.count / 2500));
     for (let i = 0; i < position.count; i += step) {
       vertex.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld).project(camera);
       if (Math.abs(vertex.x) > 1 - margin || Math.abs(vertex.y) > 1 - margin) {
@@ -266,9 +266,69 @@ function verticesFit(object: THREE.Object3D, camera: THREE.Camera, margin: numbe
 
 function shrinkToFit(pivot: THREE.Group, camera: THREE.Camera, margin: number) {
   let guard = 0;
-  while (!verticesFit(pivot, camera, margin) && guard < 28) {
+  while (!verticesFit(pivot, camera, margin, true) && guard < 28) {
     pivot.scale.multiplyScalar(0.96);
     guard += 1;
+  }
+}
+
+function projectedBounds(object: THREE.Object3D, camera: THREE.Camera) {
+  const vertex = new THREE.Vector3();
+  const bounds = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity };
+  object.updateMatrixWorld(true);
+  object.traverse((node) => {
+    const mesh = node as THREE.Mesh;
+    if (!mesh.isMesh) return;
+    const position = mesh.geometry.getAttribute("position");
+    if (!position) return;
+    for (let i = 0; i < position.count; i += 1) {
+      vertex.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld).project(camera);
+      bounds.minX = Math.min(bounds.minX, vertex.x);
+      bounds.maxX = Math.max(bounds.maxX, vertex.x);
+      bounds.minY = Math.min(bounds.minY, vertex.y);
+      bounds.maxY = Math.max(bounds.maxY, vertex.y);
+    }
+  });
+  return bounds;
+}
+
+function fitSpaceInsideFrame(pivot: THREE.Group, camera: THREE.Camera, margin: number) {
+  shrinkToFit(pivot, camera, margin);
+  let guard = 0;
+  while (guard < 18) {
+    const previous = pivot.scale.x;
+    pivot.scale.multiplyScalar(1.03);
+    pivot.updateMatrixWorld(true);
+    if (!verticesFit(pivot, camera, margin, true)) {
+      pivot.scale.setScalar(previous);
+      pivot.updateMatrixWorld(true);
+      break;
+    }
+    guard += 1;
+  }
+
+  // Recenter the contained spacecraft, then grow again into any free margin.
+  for (let pass = 0; pass < 6; pass += 1) {
+    const bounds = projectedBounds(pivot, camera);
+    const centerX = (bounds.minX + bounds.maxX) / 2;
+    const centerY = (bounds.minY + bounds.maxY) / 2;
+    const perspective = camera as THREE.PerspectiveCamera;
+    const distance = Math.abs(perspective.position.z);
+    const halfHeight = Math.tan(THREE.MathUtils.degToRad(perspective.fov) / 2) * distance;
+    const halfWidth = halfHeight * perspective.aspect;
+    pivot.position.x -= centerX * halfWidth;
+    pivot.position.y -= centerY * halfHeight;
+    pivot.updateMatrixWorld(true);
+    if (!verticesFit(pivot, camera, margin, true)) {
+      shrinkToFit(pivot, camera, margin);
+    }
+    const previous = pivot.scale.x;
+    pivot.scale.multiplyScalar(1.02);
+    pivot.updateMatrixWorld(true);
+    if (!verticesFit(pivot, camera, margin, true)) {
+      pivot.scale.setScalar(previous);
+      pivot.updateMatrixWorld(true);
+    }
   }
 }
 
@@ -349,6 +409,15 @@ export async function mountHeroStage({
   groundPlane.position.y = -1.16;
   scene.add(groundPlane);
 
+  const holdGroundTex = makeRadialGroundTexture("rgba(245,158,11,0.14)", "rgba(245,158,11,0.04)");
+  const holdGroundPlane = new THREE.Mesh(
+    new THREE.PlaneGeometry(4.4, 4.4),
+    new THREE.MeshBasicMaterial({ map: holdGroundTex, transparent: true, depthWrite: false, opacity: 0 }),
+  );
+  holdGroundPlane.rotation.x = -Math.PI / 2;
+  holdGroundPlane.position.y = -1.159;
+  scene.add(holdGroundPlane);
+
   const loader = new GLTFLoader();
   const draco = new DRACOLoader();
   draco.setDecoderPath("/draco/");
@@ -374,6 +443,9 @@ export async function mountHeroStage({
   let lastY = 0;
   let idleTime = 0;
   let modelOpacity = 1;
+  let fittedScale = 1;
+  let modeBlend = mode === "hold" ? 1 : 0;
+  let modeTarget = modeBlend;
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
@@ -389,13 +461,8 @@ export async function mountHeroStage({
     const color = rimColor();
     rim.color.set(color);
     under.color.set(color);
-    groundTex.dispose();
-    groundTex = makeRadialGroundTexture(
-      activeMode === "hold" ? "rgba(245,158,11,0.14)" : "rgba(96,165,250,0.14)",
-      activeMode === "hold" ? "rgba(245,158,11,0.04)" : "rgba(96,165,250,0.035)",
-    );
-    (groundPlane.material as THREE.MeshBasicMaterial).map = groundTex;
-    (groundPlane.material as THREE.MeshBasicMaterial).needsUpdate = true;
+    (groundPlane.material as THREE.MeshBasicMaterial).opacity = 1 - modeBlend;
+    (holdGroundPlane.material as THREE.MeshBasicMaterial).opacity = modeBlend;
 
     const healthcareMats: THREE.MeshPhysicalMaterial[] = [];
     pivot.traverse((object) => {
@@ -419,7 +486,7 @@ export async function mountHeroStage({
 
   function poseFor(next: Domain) {
     const config = DOMAIN_CONFIG[next];
-    const holdOffset = activeMode === "hold" ? -0.14 : 0;
+    const holdOffset = -0.14 * modeBlend;
     return {
       rotation: [config.rotation[0], config.rotation[1] + holdOffset, config.rotation[2]] as [
         number,
@@ -463,8 +530,10 @@ export async function mountHeroStage({
     pivot.updateMatrixWorld(true);
     camera.updateMatrixWorld(true);
     if (next === "space") {
-      shrinkToFit(pivot, camera, isMobile ? 0.08 : 0.07);
+      // Mockup scale clips the antenna wires; fit the largest pose that keeps every wire inside.
+      fitSpaceInsideFrame(pivot, camera, isMobile ? 0.08 : 0.05);
     }
+    fittedScale = pivot.scale.x;
   }
 
   function setModelOpacity(opacity: number) {
@@ -499,10 +568,10 @@ export async function mountHeroStage({
         const t = Math.min(1, (now - start) / 520);
         const eased = 1 - Math.pow(1 - t, 3);
         setModelOpacity(eased);
-        pivot.scale.setScalar(0.94 + 0.06 * eased);
+        pivot.scale.setScalar(fittedScale * (0.94 + 0.06 * eased));
         if (t < 1) requestAnimationFrame(tick);
         else {
-          pivot.scale.setScalar(1);
+          pivot.scale.setScalar(fittedScale);
           resolve();
         }
       };
@@ -575,6 +644,21 @@ export async function mountHeroStage({
     pivot.rotation.y = pose.rotation[1] + dragYaw + idleYaw;
     pivot.rotation.z = pose.rotation[2];
 
+    if (reducedMotion || still) modeBlend = modeTarget;
+    else modeBlend += (modeTarget - modeBlend) * 0.12;
+    const approveRim = new THREE.Color("#7dd3fc");
+    const holdRim = new THREE.Color("#f59e0b");
+    rim.color.copy(approveRim).lerp(holdRim, modeBlend);
+    under.color.copy(rim.color);
+    (groundPlane.material as THREE.MeshBasicMaterial).opacity = 1 - modeBlend;
+    (holdGroundPlane.material as THREE.MeshBasicMaterial).opacity = modeBlend;
+    pivot.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const material = mesh.material as THREE.MeshPhysicalMaterial;
+      if (material.sheenColor) material.sheenColor.copy(rim.color);
+    });
+
     const renderStart = performance.now();
     composer.render();
     (window as Window & { __HERO_FRAME_MS?: number }).__HERO_FRAME_MS = performance.now() - renderStart;
@@ -588,12 +672,15 @@ export async function mountHeroStage({
   composer.render();
   renderFrame();
 
-  const idleLoad = (Object.keys(DOMAIN_CONFIG) as Domain[]).filter((item) => item !== domain);
-  idleLoad.forEach((item) => {
-    void loadDomain(item);
-  });
-
   (window as Window & { __HERO_READY?: boolean }).__HERO_READY = true;
+
+  const idleLoad = (Object.keys(DOMAIN_CONFIG) as Domain[]).filter((item) => item !== domain);
+  window.setTimeout(() => {
+    if (disposed) return;
+    idleLoad.forEach((item) => {
+      void loadDomain(item);
+    });
+  }, 400);
 
   return {
     async setDomain(next: Domain) {
@@ -616,7 +703,11 @@ export async function mountHeroStage({
     },
     setMode(next: Mode) {
       activeMode = next;
-      applyModeLighting();
+      modeTarget = next === "hold" ? 1 : 0;
+      if (reducedMotion || still) {
+        modeBlend = modeTarget;
+        applyModeLighting();
+      }
     },
     resize,
     dispose() {
@@ -628,6 +719,7 @@ export async function mountHeroStage({
       renderer.domElement.removeEventListener("pointercancel", onPointerUp);
       draco.dispose();
       groundTex.dispose();
+      holdGroundTex.dispose();
       envRT.dispose();
       composer.dispose();
       renderer.dispose();
