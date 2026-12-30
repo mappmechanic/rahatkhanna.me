@@ -23,10 +23,10 @@ Do not publish job-search goals. Public pages stay on agentic UX, agent reliabil
 `/`
 
 - Fast executive credibility.
-- Clear thesis.
-- Career arc.
-- What Rahat builds.
-- Speaking, writing, impact, and contact.
+- Locked headline: "I design how humans direct, supervise, and verify AI agents."
+- Direction A Obsidian Gallery hero with Space, Robotics, and Healthcare models.
+- Hold/Approve supervision lighting.
+- 2027 short-video series, CNCF Dallas, the Dec 18 build note, and public Apple links.
 
 `/design-system`
 

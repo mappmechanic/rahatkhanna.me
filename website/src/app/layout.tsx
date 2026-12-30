@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 
 // Styles & Fonts
 import "./globals.css";
@@ -13,6 +14,12 @@ import { Analytics } from "@vercel/analytics/react"
 import { descriptions, homeTitle, ogImage, ogImagePath, siteUrl } from "@/lib/seo";
 
 const isProduction = process.env.VERCEL_ENV === "production";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -63,7 +70,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className={`dark ${inter.variable}`}>
       <head>
         <link rel="icon" type="image/png" href="/favicon-48x48.png" sizes="48x48" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -78,7 +85,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <Analytics />
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );

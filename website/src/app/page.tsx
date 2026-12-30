@@ -1,4 +1,4 @@
-import { ExecutiveLandingPage } from "@/components/landing/executive-landing-page";
+import { ObsidianLandingPage } from "@/components/landing/obsidian-landing-page";
 import { adpListProfileUrl, confirmedHeadshotSrc } from "@/content/pending";
 import { descriptions, homeTitle, pageMeta, siteUrl } from "@/lib/seo";
 
@@ -36,7 +36,7 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <ExecutiveLandingPage />
+      <ObsidianLandingPage />
     </>
   );
 }
