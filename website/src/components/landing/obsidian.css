@@ -181,8 +181,9 @@
 }
 
 .obsidian-stage canvas {
-  -webkit-mask-image: radial-gradient(ellipse 94% 92% at 50% 48%, #000 76%, transparent 100%);
-  mask-image: radial-gradient(ellipse 94% 92% at 50% 48%, #000 76%, transparent 100%);
+  background: transparent;
+  -webkit-mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 84% 84% at 50% 48%, #000 66%, transparent 100%);
 }
 
 .obsidian-below {

@@ -90,28 +90,6 @@ function makeRadialGroundTexture(innerRgba: string, midRgba: string) {
   return texture;
 }
 
-function makeHeroBackgroundTexture() {
-  const size = 1024;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) {
-    throw new Error("Canvas 2D context unavailable");
-  }
-  ctx.fillStyle = "#07080b";
-  ctx.fillRect(0, 0, size, size);
-  const glow = ctx.createRadialGradient(size * 0.52, size * 0.48, 20, size * 0.52, size * 0.48, size * 0.62);
-  glow.addColorStop(0, "rgba(36, 54, 82, 0.28)");
-  glow.addColorStop(0.55, "rgba(18, 26, 40, 0.10)");
-  glow.addColorStop(1, "rgba(7, 8, 11, 0)");
-  ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, size, size);
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
-}
-
 function makeSurfaceTexture(kind: "noise" | "brushed") {
   const size = 256;
   const canvas = document.createElement("canvas");
@@ -329,8 +307,7 @@ export async function mountHeroStage({
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  const backgroundTexture = makeHeroBackgroundTexture();
-  scene.background = backgroundTexture;
+  scene.background = null;
 
   const fov = isMobile ? 34 : 31;
   const camera = new THREE.PerspectiveCamera(fov, width / height, 0.05, 100);
@@ -651,7 +628,6 @@ export async function mountHeroStage({
       renderer.domElement.removeEventListener("pointercancel", onPointerUp);
       draco.dispose();
       groundTex.dispose();
-      backgroundTexture.dispose();
       envRT.dispose();
       composer.dispose();
       renderer.dispose();
