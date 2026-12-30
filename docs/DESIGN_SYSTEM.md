@@ -32,6 +32,8 @@ Current stack:
 
 The typography should feel technical, optimistic, and precise. If a custom font is created later, it should likely start as a variable display face with orbital cuts, squared terminals, and subtle aerospace influence, while preserving high readability for executive copy.
 
+The homepage hero uses Direction A, Obsidian Gallery: Inter, deep obsidian `#07080b`, a 50/50 desktop split, and one museum-lit real 3D model. Other routes keep Space Grotesk, Manrope, and IBM Plex Mono.
+
 ## Visual Motifs
 
 Use these as reusable motifs:

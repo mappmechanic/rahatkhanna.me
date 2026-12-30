@@ -68,7 +68,7 @@ export const descriptions = {
   landingPrototype: "I keep this motion prototype private. It is not part of the public site.",
 } as const;
 
-export const homeTitle = "Agent reliability, evals, and the UX of trust | Agentic UX Builder";
+export const homeTitle = "Rahat Khanna — Human-Supervised AI Agents & Agentic UX";
 
 const privateRobots: Metadata["robots"] = {
   index: false,

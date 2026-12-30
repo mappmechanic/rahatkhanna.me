@@ -47,8 +47,8 @@ The public label is Agentic UX Builder: Staff Software Engineer at Apple, founde
 - Reach Rahat on LinkedIn. `showVideoLetter` is off, so the sign-up is hidden on `/contact` and in the footer. The contact line is "The best way to reach me is LinkedIn. I read every message." The form can return when `showVideoLetter` is true and `VIDEOLETTER_PROVIDER` is set.
 - LinkedIn is `https://www.linkedin.com/in/rahatkh`.
 - `/contact` is the header and footer contact path. `/design-system` and `/landing-prototype` stay noindexed and out of the nav.
-- The root title is "Agent reliability, evals, and the UX of trust | Agentic UX Builder". Preview and local builds send noindex. Production indexing uses the apex host.
-- Home keeps that H1 and the longer Agentic UX Builder sub. Do not shorten the sub until a session has been delivered.
+- The root title is "Rahat Khanna — Human-Supervised AI Agents & Agentic UX". Preview and local builds send noindex. Production indexing uses the apex host.
+- Home keeps the locked H1 "I design how humans direct, supervise, and verify AI agents." The homepage is Direction A, Obsidian Gallery: a real-model 3D hero with Space, Robotics, and Healthcare, plus Hold/Approve supervision lighting.
 - ADPList copy stays "Mentor on ADPList, helping engineers move into ML/AI roles." The profile URL is `https://adplist.org/mentors/rahat-khanna-mappmechanic`. No award wording. Mentoring is free only.
 - The Mar 2, 2018 freeCodeCamp live-comment article is off via `showLiveCommentArticle`. The Feb 11, 2018 graph article stays.
 - Home sections under the thesis (arc, profile, speaking, writing, impact) are off via `showHomeBelowThesis`.
@@ -74,7 +74,7 @@ Release gate:
 
 Core routes:
 
-- `/` - executive AI landing page.
+- `/` - Obsidian Gallery homepage with the locked headline, domain pills, Hold/Approve, and the 2027 short-video series.
 - `/about` - story, timeline, teaching, beliefs, and the North Star.
 - `/agentic-ux` - short teaser. The bridge story stays a placeholder.
 - `/mentoring` - free mentoring only. No paid booking link and no public email.
@@ -101,7 +101,10 @@ Shared code:
 - `website/src/components/brand/motion-system.tsx` - reusable motion variants, flip cards, loaders, and transitions.
 - `website/src/components/brand/mission-page.tsx` - reusable page heroes, telemetry strips, mission rails, signal matrices, and command CTAs.
 - `website/src/components/brand/personal-os.tsx` - future Personal OS components.
-- `website/src/components/landing/executive-landing-page.tsx` - homepage.
+- `website/src/components/landing/obsidian-landing-page.tsx` - homepage.
+- `website/src/components/landing/obsidian-hero-stage.ts` - client-only Three.js hero with licensed GLB models.
+- `website/content/ledger.json` - short-video series cards. `youtubeId: null` links to the YouTube channel.
+- `website/public/models/` - AmazingHand, Parker Solar Probe, Allen Brain Atlas, and studio HDRI.
 
 ## Design Rules
 

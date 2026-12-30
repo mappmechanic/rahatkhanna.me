@@ -1,0 +1,29 @@
+{
+  "channelUrl": "https://www.youtube.com/@rahat-khanna",
+  "videos": [
+    {
+      "id": "space",
+      "domain": "Space",
+      "title": "Supervising autonomous orbital maneuvers",
+      "summary": "When human approval matters under communication delay.",
+      "youtubeId": null,
+      "thumbnail": "/thumbnails/space.webp"
+    },
+    {
+      "id": "robotics",
+      "domain": "Robotics",
+      "title": "Directing dexterous hands safely",
+      "summary": "Building and supervising an open-source robotic hand.",
+      "youtubeId": null,
+      "thumbnail": "/thumbnails/robotics.webp"
+    },
+    {
+      "id": "healthcare",
+      "domain": "Healthcare",
+      "title": "Verifying clinical AI before action",
+      "summary": "Clear boundaries between agent drafts and clinician sign-off.",
+      "youtubeId": null,
+      "thumbnail": "/thumbnails/healthcare.webp"
+    }
+  ]
+}
